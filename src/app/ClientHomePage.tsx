@@ -8,10 +8,8 @@ import {
   MapPin, Sparkles, Zap, Phone, Award,
   TrendingUp, Users, Heart, ArrowRight, Gift,
 } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 
 import { HomepageService } from '../types/HomepageService';
-import { useAuth }    from '../context/AuthContext';
 import { useBooking } from '../context/BookingContext';
 import ServiceSkeleton from '../components/ServiceSkeleton';
 import TrendingCard   from '../components/TrendingCard';
@@ -21,19 +19,18 @@ import { useAutoScroll }  from '../hooks/useAutoScroll';
 import { SCROLL_STYLE }   from '../constants/ui';
 import { getServiceUrl }  from '../utils/serviceUrl';
 
-const BeautyQuiz      = dynamic(() => import('../components/BeautyQuiz'),              { ssr: false });
-const SkinAnalysis    = dynamic(() => import('../components/SkinAnalysis'),            { ssr: false });
-const LoginModal      = dynamic(() => import('../components/LoginModal'),              { ssr: false });
-const BookingFlow     = dynamic(() => import('../components/booking/BookingFlow'),     { ssr: false });
-const TestimonialCard = dynamic(() => import('../components/TestimonialCard'),         { ssr: false });
+const BeautyQuiz      = dynamic(() => import('../components/BeautyQuiz'),          { ssr: false });
+const SkinAnalysis    = dynamic(() => import('../components/SkinAnalysis'),        { ssr: false });
+const BookingFlow     = dynamic(() => import('../components/booking/BookingFlow'), { ssr: false });
+const TestimonialCard = dynamic(() => import('../components/TestimonialCard'),     { ssr: false });
 
 const HORIZONTAL_CATEGORIES = [
-  { id: 'combo',  title: 'Combo Packages',  description: 'Complete packages, best savings', image: '/images/combos/korean-glass-skin.webp',   link: '/combo'                 },
-  { id: 'bridal', title: 'Bridal Makeup',   description: 'Complete bridal packages',        image: '/images/makeup/complete_bridal_package.webp',  link: '/bridal' },
-  { id: 'makeup', title: 'Makeup Services', description: 'HD, airbrush & party looks',      image: '/images/makeup/matte_hd_makeup.webp',  link: '/makeup'                 },
-  { id: 'hair',   title: 'Hair Treatments', description: 'Spa, keratin, coloring',          image: '/images/hair/nano_plastia.webp',    link: '/hair'                   },
-  { id: 'skin',   title: 'Skin Care',       description: 'Facials, hydrafacial & more',     image: '/images/skin/hydrafacial.webp',     link: '/skin'                   },
-  { id: 'nails',  title: 'Nail Art',        description: 'Manicure & extensions',           image: '/images/nails/bridal_luxury_nail.webp',   link: '/nails'                  },
+  { id: 'combo',  title: 'Combo Packages',  description: 'Complete packages, best savings', image: '/images/combos/korean-glass-skin.webp',       link: '/combo'  },
+  { id: 'bridal', title: 'Bridal Makeup',   description: 'Complete bridal packages',        image: '/images/makeup/complete_bridal_package.webp', link: '/bridal' },
+  { id: 'makeup', title: 'Makeup Services', description: 'HD, airbrush & party looks',      image: '/images/makeup/matte_hd_makeup.webp',         link: '/makeup' },
+  { id: 'hair',   title: 'Hair Treatments', description: 'Spa, keratin, coloring',          image: '/images/hair/nano_plastia.webp',              link: '/hair'   },
+  { id: 'skin',   title: 'Skin Care',       description: 'Facials, hydrafacial & more',     image: '/images/skin/hydrafacial.webp',               link: '/skin'   },
+  { id: 'nails',  title: 'Nail Art',        description: 'Manicure & extensions',           image: '/images/nails/bridal_luxury_nail.webp',       link: '/nails'  },
 ] as const;
 
 interface ClientHomePageProps {
@@ -46,39 +43,62 @@ interface ClientHomePageProps {
     skin:   HomepageService[];
     nails:  HomepageService[];
   };
+  /** Real total service count across the entire catalogue. */
+  totalServiceCount?: number;
+  /** Weighted average rating computed from all services. */
+  averageRating?: number;
+  /** Sum of reviewCount across all services. */
+  totalReviews?: number;
   localSeoPaths?: string[];
   categorySeoPaths?: string[];
 }
+
+/** Compact count formatter: 5324 → "5.3K+" */
+const formatCompact = (n: number): string => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
+  if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K+`;
+  return `${n}+`;
+};
 
 export default function ClientHomePage({
   trendingServices,
   comboServices,
   bridalServices,
   topServices,
+  totalServiceCount,
+  averageRating = 0,
+  totalReviews = 0,
   localSeoPaths = [],
   categorySeoPaths = [],
 }: ClientHomePageProps) {
-  const router   = useRouter();
-  const { isLoggedIn }  = useAuth();
-  const { addToCart }   = useBooking();
+  const { addToCart } = useBooking();
 
-  const [favorites,       setFavorites]       = useState<Set<string>>(new Set());
-  const [showBeautyQuiz,  setShowBeautyQuiz]  = useState(false);
-  const [showSkinAnalysis,setShowSkinAnalysis]= useState(false);
-  const [showLoginModal,  setShowLoginModal]  = useState(false);
-  const [bookingStep,     setBookingStep]     = useState<'browsing' | 'booking'>('browsing');
+  const [favorites,        setFavorites]        = useState<Set<string>>(new Set());
+  const [showBeautyQuiz,   setShowBeautyQuiz]   = useState(false);
+  const [showSkinAnalysis, setShowSkinAnalysis] = useState(false);
+  const [bookingStep,      setBookingStep]      = useState<'browsing' | 'booking'>('browsing');
 
-  const trendingScrollRef  = useRef<HTMLDivElement>(null);
-  const categoryScrollRef  = useRef<HTMLDivElement>(null);
-  const deferredFavorites  = useDeferredValue(favorites);
+  const trendingScrollRef = useRef<HTMLDivElement>(null);
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
+  const deferredFavorites = useDeferredValue(favorites);
 
   const isMobile = useIsMobile();
   useAutoScroll(trendingScrollRef, { enabled: !isMobile && trendingServices.length >= 3 });
 
+  // Real total if parent passed it; otherwise fall back to curated homepage counts.
+  const displayedServiceCount =
+    totalServiceCount ??
+    (topServices.makeup.length +
+     topServices.hair.length +
+     topServices.skin.length +
+     topServices.nails.length +
+     comboServices.length);
+
   const scrollCategories = (direction: 'left' | 'right') => {
     const el = categoryScrollRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction === 'left' ? -(isMobile ? 220 : 320) : (isMobile ? 220 : 320), behavior: 'smooth' });
+    const amount = isMobile ? 220 : 320;
+    el.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
   };
 
   const toggleFavorite = (id: string) => {
@@ -94,17 +114,15 @@ export default function ClientHomePage({
       id: service.id,
       title: service.title,
       price: service.price,
-      image: service.image || '/images/placeholder.webp'
-    } as any); 
+      image: service.image || '/images/placeholder.webp',
+    } as any);
   };
 
-  // Helper formatting logic to convert dynamic paths into highly readable crawler keywords
-  const formatPathLabel = (path: string) => {
-    return path
+  const formatPathLabel = (path: string) =>
+    path
       .replace(/^\//, '')
       .replace(/-/g, ' ')
       .replace(/\b\w/g, c => c.toUpperCase());
-  };
 
   if (bookingStep === 'booking') {
     return (
@@ -157,7 +175,7 @@ export default function ClientHomePage({
                   accent="pink"
                 />
               ))}
-              
+
               <Link
                 href="/trending"
                 prefetch
@@ -342,7 +360,7 @@ export default function ClientHomePage({
 
         {/* ── TOP SERVICES ── */}
         {[
-          { key: 'makeup', label: 'Makeup', icon: '💄', link: '/makeup', services: topServices.makeup },
+          { key: 'makeup', label: 'Makeup', icon: '💄',   link: '/makeup', services: topServices.makeup },
           { key: 'hair',   label: 'Hair',   icon: '💇‍♀️', link: '/hair',   services: topServices.hair   },
           { key: 'skin',   label: 'Skin',   icon: '✨',   link: '/skin',   services: topServices.skin   },
           { key: 'nails',  label: 'Nails',  icon: '💅',   link: '/nails',  services: topServices.nails  },
@@ -388,18 +406,24 @@ export default function ClientHomePage({
             <div className="flex flex-col items-center">
               <Sparkles className="w-8 h-8 text-purple-600 mb-2" />
               <div className="text-2xl font-bold text-gray-900">
-                {topServices.makeup.length + topServices.hair.length + topServices.skin.length + topServices.nails.length + comboServices.length}+
+                {displayedServiceCount}+
               </div>
               <div className="text-xs text-gray-600">Services</div>
             </div>
             <div className="flex flex-col items-center">
               <Award className="w-8 h-8 text-pink-600 mb-2" />
-              <div className="text-2xl font-bold text-gray-900">4.8</div>
-              <div className="text-xs text-gray-600">⭐ 5000+ Reviews</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+              </div>
+              <div className="text-xs text-gray-600">
+                ⭐ {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Rated'}
+              </div>
             </div>
             <div className="flex flex-col items-center">
               <Users className="w-8 h-8 text-rose-600 mb-2" />
-              <div className="text-2xl font-bold text-gray-900">5000+</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {totalReviews > 0 ? formatCompact(totalReviews) : '5.0K+'}
+              </div>
               <div className="text-xs text-gray-600">Happy Clients</div>
             </div>
           </div>
@@ -417,9 +441,9 @@ export default function ClientHomePage({
         <section className="mb-6">
           <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">Glow-ups & Stories</h2>
           <div className="flex overflow-x-auto space-x-4 pb-4 scrollbar-hide" style={SCROLL_STYLE}>
-            <TestimonialCard name="Priya S."   text="My skin has never looked better! The diamond facial is pure magic."                   image="/images/skin/hydrafacial.webp" />
-            <TestimonialCard name="Ananya R."  text="The bridal makeup team made me feel like an absolute princess on my big day!"         image="/images/makeup/bridal_makeup.webp" />
-            <TestimonialCard name="Maya T."    text="Best hair spa in town. My damaged hair is now silky smooth."                          image="/images/hair/hair_spa.webp" />
+            <TestimonialCard name="Priya S."  text="My skin has never looked better! The diamond facial is pure magic."           image="/images/skin/hydrafacial.webp" />
+            <TestimonialCard name="Ananya R." text="The bridal makeup team made me feel like an absolute princess on my big day!" image="/images/makeup/bridal_makeup.webp" />
+            <TestimonialCard name="Maya T."   text="Best hair spa in town. My damaged hair is now silky smooth."                  image="/images/hair/hair_spa.webp" />
           </div>
         </section>
 
@@ -432,11 +456,10 @@ export default function ClientHomePage({
           <p className="text-sm text-gray-600 mt-1">Book your trial now and save big!</p>
         </section>
 
-        {/* ── PROGRAMMATIC LOCAL & CATEGORY SEO MATRIX FOOTER ── */}
+        {/* ── SEO MATRIX FOOTER ── */}
         <footer className="mt-12 pt-8 border-t border-pink-100 bg-white rounded-2xl p-6 shadow-inner">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            {/* Column 1: Localized Service Paths Index */}
+
             {localSeoPaths.length > 0 && (
               <div>
                 <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
@@ -457,7 +480,6 @@ export default function ClientHomePage({
               </div>
             )}
 
-            {/* Column 2: Core Dedicated Categories Index */}
             {categorySeoPaths.length > 0 && (
               <div>
                 <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
@@ -476,9 +498,9 @@ export default function ClientHomePage({
                 </div>
               </div>
             )}
-            
+
           </div>
-          
+
           <div className="mt-8 pt-4 border-t border-gray-100 text-center">
             <p className="text-[11px] text-gray-400">
               © {new Date().getFullYear()} Kritika Ladies Beauty Parlour. Programmatic Hyperlocal Index Matrix mapped for internal route optimization.
@@ -489,14 +511,8 @@ export default function ClientHomePage({
       </main>
 
       {/* Modals */}
-      {showBeautyQuiz    && <BeautyQuiz    onClose={() => setShowBeautyQuiz(false)} />}
-      {showSkinAnalysis  && <SkinAnalysis  onClose={() => setShowSkinAnalysis(false)} />}
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={() => { setShowLoginModal(false); setBookingStep('booking'); }}
-        onSkipToHome={() => setShowLoginModal(false)}
-      />
+      {showBeautyQuiz   && <BeautyQuiz   onClose={() => setShowBeautyQuiz(false)} />}
+      {showSkinAnalysis && <SkinAnalysis onClose={() => setShowSkinAnalysis(false)} />}
     </div>
   );
 }

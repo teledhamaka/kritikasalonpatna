@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "enabled": true,
+
+  "branding": {
+    "title": "Hair Style Quiz",
+    "subtitle": "Answer a few quick questions and discover your perfect hair look.",
+    "badge": "Personalised Hair Styling",
+    "resultTitle": "Your Hair Style",
+    "resultSubtitle": "Here is the hair look we think will suit you best."
+  },
+
+  "settings": {
+    "showProgress": true,
+    "allowBack": true,
+    "allowSkip": false,
+    "showResultSummary": true,
+    "maximumRecommendations": 4
+  },
+
+  "questions": [
+    {
+      "id": "occasion",
+      "question": "What are you styling your hair for?",
+      "subtitle": "Choose the occasion you are dressing for.",
+      "icon": "✨",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "occasionId",
+      "options": [
+        { "id": "everyday", "label": "Everyday", "emoji": "🌸", "keywords": ["everyday","daily","casual"] },
+        { "id": "office",   "label": "Office",   "emoji": "💼", "keywords": ["office","work","professional"] },
+        { "id": "party",    "label": "Party",    "emoji": "🥂", "keywords": ["party","event","glam"] },
+        { "id": "wedding",  "label": "Wedding",  "emoji": "💍", "keywords": ["wedding","event"] },
+        { "id": "bridal",   "label": "My Wedding / Bridal", "emoji": "👰", "keywords": ["bridal","bride","wedding"] },
+        { "id": "vacation", "label": "Vacation", "emoji": "🌴", "keywords": ["vacation","travel","beach"] }
+      ]
+    },
+    {
+      "id": "outfit",
+      "question": "What are you wearing?",
+      "subtitle": "Your outfit helps us coordinate your hair look.",
+      "icon": "👗",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "outfitId",
+      "options": [
+        { "id": "saree",       "label": "Saree",       "emoji": "🥻" },
+        { "id": "lehenga",     "label": "Lehenga",     "emoji": "✨" },
+        { "id": "western",     "label": "Western",     "emoji": "👗" },
+        { "id": "office-wear", "label": "Office Wear", "emoji": "💼" },
+        { "id": "casual",      "label": "Casual",      "emoji": "👚" },
+        { "id": "party-wear",  "label": "Party Wear",  "emoji": "💃" }
+      ]
+    },
+    {
+      "id": "vibe",
+      "question": "What hair vibe feels most like you?",
+      "subtitle": "Pick the style you would love to see on yourself.",
+      "icon": "💫",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "vibeId",
+      "options": [
+        { "id": "minimal", "label": "Clean & Minimal", "emoji": "🤍" },
+        { "id": "classic", "label": "Classic",         "emoji": "✨" },
+        { "id": "elegant", "label": "Elegant",         "emoji": "💎" },
+        { "id": "cute",    "label": "Cute & Playful",  "emoji": "🎀" },
+        { "id": "glam",    "label": "Glam",            "emoji": "💫" },
+        { "id": "bold",    "label": "Bold",            "emoji": "🔥" },
+        { "id": "luxury",  "label": "Luxury",          "emoji": "👑" }
+      ]
+    },
+    {
+      "id": "colour",
+      "question": "Which hair colour family attracts you?",
+      "subtitle": "Don't overthink it — choose the one you love.",
+      "icon": "🎨",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "colourId",
+      "options": [
+        { "id": "jet-black",        "label": "Jet Black",        "hex": "#111111" },
+        { "id": "chocolate-brown",  "label": "Chocolate Brown",  "hex": "#3E2723" },
+        { "id": "caramel",          "label": "Caramel",          "hex": "#A0522D" },
+        { "id": "honey-blonde",     "label": "Honey Blonde",     "hex": "#D4A574" },
+        { "id": "platinum-blonde",  "label": "Platinum Blonde",  "hex": "#E8E1D5" },
+        { "id": "copper",           "label": "Copper",           "hex": "#B87333" },
+        { "id": "auburn",           "label": "Auburn",           "hex": "#922724" },
+        { "id": "burgundy",         "label": "Burgundy",         "hex": "#800020" },
+        { "id": "mahogany",         "label": "Mahogany",         "hex": "#4A0404" },
+        { "id": "ash-grey",         "label": "Ash Grey",         "hex": "#B2BEB5" },
+        { "id": "rose-gold",        "label": "Rose Gold",        "hex": "#B76E79" },
+        { "id": "lilac",            "label": "Lilac",            "hex": "#B57EDC" }
+      ]
+    },
+    {
+      "id": "length",
+      "question": "How long do you like your hair?",
+      "subtitle": "Choose the length you normally prefer.",
+      "icon": "📏",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "lengthId",
+      "options": [
+        { "id": "short",  "label": "Short",  "emoji": "💇‍♀️" },
+        { "id": "medium", "label": "Medium", "emoji": "💇‍♀️" },
+        { "id": "long",   "label": "Long",   "emoji": "💁‍♀️" }
+      ]
+    },
+    {
+      "id": "finish",
+      "question": "Which finish do you love?",
+      "subtitle": "The finish changes the personality of the whole look.",
+      "icon": "✨",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "finishId",
+      "options": [
+        { "id": "straight",   "label": "Straight / Sleek", "emoji": "✨" },
+        { "id": "glossy",     "label": "Glossy",           "emoji": "🪞" },
+        { "id": "curly",      "label": "Curly",            "emoji": "🌀" },
+        { "id": "wavy",       "label": "Wavy",             "emoji": "🌊" },
+        { "id": "voluminous", "label": "Voluminous",       "emoji": "💫" },
+        { "id": "natural",    "label": "Natural",          "emoji": "🌿" }
+      ]
+    },
+    {
+      "id": "shape",
+      "question": "Which cut shape do you prefer?",
+      "subtitle": "If you are unsure, choose the one that looks closest to your favourite style.",
+      "icon": "💎",
+      "type": "single",
+      "required": true,
+      "preferenceKey": "shapeId",
+      "options": [
+        { "id": "blunt",     "label": "Blunt / Straight", "emoji": "▢" },
+        { "id": "layers",    "label": "Layers",           "emoji": "💇‍♀️" },
+        { "id": "bob",       "label": "Bob",              "emoji": "💅" },
+        { "id": "butterfly", "label": "Butterfly",        "emoji": "🦋" },
+        { "id": "bangs",     "label": "Bangs / Fringe",   "emoji": "✂️" },
+        { "id": "shag",      "label": "Shag / Wolf",      "emoji": "🔥" }
+      ]
+    }
+  ],
+
+  "result": {
+    "showSelections": true,
+    "showHarmony": true,
+    "showRecommendedServices": true,
+    "showBookingButton": true,
+    "showRetakeButton": true,
+
+    "titles": {
+      "bridal":  "Your Bridal Hair Look",
+      "glam":    "Your Glam Hair Look",
+      "minimal": "Your Clean Hair Look",
+      "classic": "Your Classic Hair Look",
+      "bold":    "Your Statement Hair Look",
+      "default": "Your Personalised Hair Look"
+    }
+  }
+}

@@ -6,7 +6,7 @@
       "metadata": {
         "title": "Baal Girna Kaise Roken - 15 Aasaan Gharelu Nuskhe Hair Fall Rokne Ke Liye",
         "excerpt": "Baal girna rok sakte hain aasaan gharelu tarike se. Jaaniye kaise pyaaz, methi, amla aur tel se baal mazboot banaye. Patna ki ladies ke liye simple Hindi tips.",
-        "date": "2025-11-05",
+        "date": "2026-09-05",
         "coverImage": "/images/blog/hair-fall-control-treatment.webp",
         "category": "hair-care",
         "author": "parvatikumari",
@@ -22,7 +22,7 @@
         "readTime": 12
       },
       "seo": {
-        "metaTitle": "Baal Girna Kaise Roken | 15 Aasaan Gharelu Nuskhe - SALONIC Patna",
+        "metaTitle": "Baal Girna Kaise Roken | 15 Aasaan Gharelu Nuskhe - Kritika ladies Beauty Parlour Patna",
         "metaDescription": "Baal gir rahe hain? Janiye 15 aasaan gharelu nuskhe jaise pyaaz ka ras, methi, amla aur tel massage se baal girna kaise roken. Patna ki ladies ke liye simple Hindi me tips.",
         "keywords": [
           "baal girna kaise roken",
@@ -43,7 +43,7 @@
         "openGraph": {
           "title": "Baal Girna Kaise Roken - 15 Aasaan Gharelu Nuskhe",
           "description": "Pyaaz, methi, amla aur dusre gharelu nuskhe se baal girna roken. Patna ki ladies ke liye aasaan Hindi tips.",
-          "image": "/assets/blog/hair-fall-control-treatment.webp",
+          "image": "/images/blog/hair-fall-control-treatment.webp",
           "type": "article"
         },
         "twitter": {
@@ -95,7 +95,7 @@
         "@type": "Article",
         "headline": "Baal Girna Kaise Roken - 15 Aasaan Gharelu Nuskhe",
         "description": "Complete guide on how to stop hair fall using natural home remedies in simple Hindi language for Patna ladies.",
-        "image": "/assets/blog/hair-fall-control-treatment.webp",
+        "image": "/images/blog/hair-fall-control-treatment.webp",
         "author": {
           "@type": "Person",
           "name": "Parvati Kumari"
@@ -127,13 +127,13 @@
       }
     },
     {
-  "slug": "party-makeup-looks-complete-guide-Part-I-basic-and-traditional-outfits-patna",
-  "filePath": "./src/content/posts/party-makeup-looks-complete-guide-Part-1-basic-and-traditional-outfits.md",
+  "slug": "party-makeup-guide-part-1-traditional",
+  "filePath": "./src/content/posts/party-makeup-guide-part-1-traditional.md",
   "metadata": {
     "title": "Party Makeup Guide 2026 – Part 1: Traditional Outfits (Saree, Lehenga, Anarkali)",
     "excerpt": "Saree, Lehenga और Anarkali के साथ कैसा makeup करें? Traditional outfits के लिए complete party makeup guide with step-by-step techniques, colour coordination, और Patna की expert tips।",
     "date": "2026-09-06",
-    "coverImage": "/images/blog/party-makeup-looks-different-outfits.webp",
+    "coverImage": "/images/blog/party-makeup-looks-traditional-outfits.webp",
     "category": "makeup",
     "author": "neelamSharma",
     "tags": [
@@ -174,7 +174,7 @@
     "openGraph": {
       "title": "Party Makeup Guide 2026 – Part 1: Traditional Outfits",
       "description": "Complete guide on party makeup for traditional outfits including saree, lehenga, and anarkali with step-by-step techniques and expert tips.",
-      "image": "/images/blog/party-makeup-looks-different-outfits.webp",
+      "image": "/images/blog/party-makeup-looks-traditional-outfits.webp",
       "type": "article"
     },
     "twitter": {
@@ -201,17 +201,17 @@
     },
     {
       "text": "Part 2: Western & Fusion Styles",
-      "url": "/blog/party-makeup-guide-2026-part-2-western-fusion",
+      "url": "/blog/party-makeup-guide-part-2-western-fusion",
       "anchor": "western and fusion party makeup"
     },
     {
       "text": "Part 3: Color Coordination & Products",
-      "url": "/blog/party-makeup-guide-2026-part-3-color-products",
+      "url": "/blog/party-makeup-guide-part-3-color-coordination",
       "anchor": "color coordination and products"
     },
     {
       "text": "Part 4: Professional Secrets",
-      "url": "/blog/party-makeup-guide-2026-part-4-professional-secrets",
+      "url": "/blog/party-makeup-guide-part-4-professional-secrets",
       "anchor": "professional secrets and hacks"
     }
   ],
@@ -242,7 +242,7 @@
     "@type": "Article",
     "headline": "Party Makeup Guide 2026 – Part 1: Traditional Outfits",
     "description": "Complete guide on party makeup for traditional Indian outfits including saree, lehenga, and anarkali with step-by-step techniques and expert tips.",
-    "image": "https://kritikasalonpatna.com/images/blog/party-makeup-looks-different-outfits.webp",
+    "image": "https://kritikasalonpatna.com/images/blog/party-makeup-looks-traditional-outfits.webp",
     "author": {
       "@type": "Person",
       "name": "Neelam Sharma",
@@ -278,13 +278,474 @@
     "dateModified": "2026-09-06",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://kritikasalonpatna.com/blog/party-makeup-guide-2026-part-1-traditional"
+      "@id": "https://kritikasalonpatna.com/blog/party-makeup-guide-part-1-traditional"
     },
     "articleSection": "Makeup & Beauty",
     "inLanguage": "hi-IN"
   }
     },
-    
+    {
+  "slug": "party-makeup-guide-part-2-western-fusion",
+  "filePath": "./src/content/posts/party-makeup-guide-part-2-western-fusion.md",
+  "metadata": {
+    "title": "Party Makeup Guide 2026 – Part 2: Western & Fusion Styles",
+    "excerpt": "Gown, Western dress, Anarkali और Indo-Western outfits के लिए perfect party makeup guide। Modern and fusion styles with expert tips for Patna parties in 2026.",
+    "date": "2026-09-06",
+    "coverImage": "/images/blog/party-makeup-western-fusion.webp",
+    "category": "makeup",
+    "author": "neelamSharma",
+    "tags": [
+      "western party makeup",
+      "fusion makeup",
+      "gown makeup",
+      "western dress makeup",
+      "indo western outfit makeup",
+      "modern party look",
+      "anarkali makeup",
+      "party makeup tips",
+      "makeup artist patna"
+    ],
+    "featured": true,
+    "readTime": 11
+  },
+  "seo": {
+    "metaTitle": "Party Makeup Guide 2026 – Part 2: Western & Fusion Styles",
+    "metaDescription": "Gown, Western dress, Anarkali और Indo-Western outfits के लिए perfect party makeup guide। Modern styling, fusion looks, और Patna expert tips in 2026.",
+    "keywords": [
+      "party makeup guide",
+      "western party makeup",
+      "fusion makeup styles",
+      "gown makeup tutorial",
+      "western dress makeup",
+      "indo western makeup",
+      "modern party look",
+      "anarkali makeup tips",
+      "party makeup patna",
+      "western outfit makeup",
+      "fusion outfit makeup",
+      "gown ke liye makeup",
+      "western dress makeup ideas",
+      "part 2 party makeup",
+      "cocktail party makeup"
+    ],
+    "focusKeyword": "party makeup guide",
+    "openGraph": {
+      "title": "Party Makeup Guide 2026 – Part 2: Western & Fusion Styles",
+      "description": "Complete guide on party makeup for western and fusion outfits including gown, western dress, and Indo-Western styles.",
+      "image": "/images/blog/party-makeup-western-fusion.webp",
+      "type": "article"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Party Makeup Guide 2026 – Part 2: Western & Fusion Styles",
+      "description": "Learn how to do the perfect party makeup for western and fusion outfits with expert tips."
+    }
+  },
+  "internalLinks": [
+    {
+      "text": "Makeup Services",
+      "url": "/makeup",
+      "anchor": "professional party makeup"
+    },
+    {
+      "text": "Party Makeup Part 1",
+      "url": "/blog/party-makeup-guide-part-1-traditional",
+      "anchor": "traditional party makeup"
+    },
+    {
+      "text": "Party Makeup Part 3",
+      "url": "/blog/party-makeup-guide-part-3-color-coordination",
+      "anchor": "color coordination and products"
+    },
+    {
+      "text": "Party Makeup Part 4",
+      "url": "/blog/party-makeup-guide-part-4-professional-secrets",
+      "anchor": "professional secrets and hacks"
+    },
+    {
+      "text": "Book Appointment",
+      "url": "/booking",
+      "anchor": "book your appointment"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Gown के साथ कैसा makeup करें?",
+      "answer": "Gown के साथ elegant makeup - lightweight base, neutral eyes, और nude/red/berry lips। Evening gown के साथ defined eyes और bold lips भी अच्छे लगते हैं।"
+    },
+    {
+      "question": "Western dress के साथ makeup का style क्या होना चाहिए?",
+      "answer": "Western dress के लिए modern, bold makeup - smokey eyes, nude/pink lips, contouring, और dewy finish। Dress के color के according eye shadow choose करें।"
+    },
+    {
+      "question": "Indo-Western outfit के साथ makeup कैसे coordinate करें?",
+      "answer": "Indo-Western outfits के साथ balance important है। या तो traditional eyes + modern lips करें या modern eyes + traditional lips। या balanced fusion look के लिए medium-intensity makeup + neutral lips।"
+    },
+    {
+      "question": "Anarkali के साथ कौन-से makeup colours best हैं?",
+      "answer": "Pink Anarkali → Rose, mauve, pink; Peach → Peach, coral, warm nude; Blue → Pink, mauve, neutral brown; Green → Peach, rose, bronze; Purple → Mauve, berry, rose।"
+    },
+    {
+      "question": "Western party makeup kitne ghante tikta hai?",
+      "answer": "Professional western party makeup 6-8 घंटे तक fresh रहता है। HD या Airbrush makeup 10-12 घंटे तक perfect रहता है। Setting spray और touch-up kit से longevity बढ़ती है।"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Party Makeup Guide 2026 – Part 2: Western & Fusion Styles",
+    "description": "Complete guide on party makeup for western and fusion outfits including gown, western dress, and Indo-Western styles with step-by-step techniques.",
+    "image": "https://kritikasalonpatna.com/images/blog/party-makeup-western-fusion.webp",
+    "author": {
+      "@type": "Person",
+      "name": "Neelam Sharma",
+      "jobTitle": "Professional Makeup Artist",
+      "worksFor": {
+        "@type": "BeautySalon",
+        "name": "Kritika Ladies Beauty Parlour"
+      }
+    },
+    "publisher": {
+      "@type": "LocalBusiness",
+      "@id": "https://kritikasalonpatna.com/#organization",
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bhootnath Road",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "postalCode": "800001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 25.587406341942586,
+        "longitude": 85.17572682575796
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kritikasalonpatna.com/logo.png"
+      }
+    },
+    "datePublished": "2026-09-06",
+    "dateModified": "2026-09-06",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://kritikasalonpatna.com/blog/party-makeup-guide-part-2-western-fusion"
+    },
+    "articleSection": "Makeup & Beauty",
+    "inLanguage": "hi-IN"
+  }
+},
+{
+  "slug": "party-makeup-guide-part-3-color-coordination",
+  "filePath": "./src/content/posts/party-makeup-guide-part-3-color-coordination.md",
+  "metadata": {
+    "title": "Party Makeup Guide 2026 – Part 3: Color Coordination & Budget-Friendly Products",
+    "excerpt": "Party makeup colour coordination guide with outfit, undertone, and occasion-based selection. Smart product selection and complete makeup kits for every budget in Patna.",
+    "date": "2026-09-06",
+    "coverImage": "/images/blog/party-makeup-color-coordination.webp",
+    "category": "makeup",
+    "author": "neelamSharma",
+    "tags": [
+      "makeup color coordination",
+      "budget makeup products",
+      "party makeup kit",
+      "makeup shopping guide",
+      "skin undertone makeup",
+      "affordable makeup",
+      "party makeup patna",
+      "makeup products india",
+      "patna beauty shopping"
+    ],
+    "featured": true,
+    "readTime": 14
+  },
+  "seo": {
+    "metaTitle": "Party Makeup Guide 2026 – Part 3: Color Coordination & Budget Products",
+    "metaDescription": "Master makeup color coordination for party outfits and learn smart product selection for every budget. Complete makeup kits and shopping guide for Patna.",
+    "keywords": [
+      "makeup color coordination",
+      "budget makeup products",
+      "party makeup kit",
+      "makeup shopping guide",
+      "skin undertone makeup",
+      "affordable makeup",
+      "party makeup patna",
+      "makeup products india",
+      "patna beauty shopping",
+      "color wheel makeup",
+      "complementary colors makeup",
+      "makeup kit on budget",
+      "party makeup products",
+      "part 3 party makeup"
+    ],
+    "focusKeyword": "makeup color coordination",
+    "openGraph": {
+      "title": "Party Makeup Guide 2026 – Part 3: Color Coordination & Budget Products",
+      "description": "Complete guide on makeup color coordination and budget-friendly product selection for party looks in Patna.",
+      "image": "/images/blog/party-makeup-color-coordination.webp",
+      "type": "article"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Party Makeup Guide 2026 – Part 3: Color Coordination & Budget Products",
+      "description": "Learn color coordination and budget product selection for perfect party makeup in Patna."
+    }
+  },
+  "internalLinks": [
+    {
+      "text": "Makeup Services",
+      "url": "/makeup",
+      "anchor": "professional makeup services"
+    },
+    {
+      "text": "Party Makeup Part 1",
+      "url": "/blog/party-makeup-guide-part-1-traditional",
+      "anchor": "traditional party makeup"
+    },
+    {
+      "text": "Party Makeup Part 2",
+      "url": "/blog/party-makeup-guide-part-2-western-fusion",
+      "anchor": "western and fusion styles"
+    },
+    {
+      "text": "Party Makeup Part 4",
+      "url": "/blog/party-makeup-guide-part-4-professional-secrets",
+      "anchor": "professional secrets and hacks"
+    },
+    {
+      "text": "Book Appointment",
+      "url": "/booking",
+      "anchor": "book your appointment"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Makeup colours को outfit के साथ कैसे coordinate करें?",
+      "answer": "Outfit के exact colour को copy न करें। Complementary या analogous colours चुनें। Red outfit के साथ gold/bronze eyes और nude/red lips। Blue outfit के साथ champagne/brown eyes और pink/mauve lips।"
+    },
+    {
+      "question": "Skin undertone कैसे पहचानें?",
+      "answer": "Warm undertone: vein greenish, gold jewellery suits, warm colours look good. Cool undertone: vein bluish, silver jewellery suits, cool colours look good. Neutral: both warm and cool colours suit."
+    },
+    {
+      "question": "Budget makeup kit में क्या होना चाहिए?",
+      "answer": "Beginner kit: Primer, foundation/BB cream, concealer, neutral eyeshadow palette, eyeliner, mascara, blush, 1-2 lipsticks, compact powder। Approx ₹3,000-5,000।"
+    },
+    {
+      "question": "Foundation shade कैसे चुनें?",
+      "answer": "Foundation को jawline के आसपास test करें। Natural light में shade check करें। केवल हाथ के colour के आधार पर foundation न चुनें। Face और neck से match होना चाहिए।"
+    },
+    {
+      "question": "Patna में makeup products कहाँ खरीदें?",
+      "answer": "Online: Nykaa, Amazon, brand websites. Offline: Boring Road, shopping malls, beauty stores, brand counters. Foundation को offline test करना best है।"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Party Makeup Guide 2026 – Part 3: Color Coordination & Budget Products",
+    "description": "Complete guide on makeup color coordination and budget-friendly product selection for party looks in Patna.",
+    "image": "https://kritikasalonpatna.com/images/blog/party-makeup-color-coordination.webp",
+    "author": {
+      "@type": "Person",
+      "name": "Neelam Sharma",
+      "jobTitle": "Professional Makeup Artist",
+      "worksFor": {
+        "@type": "BeautySalon",
+        "name": "Kritika Ladies Beauty Parlour"
+      }
+    },
+    "publisher": {
+      "@type": "LocalBusiness",
+      "@id": "https://kritikasalonpatna.com/#organization",
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bhootnath Road",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "postalCode": "800001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 25.587406341942586,
+        "longitude": 85.17572682575796
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kritikasalonpatna.com/logo.png"
+      }
+    },
+    "datePublished": "2026-09-06",
+    "dateModified": "2026-09-06",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://kritikasalonpatna.com/blog/party-makeup-guide-part-3-color-coordination"
+    },
+    "articleSection": "Makeup & Beauty",
+    "inLanguage": "hi-IN"
+  }
+},
+{
+  "slug": "party-makeup-guide-part-4-professional-secrets",
+  "filePath": "./src/content/posts/party-makeup-guide-part-4-professional-secrets.md",
+  "metadata": {
+    "title": "Party Makeup Guide 2026 – Part 4: Professional Secrets & Quick Hacks",
+    "excerpt": "Professional party makeup secrets, quick 30-minute routine, emergency fixes, photography tips, longevity hacks, and complete checklist for Patna parties.",
+    "date": "2026-09-06",
+    "coverImage": "/images/blog/party-makeup-professional-secrets.webp",
+    "category": "makeup",
+    "author": "neelamSharma",
+    "tags": [
+      "professional makeup secrets",
+      "quick makeup hacks",
+      "30 minute makeup",
+      "emergency makeup fixes",
+      "photography makeup tips",
+      "makeup longevity",
+      "party makeup patna",
+      "makeup checklist",
+      "professional makeup tips"
+    ],
+    "featured": true,
+    "readTime": 13
+  },
+  "seo": {
+    "metaTitle": "Party Makeup Guide 2026 – Part 4: Professional Secrets & Quick Hacks",
+    "metaDescription": "Learn professional party makeup secrets, quick 30-minute routine, emergency fixes, photography tips, and longevity hacks. Complete checklist for Patna parties.",
+    "keywords": [
+      "professional makeup secrets",
+      "quick makeup hacks",
+      "30 minute makeup",
+      "emergency makeup fixes",
+      "photography makeup tips",
+      "makeup longevity",
+      "party makeup patna",
+      "makeup checklist",
+      "professional makeup tips",
+      "party makeup quick fix",
+      "makeup emergency hacks",
+      "photography ready makeup",
+      "long lasting makeup tips",
+      "part 4 party makeup"
+    ],
+    "focusKeyword": "professional party makeup",
+    "openGraph": {
+      "title": "Party Makeup Guide 2026 – Part 4: Professional Secrets & Quick Hacks",
+      "description": "Complete guide on professional party makeup secrets, quick hacks, and practical tips for Patna parties.",
+      "image": "/images/blog/party-makeup-professional-secrets.webp",
+      "type": "article"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Party Makeup Guide 2026 – Part 4: Professional Secrets & Quick Hacks",
+      "description": "Learn professional party makeup secrets and quick hacks for flawless looks in Patna."
+    }
+  },
+  "internalLinks": [
+    {
+      "text": "Makeup Services",
+      "url": "/makeup",
+      "anchor": "professional party makeup services"
+    },
+    {
+      "text": "Party Makeup Part 1",
+      "url": "/blog/party-makeup-guide-part-1-traditional",
+      "anchor": "traditional party makeup"
+    },
+    {
+      "text": "Party Makeup Part 2",
+      "url": "/blog/party-makeup-guide-part-2-western-fusion",
+      "anchor": "western and fusion styles"
+    },
+    {
+      "text": "Party Makeup Part 3",
+      "url": "/blog/party-makeup-guide-part-3-color-coordination",
+      "anchor": "color coordination and products"
+    },
+    {
+      "text": "Bridal Services",
+      "url": "/bridal",
+      "anchor": "bridal beauty services"
+    },
+    {
+      "text": "Book Appointment",
+      "url": "/booking",
+      "anchor": "book your appointment"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Party makeup को लंबे समय तक कैसे टिकाएं?",
+      "answer": "Skin preparation properly करें, thin layers में makeup apply करें, strategic powdering करें, setting spray use करें, और touch-up kit साथ रखें।"
+    },
+    {
+      "question": "30 मिनट में party-ready makeup कैसे करें?",
+      "answer": "Skin prep (5 min) → Cheeks (4 min) → Quick eyes (10 min) → Brows (5 min) → Lips (4 min) → Final check (2 min)। Practice से routine manageable हो जाती है।"
+    },
+    {
+      "question": "Party makeup में common mistakes क्या हैं?",
+      "answer": "Over contouring, too much powder, wrong foundation shade, too many trends together, dirty makeup tools, and not testing makeup in party lighting।"
+    },
+    {
+      "question": "Photography के लिए makeup tips क्या हैं?",
+      "answer": "Foundation और concealer अच्छी तरह blend करें, excess powder avoid करें, face और neck का shade balance check करें, highlighter controlled रखें, और flash में test photo लें।"
+    },
+    {
+      "question": "Emergency makeup fixes कैसे करें?",
+      "answer": "Dry makeup → hydrating mist; Oily T-zone → blotting paper; Faded lipstick → reapply; Smudged eyeliner → cotton bud + micellar water; Mascara smudge → let dry, then remove gently।"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Party Makeup Guide 2026 – Part 4: Professional Secrets & Quick Hacks",
+    "description": "Complete guide on professional party makeup secrets, quick hacks, and practical tips including 30-minute routine, emergency fixes, and photography tips.",
+    "image": "https://kritikasalonpatna.com/images/blog/party-makeup-professional-secrets.webp",
+    "author": {
+      "@type": "Person",
+      "name": "Neelam Sharma",
+      "jobTitle": "Professional Makeup Artist",
+      "worksFor": {
+        "@type": "BeautySalon",
+        "name": "Kritika Ladies Beauty Parlour"
+      }
+    },
+    "publisher": {
+      "@type": "LocalBusiness",
+      "@id": "https://kritikasalonpatna.com/#organization",
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bhootnath Road",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "postalCode": "800001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 25.587406341942586,
+        "longitude": 85.17572682575796
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kritikasalonpatna.com/logo.png"
+      }
+    },
+    "datePublished": "2026-09-06",
+    "dateModified": "2026-09-06",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://kritikasalonpatna.com/blog/party-makeup-guide-part-4-professional-secrets"
+    },
+    "articleSection": "Makeup & Beauty",
+    "inLanguage": "hi-IN"
+  }
+},
     {
       "slug": "bridal-makeup-complete-guide-price-styles-artist-selection-patna",
       "filePath": "./src/content/posts/bridal-makeup-complete-guide.md",
@@ -292,7 +753,7 @@
         "title": "Bridal Makeup Complete Guide 2025 - Price, Styles & Best Artist Selection | Patna",
         "excerpt": "Dulhan ka makeup kaise karaye? Complete bridal makeup guide with HD, Airbrush, Traditional styles, price list, और Patna ki best makeup artist kaise choose karein - सारी जानकारी हिंदी में।",
         "date": "2025-10-15",
-        "coverImage": "/images/blog/bridal-makeup-kritika-salon-patna.webp",
+        "coverImage": "/images/blog/bridal-makeup-kritika-salon.webp",
         "category": "bridal",
         "author": "priyankaVerma",
         "tags": [
@@ -339,7 +800,7 @@
         ],
         "focusKeyword": "bridal makeup patna",
         "openGraph": {
-          "image": "/assets/blog/bridal-makeup-og-patna.webp"
+          "image": "/images/blog/bridal-makeup-kritika-salon.webp"
         },
         "twitter": {
           "card": "summary_large_image"
@@ -404,7 +865,7 @@
         "@type": "Article",
         "headline": "Bridal Makeup Complete Guide 2025 - Price, Styles & Artist Selection",
         "description": "Complete guide on bridal makeup including HD, Airbrush, Traditional styles with price comparison and artist selection tips for Patna brides",
-        "image": "https://kritikasalonpatna.com/assets/blog/bridal-makeup-patna-salon.webp",
+        "image": "https://kritikasalonpatna.com/images/blog/bridal-makeup-kritika-salon.webp",
         "author": {
           "@type": "Person",
           "name": "Priyanka Verma",
@@ -580,14 +1041,295 @@
           "dulhan makeup artist patna cantt"
         ]
       }
+    },
+    {
+  "slug": "bridal-nails-patna-wedding-guide",
+  "filePath": "./src/content/posts/bridal-nails-patna-wedding-guide.md",
+  "metadata": {
+    "title": "Bridal Nails in Patna: Bride के लिए Perfect Nail Design कैसे चुनें?",
+    "excerpt": "पटना की Bride के लिए Bridal Nails कैसे चुनें? Lehenga, Saree, Jewellery और Mehendi के साथ कौन-सा Nail Design, Colour, Shape और Extension अच्छा लगेगा—जानिए आसान bridal nail guide.",
+    "date": "2026-09-06",
+    "coverImage": "/images/blog/bridal-nails-wedding-nails.webp",
+    "category": "bridal",
+    "author": "kritikaSalon",
+    "tags": [
+      "Bridal Nails Patna",
+      "Bridal Nail Art Patna",
+      "Bridal Nail Extensions Patna",
+      "Wedding Nails Patna",
+      "Bride Nails Patna",
+      "Nail Art Patna"
+    ],
+    "featured": true,
+    "readTime": 8
+  },
+  "seo": {
+    "metaTitle": "Bridal Nails in Patna: Bride के लिए Perfect Nail Design Guide",
+    "metaDescription": "पटना की Brides के लिए Bridal Nails guide: Lehenga, Saree, Jewellery और Mehendi के साथ Nail Design, Colour, Shape और Extension कैसे चुनें।",
+    "keywords": [
+      "bridal nails patna",
+      "bridal nail art patna",
+      "bridal nail extensions patna",
+      "wedding nails patna",
+      "bride nails patna",
+      "bridal nail salon patna",
+      "bridal nail designs patna",
+      "nail extensions for bride patna",
+      "wedding nail art patna",
+      "nail salon bhootnath road patna"
+    ],
+    "focusKeyword": "bridal nails patna",
+    "openGraph": {
+      "title": "Bridal Nails in Patna: Complete Wedding Nail Guide",
+      "description": "Learn how to choose the perfect bridal nail design, colour, shape, and extensions for your wedding day in Patna.",
+      "image": "/images/blog/bridal-nails-wedding-nails.webp",
+      "type": "article"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Bridal Nails in Patna: Perfect Nail Design Guide",
+      "description": "Complete guide for brides to choose the perfect nail design, colour, shape, and extensions in Patna."
     }
-    
+  },
+  "internalLinks": [
+    {
+      "text": "Gel Nail Extensions in Patna",
+      "url": "/nail-salon/gel-nail-extensions-patna",
+      "anchor": "Gel Nail Extensions in Patna"
+    },
+    {
+      "text": "Nail Services in Patna",
+      "url": "/nail",
+      "anchor": "Nail Services in Patna"
+    },
+    {
+      "text": "Bridal Nail Extensions Package",
+      "url": "/bridal-nails/bridal-nail-extensions-package-patna",
+      "anchor": "Bridal Nail Extensions Package in Patna"
+    },
+    {
+      "text": "Book Your Appointment",
+      "url": "/booking",
+      "anchor": "Book Your Appointment"
+    },
+    {
+      "text": "Nail Art & Nail Extensions Guide",
+      "url": "/blog/nail-art-nail-extensions-patna-guide",
+      "anchor": "Nail Art & Nail Extensions in Patna Guide"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Bridal nails कब करवाने चाहिए?",
+      "answer": "Wedding से 2-4 weeks पहले design, colour और extension plan करें। 1-2 weeks पहले trial करें और wedding week में final appointment schedule करें।"
+    },
+    {
+      "question": "Bridal nails के लिए कौन-सा shape best है?",
+      "answer": "Almond shape bridal nails के लिए सबसे popular है क्योंकि यह elegant लगता है। Oval, Coffin, Square और Round भी आपके outfit और personal style के अनुसार चुने जा सकते हैं।"
+    },
+    {
+      "question": "Lehenga के साथ कौन-सा nail colour अच्छा लगेगा?",
+      "answer": "Red/Maroon lehenga → Burgundy, nude, gold; Pink/Blush → Soft pink, nude, pearl; Green → Gold, nude, sage; Pastel → French, blush, pearl या soft shimmer।"
+    },
+    {
+      "question": "Bridal nail extensions करवाने चाहिए?",
+      "answer": "अगर natural nails छोटे हैं, uneven हैं, या desired shape नहीं बन पा रही है तो Gel या Acrylic extensions करवा सकती हैं। Gel natural-looking finish देता है, Acrylic structured और dramatic length के लिए अच्छा है।"
+    },
+    {
+      "question": "Bridal nails और mehendi का coordination कैसे करें?",
+      "answer": "अगर Mehendi detailed है तो nails comparatively clean रखें। Minimal Mehendi के साथ detailed Nail Art कर सकती हैं। Traditional bridal look के लिए French, red, gold या nude best हैं।"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Bridal Nails in Patna: Bride के लिए Perfect Nail Design कैसे चुनें?",
+    "description": "Complete guide for bridal nails including design selection, colour coordination, shape, and extensions for Patna brides.",
+    "image": "https://kritikasalonpatna.com/images/blog/bridal-nails-wedding-nails.webp",
+    "author": {
+      "@type": "Organization",
+      "name": "Kritika Ladies Beauty Parlour"
+    },
+    "publisher": {
+      "@type": "LocalBusiness",
+      "@id": "https://kritikasalonpatna.com/#organization",
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bhootnath Road",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "postalCode": "800001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 25.587406341942586,
+        "longitude": 85.17572682575796
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kritikasalonpatna.com/logo.png"
+      }
+    },
+    "datePublished": "2026-09-06",
+    "dateModified": "2026-09-06",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://kritikasalonpatna.com/blog/bridal-nails-patna-wedding-guide"
+    },
+    "articleSection": "Bridal Beauty",
+    "inLanguage": "hi-IN"
+  }
+},
+{
+  "slug": "nail-art-nail-extensions-patna-guide",
+  "filePath": "./src/content/posts/nail-art-nail-extensions-patna-guide.md",
+  "metadata": {
+    "title": "Nail Art & Nail Extensions in Patna: कौन-सा Nail Look आपके लिए सही है?",
+    "excerpt": "पटना में Nail Art या Nail Extensions करवाने का सोच रही हैं? Gel, Acrylic, French, Chrome और Cat Eye में क्या फर्क है और आपके outfit व occasion के लिए कौन-सा look सही रहेगा—जानिए आसान guide में.",
+    "date": "2026-09-06",
+    "coverImage": "/images/blog/nail-art-nail-extensions.webp",
+    "category": "nail-art",
+    "author": "kritikaSalon",
+    "tags": [
+      "Nail Art Patna",
+      "Nail Extensions Patna",
+      "Nail Salon Patna",
+      "Gel Nail Extensions Patna",
+      "French Nails Patna",
+      "Chrome Nails Patna",
+      "Nail Designs Patna"
+    ],
+    "featured": true,
+    "readTime": 7
+  },
+  "seo": {
+    "metaTitle": "Nail Art & Nail Extensions in Patna: कौन-सा Look सही है? - Guide",
+    "metaDescription": "पटना में Nail Art और Nail Extensions के बारे में जानें: Gel, Acrylic, French, Chrome, Cat Eye के फर्क और outfit व occasion के अनुसार सही look चुनें।",
+    "keywords": [
+      "nail art patna",
+      "nail extensions patna",
+      "nail salon patna",
+      "nail art designs patna",
+      "gel nail extensions patna",
+      "acrylic nails patna",
+      "french nails patna",
+      "chrome nails patna",
+      "cat eye nails patna",
+      "nail salon near bhootnath road patna"
+    ],
+    "focusKeyword": "nail art patna",
+    "openGraph": {
+      "title": "Nail Art & Nail Extensions in Patna: Which Look is Right for You?",
+      "description": "Complete guide to choose the perfect nail art or extensions based on your outfit and occasion in Patna.",
+      "image": "/images/blog/nail-art-nail-extensions.webp",
+      "type": "article"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Nail Art & Nail Extensions in Patna Guide",
+      "description": "Learn about Gel, Acrylic, French, Chrome, and Cat Eye nails to choose the perfect look in Patna."
+    }
+  },
+  "internalLinks": [
+    {
+      "text": "Nail Services in Patna",
+      "url": "/nail",
+      "anchor": "Nail Services in Patna"
+    },
+    {
+      "text": "Gel Nail Extensions in Patna",
+      "url": "/nail-salon/gel-nail-extensions-patna",
+      "anchor": "Gel Nail Extensions in Patna"
+    },
+    {
+      "text": "BIAB / Builder Gel Nails in Patna",
+      "url": "/nail-salon/biab-builder-gel-nails-patna",
+      "anchor": "BIAB / Builder Gel Nails in Patna"
+    },
+    {
+      "text": "Bridal Nails in Patna Guide",
+      "url": "/blog/bridal-nails-patna-wedding-guide",
+      "anchor": "Bridal Nails in Patna Complete Wedding Guide"
+    },
+    {
+      "text": "Book Your Nail Appointment",
+      "url": "/booking",
+      "anchor": "Book Your Nail Appointment"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Nail Art और Nail Extensions में क्या अंतर है?",
+      "answer": "Nail Art में natural nails पर design, colour या finish बनाई जाती है। Nail Extensions में nails की length और shape बढ़ाने के लिए additional material (Gel या Acrylic) इस्तेमाल किया जाता है।"
+    },
+    {
+      "question": "Gel और Acrylic extensions में कौन बेहतर है?",
+      "answer": "Gel natural-looking और glossy finish देता है, everyday और bridal looks के लिए best है। Acrylic strong और structured है, dramatic shapes और length के लिए अच्छा है।"
+    },
+    {
+      "question": "Office के लिए कौन-सी nails best हैं?",
+      "answer": "Office के लिए Nude, soft pink, French या short glossy nails elegant और practical choice हैं। बहुत ज्यादा decoration या long nails avoid करें।"
+    },
+    {
+      "question": "Chrome nails किस occasion के लिए अच्छे हैं?",
+      "answer": "Chrome nails party, wedding, reception और festive outfits के लिए best हैं। Metallic और glamorous finish इन्हें special occasions के लिए perfect बनाती है।"
+    },
+    {
+      "question": "BIAB / Builder Gel क्या है?",
+      "answer": "BIAB (Builder In A Bottle) एक gel-based product है जो natural nails को मजबूत बनाता है और थोड़ी extra length देता है। Natural-looking, clean और polished everyday look के लिए best है।"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Nail Art & Nail Extensions in Patna: Complete Guide",
+    "description": "Complete guide on choosing the right nail art or extensions for your outfit and occasion in Patna.",
+    "image": "https://kritikasalonpatna.com/images/blog/nail-art-nail-extensions.webp",
+    "author": {
+      "@type": "Organization",
+      "name": "Kritika Ladies Beauty Parlour"
+    },
+    "publisher": {
+      "@type": "LocalBusiness",
+      "@id": "https://kritikasalonpatna.com/#organization",
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bhootnath Road",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "postalCode": "800001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 25.587406341942586,
+        "longitude": 85.17572682575796
+      },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kritikasalonpatna.com/logo.png"
+      }
+    },
+    "datePublished": "2026-09-06",
+    "dateModified": "2026-09-06",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://kritikasalonpatna.com/blog/nail-art-nail-extensions-patna-guide"
+    },
+    "articleSection": "Nail Art",
+    "inLanguage": "hi-IN"
+  }
+}
+
   ],
   "authors": {
     "neelamSharma": {
       "id": "neelamSharma",
       "name": "Neelam Sharma",
-      "avatar": "/assets/images/all-services.webp",
+      "avatar": "/images/authors/all-services.webp",
       "bio": "Professional Makeup Artist with 8+ years experience. Specialized in party makeup, bridal makeup, and fashion shows. Trained from Pearl Academy Delhi.",
       "expertise": [
         "Party Makeup",
@@ -667,7 +1409,7 @@
     "kritikaSalon": {
   "id": "kritikaSalon",
   "name": "Kritika Ladies Beauty Parlour",
-  "avatar": "/images/authors/kritika-salon-logo.webp",
+  "avatar": "/images/authors/all-services.webp",
   "bio": "Kritika Ladies Beauty Parlour is the leading beauty and wellness destination in Patna, offering expert makeup, hair, nail, and bridal services.",
   "expertise": [
     "Bridal Makeup",

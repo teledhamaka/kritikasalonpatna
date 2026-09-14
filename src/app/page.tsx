@@ -23,8 +23,55 @@ const ALL_SERVICES: Service[] = [
   ...comboServices,
 ] as Service[];
 
+// ✅ Real total unique service count across every category JSON.
+// Using a Set guards against accidental duplicate IDs across files.
+const TOTAL_SERVICE_COUNT = new Set(ALL_SERVICES.map(s => s.id)).size;
+
 const HOMEPAGE_SERVICES  = ALL_SERVICES.filter(s => s.isHomepage === true);
 const TOTAL_HOMEPAGE_SERVICES = HOMEPAGE_SERVICES.length;
+
+// ─── Rating Aggregation ────────────────────────────────────────────────────────
+// Weighted average: services with more reviews contribute more.
+// Σ(rating × reviewCount) / Σ(reviewCount) — statistically correct.
+interface RatingStats {
+  averageRating:     number;
+  totalReviews:      number;
+  totalRatedServices: number;
+}
+
+const computeRatingStats = (services: Service[]): RatingStats => {
+  let weightedSum = 0;
+  let totalReviews = 0;
+  let simpleSum = 0;
+  let ratedCount = 0;
+
+  for (const s of services) {
+    const rating  = Number(s.rating) || 0;
+    const reviews = Number(s.reviewCount) || 0;
+    if (rating <= 0) continue;
+
+    weightedSum  += rating * reviews;
+    totalReviews += reviews;
+    simpleSum    += rating;
+    ratedCount   += 1;
+  }
+
+  // Prefer weighted; fall back to simple average; fall back to 0.
+  const averageRating =
+    totalReviews > 0
+      ? weightedSum / totalReviews
+      : ratedCount > 0
+        ? simpleSum / ratedCount
+        : 0;
+
+  return {
+    averageRating: Math.round(averageRating * 10) / 10, // 1 decimal place
+    totalReviews,
+    totalRatedServices: ratedCount,
+  };
+};
+
+const RATING_STATS = computeRatingStats(ALL_SERVICES);
 
 const toHomepageDTO = (service: Service): HomepageService => ({
   id:               service.id,
@@ -138,10 +185,7 @@ const topServicesDTO = {
 };
 
 // ─── Pre-computed SEO Link Slices ───
-// Extracts compiled hyper-local landing slugs from public/seo.json
 const LOCAL_SEO_PATHS: string[] = seoData.dynamicPageGeneration?.combinedPages?.examples || [];
-
-// Maps individual dynamic categorical entry URLs cleanly
 const CATEGORY_SEO_PATHS: string[] = ['/makeup', '/skin', '/hair', '/nails', '/combo'];
 
 // ─── Metadata Preparation ───
@@ -161,7 +205,7 @@ const HOME_KEYWORDS = [
 ].join(', ');
 
 const generateDescription = () =>
-  `⭐ ${seoData.business.rating} Rated ${seoData.business.name} in ${seoData.business.address.city}. ` +
+  `⭐ ${RATING_STATS.averageRating} Rated ${seoData.business.name} in ${seoData.business.address.city}. ` +
   `Lakme Academy Delhi Trained Cosmetologist. ` +
   `${TOTAL_HOMEPAGE_SERVICES}+ Premium Beauty Services — Bridal Makeup, HD Makeup, Hair Spa, Keratin, ` +
   `Hydra Facial, Nail Art & Combo Packages. Trusted by ${seoData.business.totalReviews}+ happy clients. ` +
@@ -216,7 +260,7 @@ export const metadata: Metadata = {
     'geo.placename':    `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position':     `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     ICBM:               `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    rating:             seoData.business.rating.toString(),
+    rating:             RATING_STATS.averageRating.toString(),
     'service-category': 'Beauty Salon, Bridal Makeup, Hair Care, Skin Treatment, Nail Services',
     'business-hours':   seoData.business.workingHours.weekdays,
     'price-range':      '₹₹-₹₹₹',
@@ -266,8 +310,8 @@ const generateRichServiceOffer = (service: Service) => {
       ...(service.rating && service.reviewCount && service.reviewCount >= 5 && {
         aggregateRating: {
           '@type':      'AggregateRating',
-          ratingValue:  (seoData.business.rating || 0).toString(),
-          reviewCount:  (seoData.business.totalReviews || 0).toString(),
+          ratingValue:  (service.rating || 0).toString(),
+          reviewCount:  (service.reviewCount || 0).toString(),
           bestRating:   '5',
           worstRating:  '1',
         },
@@ -409,8 +453,8 @@ const homeStructuredData = {
       ],
       aggregateRating: {
         '@type':      'AggregateRating',
-        ratingValue:  seoData.business.rating.toString(),
-        reviewCount:  seoData.business.totalReviews.toString(),
+        ratingValue:  RATING_STATS.averageRating.toString(),
+        reviewCount:  RATING_STATS.totalReviews.toString(),
         bestRating:   '5',
         worstRating:  '1',
       },
@@ -500,6 +544,9 @@ export default function HomePage() {
         comboServices={comboServicesDTO}
         bridalServices={bridalServicesDTO}
         topServices={topServicesDTO}
+        totalServiceCount={TOTAL_SERVICE_COUNT}
+        averageRating={RATING_STATS.averageRating}
+        totalReviews={RATING_STATS.totalReviews}
         localSeoPaths={LOCAL_SEO_PATHS}
         categorySeoPaths={CATEGORY_SEO_PATHS}
       />

@@ -1,33 +1,72 @@
-// app/hair/page.tsx - UPDATED TO MATCH NAIL PAGE PATTERNS
+// app/hair/page.tsx - SYNCHRONIZED WITH HOMEPAGE & NAILS PATTERNS
 import { Metadata } from 'next';
 import ClientHairPage from './ClientHairPage';
 import { Service } from '../../types/service';
 import hairServices from '../../../public/hair_services.json';
 import seoData from '../../../public/seo.json';
 
-// FIXED: Generate limited keywords (top 60)
+// ─── Rating Aggregation ────────────────────────────────────────────────────────
+// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
+interface RatingStats {
+  averageRating:      number;
+  totalReviews:       number;
+  totalRatedServices: number;
+}
+
+const computeRatingStats = (services: Service[]): RatingStats => {
+  let weightedSum = 0;
+  let totalReviews = 0;
+  let simpleSum = 0;
+  let ratedCount = 0;
+
+  for (const s of services) {
+    const rating  = Number(s.rating) || 0;
+    const reviews = Number(s.reviewCount) || 0;
+    if (rating <= 0) continue;
+
+    weightedSum  += rating * reviews;
+    totalReviews += reviews;
+    simpleSum    += rating;
+    ratedCount   += 1;
+  }
+
+  const averageRating =
+    totalReviews > 0
+      ? weightedSum / totalReviews
+      : ratedCount > 0
+        ? simpleSum / ratedCount
+        : 0;
+
+  return {
+    averageRating: Math.round(averageRating * 10) / 10,
+    totalReviews,
+    totalRatedServices: ratedCount,
+  };
+};
+
+const RATING_STATS = computeRatingStats(hairServices as Service[]);
+
+// ─── Keywords ──────────────────────────────────────────────────────────────────
 const generateHairKeywords = () => {
   const seoKeywords = seoData.seo.serviceSpecificKeywords.hairServices || [];
   const locationKeywords = seoData.seo.locationBasedKeywords.ultraLocal || [];
   const serviceKeywords = hairServices.flatMap((service: any) => service.seoKeywords || []);
   
-  // FIXED: Limit to top 60 keywords
   return [...new Set([...seoKeywords, ...locationKeywords, ...serviceKeywords])].slice(0, 60);
 };
 
 const HAIR_KEYWORDS = generateHairKeywords();
 
-// FIXED: Generate description using city field
+// ─── Description ───────────────────────────────────────────────────────────────
 const generateDescription = () => {
   const serviceCount = hairServices.length;
   const categories = [...new Set(hairServices.map((s: any) => s.category))];
   const minPrice = Math.min(...hairServices.map((s: any) => s.price));
   const maxPrice = Math.max(...hairServices.map((s: any) => s.price));
   
-  return `⭐${seoData.business.rating} Rated Professional Hair Services in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${seoData.business.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
+  return `⭐${RATING_STATS.averageRating} Rated Professional Hair Services in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${RATING_STATS.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
 };
 
-// FIXED: Using city instead of locality
 const PAGE_TITLE = `Best Hair Salon & Treatment in ${seoData.business.address.city} | Keratin, Hair Spa, Coloring | ${seoData.business.name}`;
 
 export const metadata: Metadata = {
@@ -57,7 +96,6 @@ export const metadata: Metadata = {
     title: `Best Hair Salon ${seoData.business.address.city} | ${seoData.business.name}`,
     description: generateDescription(),
     images: [`${seoData.business.contact.website}/images/hair/hair-twitter-card.jpg`],
-    // FIXED: Proper Twitter handle format
     creator: `@${seoData.business.socialMedia.instagram.replace('@', '')}`
   },
 
@@ -86,7 +124,7 @@ export const metadata: Metadata = {
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    'rating': seoData.business.rating.toString(),
+    'rating': RATING_STATS.averageRating.toString(),
     'service-category': 'Hair Care, Treatment, Styling, Coloring, Keratin',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -97,7 +135,6 @@ export const metadata: Metadata = {
   }
 };
 
-// FIXED: Enhanced service offers - limited to top 20
 const generateServiceOffers = () => {
   return hairServices
     .sort((a: any, b: any) => (b.bookingCount || 0) - (a.bookingCount || 0))
@@ -174,15 +211,15 @@ const hairStructuredData = {
       ],
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": seoData.business.rating.toString(),
-        "reviewCount": seoData.business.totalReviews.toString(),
+        "ratingValue": RATING_STATS.averageRating.toString(),
+        "reviewCount": RATING_STATS.totalReviews.toString(),
         "bestRating": "5",
         "worstRating": "1"
       },
       "makesOffer": generateServiceOffers(),
       "areaServed": {
         "@type": "City",
-        "name": "Patna"
+        "name": seoData.business.address.city
       },
       "sameAs": [
         `https://instagram.com/${seoData.business.socialMedia.instagram}`,
@@ -277,7 +314,7 @@ const generateFAQSchema = () => {
 };
 
 const getAllServices = (): Service[] => {
-  return hairServices as unknown as Service[];
+  return hairServices as Service[];
 };
 
 const getTrendingServices = (allServices: Service[]): Service[] => {
@@ -314,6 +351,8 @@ export default function HairPage() {
       <ClientHairPage 
         allServices={allServices}
         trendingServices={trendingServices}
+        averageRating={RATING_STATS.averageRating}
+        totalReviews={RATING_STATS.totalReviews}
       />
     </>
   );

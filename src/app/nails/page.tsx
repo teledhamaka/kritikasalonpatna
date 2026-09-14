@@ -5,7 +5,48 @@ import { Service } from '../../types/service';
 import nailServices from '../../../public/nail_services.json';
 import seoData from '../../../public/seo.json';
 
-// Generate limited keywords (top 60) matching Master System criteria
+// ─── Rating Aggregation ────────────────────────────────────────────────────────
+// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
+interface RatingStats {
+  averageRating:      number;
+  totalReviews:       number;
+  totalRatedServices: number;
+}
+
+const computeRatingStats = (services: Service[]): RatingStats => {
+  let weightedSum = 0;
+  let totalReviews = 0;
+  let simpleSum = 0;
+  let ratedCount = 0;
+
+  for (const s of services) {
+    const rating  = Number(s.rating) || 0;
+    const reviews = Number(s.reviewCount) || 0;
+    if (rating <= 0) continue;
+
+    weightedSum  += rating * reviews;
+    totalReviews += reviews;
+    simpleSum    += rating;
+    ratedCount   += 1;
+  }
+
+  const averageRating =
+    totalReviews > 0
+      ? weightedSum / totalReviews
+      : ratedCount > 0
+        ? simpleSum / ratedCount
+        : 0;
+
+  return {
+    averageRating: Math.round(averageRating * 10) / 10,
+    totalReviews,
+    totalRatedServices: ratedCount,
+  };
+};
+
+const RATING_STATS = computeRatingStats(nailServices as Service[]);
+
+// ─── Keywords ──────────────────────────────────────────────────────────────────
 const generateNailKeywords = () => {
   const nailSeoKeywords = seoData.seo.serviceSpecificKeywords.nailServices || [];
   const locationKeywords = seoData.seo.locationBasedKeywords.ultraLocal || [];
@@ -16,14 +57,14 @@ const generateNailKeywords = () => {
 
 const NAIL_KEYWORDS = generateNailKeywords();
 
-// Standardized structure logic avoiding locality fallback leaks
+// ─── Description ───────────────────────────────────────────────────────────────
 const generateDescription = () => {
   const serviceCount = nailServices.length;
   const categories = [...new Set(nailServices.map((s: any) => s.category))];
   const minPrice = Math.min(...nailServices.map((s: any) => s.price));
   const maxPrice = Math.max(...nailServices.map((s: any) => s.price));
   
-  return `⭐${seoData.business.rating} Rated Nail Art & Extension Studio in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${seoData.business.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
+  return `⭐${RATING_STATS.averageRating} Rated Nail Art & Extension Studio in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${RATING_STATS.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
 };
 
 const PAGE_TITLE = `Best Nail Art, Extension & Manicure Salon in ${seoData.business.address.city} | ${seoData.business.name}`;
@@ -83,7 +124,7 @@ export const metadata: Metadata = {
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    'rating': seoData.business.rating.toString(),
+    'rating': RATING_STATS.averageRating.toString(),
     'service-category': 'Nail Art & Salon Services',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -170,8 +211,8 @@ const nailStructuredData = {
       ],
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": seoData.business.rating.toString(),
-        "reviewCount": seoData.business.totalReviews.toString(),
+        "ratingValue": RATING_STATS.averageRating.toString(),
+        "reviewCount": RATING_STATS.totalReviews.toString(),
         "bestRating": "5",
         "worstRating": "1"
       },
@@ -310,6 +351,8 @@ export default function NailPage() {
       <ClientNailsPage 
         allServices={allServices}
         trendingServices={trendingServices}
+        averageRating={RATING_STATS.averageRating}
+        totalReviews={RATING_STATS.totalReviews}
       />
     </>
   );

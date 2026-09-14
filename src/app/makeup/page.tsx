@@ -1,11 +1,52 @@
-// app/makeup/page.tsx - SEPARATED SERVER COMPONENT WITH FULL SEO & SCHEMA
+// app/makeup/page.tsx - SYNCHRONIZED WITH HOMEPAGE, NAILS & HAIR PATTERNS
 import { Metadata } from 'next';
 import ClientMakeupPage from './ClientMakeupPage';
 import { Service } from '../../types/service';
-import makeupServices from '../../../public/makeup_services.json'; // Make sure this JSON exists
+import makeupServices from '../../../public/makeup_services.json';
 import seoData from '../../../public/seo.json';
 
-// Generate optimized keywords tailored for makeup services (limited to top 60)
+// ─── Rating Aggregation ────────────────────────────────────────────────────────
+// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
+interface RatingStats {
+  averageRating:      number;
+  totalReviews:       number;
+  totalRatedServices: number;
+}
+
+const computeRatingStats = (services: Service[]): RatingStats => {
+  let weightedSum = 0;
+  let totalReviews = 0;
+  let simpleSum = 0;
+  let ratedCount = 0;
+
+  for (const s of services) {
+    const rating  = Number(s.rating) || 0;
+    const reviews = Number(s.reviewCount) || 0;
+    if (rating <= 0) continue;
+
+    weightedSum  += rating * reviews;
+    totalReviews += reviews;
+    simpleSum    += rating;
+    ratedCount   += 1;
+  }
+
+  const averageRating =
+    totalReviews > 0
+      ? weightedSum / totalReviews
+      : ratedCount > 0
+        ? simpleSum / ratedCount
+        : 0;
+
+  return {
+    averageRating: Math.round(averageRating * 10) / 10,
+    totalReviews,
+    totalRatedServices: ratedCount,
+  };
+};
+
+const RATING_STATS = computeRatingStats(makeupServices as Service[]);
+
+// ─── Keywords ──────────────────────────────────────────────────────────────────
 const generateMakeupKeywords = () => {
   const seoKeywords = seoData.seo.serviceSpecificKeywords.makeupServices || [];
   const locationKeywords = seoData.seo.locationBasedKeywords.ultraLocal || [];
@@ -16,14 +57,14 @@ const generateMakeupKeywords = () => {
 
 const MAKEUP_KEYWORDS = generateMakeupKeywords();
 
-// Generate dynamic hyper-local description
+// ─── Description ───────────────────────────────────────────────────────────────
 const generateDescription = () => {
   const serviceCount = makeupServices.length;
   const categories = [...new Set(makeupServices.map((s: any) => s.category))];
   const minPrice = Math.min(...makeupServices.map((s: any) => s.price));
   const maxPrice = Math.max(...makeupServices.map((s: any) => s.price));
   
-  return `⭐${seoData.business.rating} Rated Premium Makeup Artists in ${seoData.business.address.city}. ${serviceCount}+ Luxury Packages including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${seoData.business.totalReviews}+ Bridal Transformations. Book: ${seoData.business.contact.phone}`;
+  return `⭐${RATING_STATS.averageRating} Rated Premium Makeup Artists in ${seoData.business.address.city}. ${serviceCount}+ Luxury Packages including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${RATING_STATS.totalReviews}+ Bridal Transformations. Book: ${seoData.business.contact.phone}`;
 };
 
 const PAGE_TITLE = `Best Bridal Makeup Artist & Party Makeovers in ${seoData.business.address.city} | HD, Airbrush | ${seoData.business.name}`;
@@ -83,7 +124,7 @@ export const metadata: Metadata = {
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    'rating': seoData.business.rating.toString(),
+    'rating': RATING_STATS.averageRating.toString(),
     'service-category': 'Bridal Makeup, Party Makeup, Airbrush Makeup, Engagement Makeover',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -94,7 +135,6 @@ export const metadata: Metadata = {
   }
 };
 
-// Generate high-value markup service listings for JSON-LD (capped at top 20 to preserve document weight)
 const generateServiceOffers = () => {
   return makeupServices
     .sort((a: any, b: any) => (b.bookingCount || 0) - (a.bookingCount || 0))
@@ -171,15 +211,15 @@ const makeupStructuredData = {
       ],
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": seoData.business.rating.toString(),
-        "reviewCount": seoData.business.totalReviews.toString(),
+        "ratingValue": RATING_STATS.averageRating.toString(),
+        "reviewCount": RATING_STATS.totalReviews.toString(),
         "bestRating": "5",
         "worstRating": "1"
       },
       "makesOffer": generateServiceOffers(),
       "areaServed": {
         "@type": "City",
-        "name": "Patna"
+        "name": seoData.business.address.city
       },
       "sameAs": [
         `https://instagram.com/${seoData.business.socialMedia.instagram}`,
@@ -274,7 +314,7 @@ const generateFAQSchema = () => {
 };
 
 const getAllServices = (): Service[] => {
-  return makeupServices as unknown as Service[];
+  return makeupServices as Service[];
 };
 
 const getTrendingServices = (allServices: Service[]): Service[] => {
@@ -311,6 +351,8 @@ export default function MakeupPage() {
       <ClientMakeupPage 
         allServices={allServices}
         trendingServices={trendingServices}
+        averageRating={RATING_STATS.averageRating}
+        totalReviews={RATING_STATS.totalReviews}
       />
     </>
   );

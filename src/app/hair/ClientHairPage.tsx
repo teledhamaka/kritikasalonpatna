@@ -1,15 +1,11 @@
 "use client";
 
 import { useState, useRef, useCallback, useMemo } from 'react';
-import Image from 'next/image';
 import dynamic from 'next/dynamic';
-import { ArrowRight, Star, Clock, TrendingUp, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { ArrowRight, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Service } from '../../types/service';
-import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
-import ServiceSkeleton from '../../components/ServiceSkeleton';
 import TrendingCard from '../../components/TrendingCard';
 import ServiceCard from '../../components/ServiceCard';
 import { useIsMobile } from '../../hooks/useIsMobile';
@@ -18,66 +14,50 @@ import { SCROLL_STYLE } from '../../constants/ui';
 import { getServiceUrl } from '../../utils/serviceUrl';
 
 const ServiceDetailModal = dynamic(() => import('../../components/ServiceDetailModal'), { ssr: false });
-const BeautyQuiz = dynamic(() => import('../../components/BeautyQuiz'), { ssr: false });
-const SkinAnalysis = dynamic(() => import('../../components/SkinAnalysis'), { ssr: false });
 const TestimonialCard = dynamic(() => import('../../components/TestimonialCard'));
-const LoginModal = dynamic(() => import('../../components/LoginModal'), { ssr: false });
 const BookingFlow = dynamic(() => import('../../components/booking/BookingFlow'), { ssr: false });
+
+/* NEW: Hair Suite components */
+const HairLookStudio = dynamic(() => import('../../components/hair/HairLookStudio'), { ssr: false });
+const HairStyleQuiz = dynamic(() => import('../../components/hair/HairStyleQuiz'), { ssr: false });
+const AIHairAnalysis = dynamic(() => import('../../components/hair/AIHairAnalysis'), { ssr: false });
 
 interface ClientHairPageProps {
   allServices: Service[];
   trendingServices: Service[];
+  averageRating?: number;
+  totalReviews?: number;
 }
 
+const formatCompact = (n: number): string => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
+  if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K+`;
+  return `${n}+`;
+};
+
 const HAIR_SUBCATEGORIES = [
-  {
-    id: 'hair-treatment',
-    title: 'Hair Treatment',
-    description: 'Spa, keratin & deep conditioning',
-    image: '/images/hair/hair_spa.webp',
-    icon: '💆‍♀️',
-    color: 'from-blue-500 to-cyan-600',
-    targetCategory: 'Hair Treatment'
-  },
-  {
-    id: 'hair-cut',
-    title: 'Hair Cut',
-    description: 'Precision cuts & trims',
-    image: '/images/hair/layered_cut.webp',
-    icon: '✂️',
-    color: 'from-rose-500 to-red-600',
-    targetCategory: 'Hair Cut'
-  },    
-  {
-    id: 'hair-color',
-    title: 'Hair Color',
-    description: 'Global, highlights & balayage',
-    image: '/images/hair/hair_color.webp',
-    icon: '🎨',
-    color: 'from-purple-500 to-pink-600',
-    targetCategory: 'Hair Color'
-  },
-  {
-    id: 'hair-styling',
-    title: 'Hair Styling',
-    description: 'Blow-dry, curls & updos',
-    image: '/images/hair/hair_curling.webp',
-    icon: '✨',
-    color: 'from-amber-500 to-orange-600',
-    targetCategory: 'Hair Styling'
-  }
+  { id: 'hair-treatment', title: 'Hair Treatment', description: 'Spa, keratin & deep conditioning', image: '/images/hair/hair_spa.webp', icon: '💆‍♀️', color: 'from-blue-500 to-cyan-600', targetCategory: 'Hair Treatment' },
+  { id: 'hair-cut',       title: 'Hair Cut',       description: 'Precision cuts & trims',           image: '/images/hair/layered_cut.webp', icon: '✂️', color: 'from-rose-500 to-red-600', targetCategory: 'Hair Cut' },
+  { id: 'hair-color',     title: 'Hair Color',     description: 'Global, highlights & balayage',    image: '/images/hair/hair_color.webp', icon: '🎨', color: 'from-purple-500 to-pink-600', targetCategory: 'Hair Color' },
+  { id: 'hair-styling',   title: 'Hair Styling',   description: 'Blow-dry, curls & updos',          image: '/images/hair/hair_curling.webp', icon: '✨', color: 'from-amber-500 to-orange-600', targetCategory: 'Hair Styling' },
 ] as const;
 
-export default function ClientHairPage({ allServices, trendingServices }: ClientHairPageProps) {
-  const router = useRouter();
+export default function ClientHairPage({
+  allServices,
+  trendingServices,
+  averageRating = 0,
+  totalReviews = 0,
+}: ClientHairPageProps) {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [showServiceDetail, setShowServiceDetail] = useState(false);
-  const [showBeautyQuiz, setShowBeautyQuiz] = useState(false);
-  const [showSkinAnalysis, setShowSkinAnalysis] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [bookingStep, setBookingStep] = useState<'browsing' | 'booking'>('browsing');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+
+  /* NEW: Hair discovery tools */
+  const [showHairLookStudio, setShowHairLookStudio] = useState(false);
+  const [showHairQuiz, setShowHairQuiz] = useState(false);
+  const [showAIAnalysis, setShowAIAnalysis] = useState(false);
 
   const scrollRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const trendingScrollRef = useRef<HTMLDivElement>(null);
@@ -85,8 +65,17 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
   const isMobile = useIsMobile();
   useAutoScroll(trendingScrollRef, { enabled: !isMobile && trendingServices.length >= 3 });
 
-  const { isLoggedIn } = useAuth();
   const { addToCart } = useBooking();
+
+  const handleBookService = useCallback(
+    (service: Service) => {
+      addToCart(service);
+      setShowHairLookStudio(false);
+      setShowHairQuiz(false);
+      setShowAIAnalysis(false);
+    },
+    [addToCart],
+  );
 
   const servicesByCategory = useMemo(() => {
     const map = new Map<string, Service[]>();
@@ -120,7 +109,7 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 safe-area-inset overflow-x-hidden w-full">
       <main className="max-w-7xl mx-auto px-4 py-6 pb-6 md:pb-8 safe-area-inset w-full overflow-x-hidden">
 
-        {/* ── TRENDING HAIR SERVICES ───────────────────────────────────────── */}
+        {/* ── TRENDING ─────────────────────────────────────────────────────── */}
         {trendingServices.length > 0 && (
           <section className="bg-gradient-to-r from-blue-50 via-purple-50 to-cyan-50 rounded-2xl p-4 mb-6 border border-blue-200">
             <div className="flex items-center justify-between mb-4">
@@ -171,7 +160,7 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
           </section>
         )}
 
-        {/* ── HORIZONTAL SECTIONS FOR EACH HAIR SUBCATEGORY ───────────────── */}
+        {/* ── HORIZONTAL SUBCATEGORIES ─────────────────────────────────────── */}
         <div id="hair-services-start">
           {HAIR_SUBCATEGORIES.map(category => {
             const services = servicesByCategory.get(category.id) || [];
@@ -227,27 +216,77 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
           })}
         </div>
 
-        {/* ── DISCOVERY TOOLS ─────────────────────────────────────────────── */}
-        <section className="mb-8" aria-label="Hair consultation tools">
-          <h2 className="text-lg font-bold text-gray-800 mb-3 text-center">💇‍♀️ Discover Your Perfect Hair Care</h2>
-          <div className="grid grid-cols-2 gap-3">
+        {/* ── HAIR LOOK DISCOVERY (NEW) ────────────────────────────────────── */}
+        <section className="mb-8" aria-labelledby="hair-look-heading">
+          <div className="mb-4 text-center">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-bold text-blue-600 shadow-sm">
+              ✨ Personalised Hair Styling
+            </div>
+            <h2 id="hair-look-heading" className="text-xl font-bold text-gray-900">
+              Find Your Perfect Hair Look
+            </h2>
+            <p className="mx-auto mt-1 max-w-xl text-xs leading-relaxed text-gray-500">
+              Choose a colour, tell us your style, or upload a hair photo.
+              We&apos;ll help you discover a look that matches you.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {/* HAIR COLOUR WHEEL */}
             <button
-              onClick={() => setShowBeautyQuiz(true)}
-              className="bg-gradient-to-br from-blue-50 to-cyan-100 p-4 rounded-xl hover:shadow-lg transition-all flex flex-col items-center text-center border-2 border-blue-200 active:scale-[0.98]"
+              type="button"
+              onClick={() => setShowHairLookStudio(true)}
+              className="group rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg active:scale-[0.98]"
             >
-              <span className="text-3xl mb-2">💆‍♀️</span>
-              <h3 className="font-bold text-blue-800 text-sm">Hair Care Quiz</h3>
-              <p className="text-xs text-gray-600 mt-1">Apke liye perfect hair treatments find karo!</p>
-              <span className="mt-3 bg-white text-blue-600 font-semibold py-1.5 px-3 rounded-full text-xs border border-blue-300">Start Quiz</span>
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-400 text-2xl shadow-md transition-transform group-hover:scale-110">
+                🎨
+              </div>
+              <h3 className="text-sm font-bold text-blue-800">Hair Colour Wheel</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                Start with your favourite colour and build your complete hair look.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-600">
+                Explore Colours
+                <ArrowRight className="h-3 w-3" />
+              </span>
             </button>
+
+            {/* HAIR STYLE QUIZ */}
             <button
-              onClick={() => setShowSkinAnalysis(true)}
-              className="bg-gradient-to-br from-cyan-50 to-blue-100 p-4 rounded-xl hover:shadow-lg transition-all flex flex-col items-center text-center border-2 border-cyan-200 active:scale-[0.98]"
+              type="button"
+              onClick={() => setShowHairQuiz(true)}
+              className="group rounded-2xl border-2 border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-blue-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-lg active:scale-[0.98]"
             >
-              <span className="text-3xl mb-2">🔬</span>
-              <h3 className="font-bold text-blue-800 text-sm">Hair Analysis</h3>
-              <p className="text-xs text-gray-600 mt-1">Personalised hair care advice pao.</p>
-              <span className="mt-3 bg-white text-blue-600 font-semibold py-1.5 px-3 rounded-full text-xs border border-cyan-300">Analyse Hair</span>
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 text-2xl shadow-md transition-transform group-hover:scale-110">
+                💇‍♀️
+              </div>
+              <h3 className="text-sm font-bold text-cyan-800">Hair Style Quiz</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                Tell us your occasion, outfit and style. We&apos;ll match your hair look.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-600">
+                Start Quiz
+                <ArrowRight className="h-3 w-3" />
+              </span>
+            </button>
+
+            {/* AI HAIR ANALYSIS */}
+            <button
+              type="button"
+              onClick={() => setShowAIAnalysis(true)}
+              className="group rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50 via-white to-blue-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-lg active:scale-[0.98]"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 text-2xl shadow-md transition-transform group-hover:scale-110">
+                ✨
+              </div>
+              <h3 className="text-sm font-bold text-teal-800">AI Hair Analysis</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                Upload a hair photo for personalised colour, cut and style suggestions.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-teal-200 bg-white px-3 py-1.5 text-xs font-semibold text-teal-600">
+                Analyse My Hair
+                <ArrowRight className="h-3 w-3" />
+              </span>
             </button>
           </div>
         </section>
@@ -270,12 +309,18 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
             </div>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1">⭐</div>
-              <div className="text-2xl font-bold text-gray-900">4.8</div>
-              <div className="text-xs text-gray-500">1800+ Reviews</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+              </div>
+              <div className="text-xs text-gray-500">
+                {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Rated'}
+              </div>
             </div>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1">👤</div>
-              <div className="text-2xl font-bold text-gray-900">1800+</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {totalReviews > 0 ? formatCompact(totalReviews) : '5.0K+'}
+              </div>
               <div className="text-xs text-gray-500">Happy Clients</div>
             </div>
           </div>
@@ -308,7 +353,6 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
           <p className="text-gray-500 text-sm mb-4">Transform your look today!</p>
           <button
             onClick={() => {
-              // FIXED: Corrected ID selection reference target
               const colourSection = document.getElementById('hair-color');
               if (colourSection) colourSection.scrollIntoView({ behavior: 'smooth' });
             }}
@@ -330,14 +374,30 @@ export default function ClientHairPage({ allServices, trendingServices }: Client
           setActiveFaq={setActiveFaq}
         />
       )}
-      {showBeautyQuiz && <BeautyQuiz onClose={() => setShowBeautyQuiz(false)} />}
-      {showSkinAnalysis && <SkinAnalysis onClose={() => setShowSkinAnalysis(false)} />}
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={() => { setShowLoginModal(false); setBookingStep('booking'); }}
-        onSkipToHome={() => setShowLoginModal(false)}
-      />
+
+      {showHairLookStudio && (
+        <HairLookStudio
+          services={allServices}
+          onClose={() => setShowHairLookStudio(false)}
+          onBookService={handleBookService}
+        />
+      )}
+
+      {showHairQuiz && (
+        <HairStyleQuiz
+          services={allServices}
+          onClose={() => setShowHairQuiz(false)}
+          onBookService={handleBookService}
+        />
+      )}
+
+      {showAIAnalysis && (
+        <AIHairAnalysis
+          services={allServices}
+          onClose={() => setShowAIAnalysis(false)}
+          onBookService={handleBookService}
+        />
+      )}
     </div>
   );
 }

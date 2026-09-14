@@ -1,16 +1,15 @@
-// app/combo/ClientComboPage.tsx
+// app/combo/ClientComboPage.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 'use client';
 
 import { useState, useRef, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import {
-  MapPin, Phone, Sparkles, Zap, Award, Users, Heart, Star, 
-  ArrowRight, Clock, Gift, TrendingUp, SlidersHorizontal, Search, X, CheckCircle2
+  MapPin, Phone, Sparkles, Award, Users, Star,
+  Clock, Gift, TrendingUp, SlidersHorizontal, Search, X, CheckCircle2,
 } from 'lucide-react';
 
-import { Service } from '../../types'; // Points directly to verified index types
-import { useAuth } from '../../context/AuthContext';
+import { Service } from '../../types';
 import { useBooking } from '../../context/BookingContext';
 import ServiceCard from '../../components/ServiceCard';
 
@@ -21,7 +20,18 @@ const TestimonialCard = dynamic(() => import('../../components/TestimonialCard')
 
 interface ClientComboPageProps {
   combos: Service[];
+  /** Weighted average rating computed from all combo services. */
+  averageRating?: number;
+  /** Sum of reviewCount across all combo services. */
+  totalReviews?: number;
 }
+
+/* Compact count formatter: 5324 → "5.3K+" */
+const formatCompact = (n: number): string => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
+  if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K+`;
+  return `${n}+`;
+};
 
 function getComboUrl(combo: Service): string {
   return combo.url || `/combo/${combo.slug}`;
@@ -34,9 +44,12 @@ const SCROLL_STYLE: React.CSSProperties = {
   overscrollBehaviorX: 'contain',
 };
 
-export default function ClientComboPage({ combos }: ClientComboPageProps) {
-  const { isLoggedIn } = useAuth();
-  const { addToCart, cart } = useBooking();
+export default function ClientComboPage({
+  combos,
+  averageRating = 0,
+  totalReviews = 0,
+}: ClientComboPageProps) {
+  const { addToCart } = useBooking();
   
   // State Ecosystem
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -226,7 +239,7 @@ export default function ClientComboPage({ combos }: ClientComboPageProps) {
                   <TrendingUp className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-gray-900 text-base md:text-lg">Patna's Most-Booked Combos</h2>
+                  <h2 className="font-bold text-gray-900 text-base md:text-lg">Patna&apos;s Most-Booked Combos</h2>
                   <p className="text-xs text-gray-500">The trendiest luxury packages this week</p>
                 </div>
               </div>
@@ -358,7 +371,6 @@ export default function ClientComboPage({ combos }: ClientComboPageProps) {
           {showFilters && (
             <div className="mt-4 pt-4 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
               <div>
-                {/* Fixed line 360: Replaced competing display rules with a unified layout strategy */}
                 <label className="flex items-center justify-between text-xs font-bold text-gray-700 mb-1.5">
                   <span>Max Budget Control:</span>
                   <span className="text-pink-600 font-extrabold text-sm">₹{priceRange}</span>
@@ -469,7 +481,6 @@ export default function ClientComboPage({ combos }: ClientComboPageProps) {
             <div className="grid grid-cols-1 gap-4">
               {filteredAndSortedCombos.map(combo => (
                 <div key={combo.id} className="border border-pink-100 rounded-xl overflow-hidden bg-white shadow-xs">
-                  {/* Cleaned up props to prevent type instantiation mismatches */}
                   <ServiceCard
                     service={combo}
                     isFavorite={favorites.has(combo.id)}
@@ -510,12 +521,18 @@ export default function ClientComboPage({ combos }: ClientComboPageProps) {
             </div>
             <div className="flex flex-col items-center bg-white/60 backdrop-blur-xs p-2.5 rounded-xl border border-white">
               <Award className="w-6 h-6 text-pink-600 mb-1" />
-              <div className="text-lg font-black text-gray-900">20-30%</div>
-              <div className="text-[10px] text-gray-500 font-medium uppercase tracking-tight">Direct Savings</div>
+              <div className="text-lg font-black text-gray-900">
+                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+              </div>
+              <div className="text-[10px] text-gray-500 font-medium uppercase tracking-tight">
+                {totalReviews > 0 ? 'Avg Rating' : 'Top Rated'}
+              </div>
             </div>
             <div className="flex flex-col items-center bg-white/60 backdrop-blur-xs p-2.5 rounded-xl border border-white">
               <Users className="w-6 h-6 text-rose-600 mb-1" />
-              <div className="text-lg font-black text-gray-900">5000+</div>
+              <div className="text-lg font-black text-gray-900">
+                {totalReviews > 0 ? formatCompact(totalReviews) : '5.0K+'}
+              </div>
               <div className="text-[10px] text-gray-500 font-medium uppercase tracking-tight">Happy Clients</div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-// kritika/src/app/skin/ClientSkinPage.tsx
+// kritika/src/app/skin/ClientSkinPage.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 "use client";
 
 import { useState, useRef, useCallback, useMemo } from 'react';
@@ -6,7 +6,6 @@ import dynamic from 'next/dynamic';
 import { ArrowRight, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Service } from '../../types/service';
-import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
 import TrendingCard from '../../components/TrendingCard';
 import ServiceCard from '../../components/ServiceCard';
@@ -19,13 +18,23 @@ const ServiceDetailModal = dynamic(() => import('../../components/ServiceDetailM
 const BeautyQuiz = dynamic(() => import('../../components/BeautyQuiz'), { ssr: false });
 const SkinAnalysis = dynamic(() => import('../../components/SkinAnalysis'), { ssr: false });
 const TestimonialCard = dynamic(() => import('../../components/TestimonialCard'));
-const LoginModal = dynamic(() => import('../../components/LoginModal'), { ssr: false });
 const BookingFlow = dynamic(() => import('../../components/booking/BookingFlow'), { ssr: false });
 
 interface ClientSkinPageProps {
   allServices: Service[];
   trendingServices: Service[];
+  /** Weighted average rating computed from all skin services. */
+  averageRating?: number;
+  /** Sum of reviewCount across all skin services. */
+  totalReviews?: number;
 }
+
+/* Compact count formatter: 5324 → "5.3K+" */
+const formatCompact = (n: number): string => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
+  if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K+`;
+  return `${n}+`;
+};
 
 const SKIN_SUBCATEGORIES = [
   {
@@ -75,13 +84,17 @@ const SKIN_SUBCATEGORIES = [
   }
 ] as const;
 
-export default function ClientSkinPage({ allServices, trendingServices }: ClientSkinPageProps) {
+export default function ClientSkinPage({
+  allServices,
+  trendingServices,
+  averageRating = 0,
+  totalReviews = 0,
+}: ClientSkinPageProps) {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [showServiceDetail, setShowServiceDetail] = useState(false);
   const [showBeautyQuiz, setShowBeautyQuiz] = useState(false);
   const [showSkinAnalysis, setShowSkinAnalysis] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [bookingStep, setBookingStep] = useState<'browsing' | 'booking'>('browsing');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
@@ -278,14 +291,20 @@ export default function ClientSkinPage({ allServices, trendingServices }: Client
               <div className="text-2xl font-bold text-gray-900">{allServices.length}+</div>
               <div className="text-xs text-gray-500">Skin Services</div>
             </div>
-            <div className="flex flex-col items-center" itemProp="aggregateRating" itemScope itemType="https://schema.org/AggregateRating">
+            <div className="flex flex-col items-center">
               <div className="text-3xl mb-1" role="img" aria-label="Rating">⭐</div>
-              <div className="text-2xl font-bold text-gray-900"><span itemProp="ratingValue">4.8</span></div>
-              <div className="text-xs text-gray-500"><span itemProp="reviewCount">1800+</span> Reviews</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+              </div>
+              <div className="text-xs text-gray-500">
+                {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Rated'}
+              </div>
             </div>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1" role="img" aria-label="Clients">👤</div>
-              <div className="text-2xl font-bold text-gray-900">1800+</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {totalReviews > 0 ? formatCompact(totalReviews) : '1.8K+'}
+              </div>
               <div className="text-xs text-gray-500">Happy Clients</div>
             </div>
           </div>
@@ -341,12 +360,6 @@ export default function ClientSkinPage({ allServices, trendingServices }: Client
       )}
       {showBeautyQuiz && <BeautyQuiz onClose={() => setShowBeautyQuiz(false)} />}
       {showSkinAnalysis && <SkinAnalysis onClose={() => setShowSkinAnalysis(false)} />}
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={() => { setShowLoginModal(false); setBookingStep('booking'); }}
-        onSkipToHome={() => setShowLoginModal(false)}
-      />
     </div>
   );
 }

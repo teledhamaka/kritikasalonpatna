@@ -1,10 +1,52 @@
-// kritika/src/app/skin/page.tsx
+// kritika/src/app/skin/page.tsx - SYNCHRONIZED WITH HOMEPAGE, NAILS, HAIR & MAKEUP PATTERNS
 import { Metadata } from 'next';
 import ClientSkinPage from './ClientSkinPage';
 import { Service } from '../../types/service';
 import skinServices from '../../../public/skin_services.json';
 import seoData from '../../../public/seo.json';
 
+// ─── Rating Aggregation ────────────────────────────────────────────────────────
+// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
+interface RatingStats {
+  averageRating:      number;
+  totalReviews:       number;
+  totalRatedServices: number;
+}
+
+const computeRatingStats = (services: Service[]): RatingStats => {
+  let weightedSum = 0;
+  let totalReviews = 0;
+  let simpleSum = 0;
+  let ratedCount = 0;
+
+  for (const s of services) {
+    const rating  = Number(s.rating) || 0;
+    const reviews = Number(s.reviewCount) || 0;
+    if (rating <= 0) continue;
+
+    weightedSum  += rating * reviews;
+    totalReviews += reviews;
+    simpleSum    += rating;
+    ratedCount   += 1;
+  }
+
+  const averageRating =
+    totalReviews > 0
+      ? weightedSum / totalReviews
+      : ratedCount > 0
+        ? simpleSum / ratedCount
+        : 0;
+
+  return {
+    averageRating: Math.round(averageRating * 10) / 10,
+    totalReviews,
+    totalRatedServices: ratedCount,
+  };
+};
+
+const RATING_STATS = computeRatingStats(skinServices as Service[]);
+
+// ─── Keywords ──────────────────────────────────────────────────────────────────
 const generateSkinKeywords = (): string[] => {
   const skinSeoKeywords = seoData.seo.serviceSpecificKeywords.skinServices || [];
   const locationKeywords = seoData.seo.locationBasedKeywords.ultraLocal || [];
@@ -15,17 +57,18 @@ const generateSkinKeywords = (): string[] => {
 
 const SKIN_KEYWORDS = generateSkinKeywords();
 
+// ─── Description ───────────────────────────────────────────────────────────────
 const generateDescription = (): string => {
   const serviceCount = skinServices.length;
   if (serviceCount === 0) {
-    return `⭐${seoData.business.rating} Rated Expert Skin & Body Care Services in ${seoData.business.address.city} at ${seoData.business.name}.`;
+    return `⭐${RATING_STATS.averageRating} Rated Expert Skin & Body Care Services in ${seoData.business.address.city} at ${seoData.business.name}.`;
   }
   const categories = [...new Set(skinServices.map((s: any) => s.category))];
   const prices = skinServices.map((s: any) => s.price).filter((p) => typeof p === 'number');
   const minPrice = prices.length ? Math.min(...prices) : 0;
   const maxPrice = prices.length ? Math.max(...prices) : 0;
   
-  return `⭐${seoData.business.rating} Rated Expert Skin & Body Care Services in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${seoData.business.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
+  return `⭐${RATING_STATS.averageRating} Rated Expert Skin & Body Care Services in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${RATING_STATS.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
 };
 
 const PAGE_TITLE = `Best Skin Treatment & Facial Services in ${seoData.business.address.city} | Hydrafacial, D-Tan & Body Care | ${seoData.business.name}`;
@@ -80,7 +123,7 @@ export const metadata: Metadata = {
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    'rating': seoData.business.rating.toString(),
+    'rating': RATING_STATS.averageRating.toString(),
     'service-category': 'Skin Treatment & Facial Services',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -168,15 +211,15 @@ const skinStructuredData = {
       ],
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": seoData.business.rating.toString(),
-        "reviewCount": seoData.business.totalReviews.toString(),
+        "ratingValue": RATING_STATS.averageRating.toString(),
+        "reviewCount": RATING_STATS.totalReviews.toString(),
         "bestRating": "5",
         "worstRating": "1"
       },
       "makesOffer": generateServiceOffers(),
       "areaServed": {
         "@type": "City",
-        "name": "Patna"
+        "name": seoData.business.address.city
       },
       "sameAs": [
         `https://instagram.com/${seoData.business.socialMedia.instagram}`,
@@ -275,7 +318,7 @@ const generateFAQSchema = () => {
 };
 
 export default function SkinPage() {
-  const allServices = skinServices as unknown as Service[];
+  const allServices = skinServices as Service[];
   const trendingServices = allServices
     .filter(service => service.isBestSeller === true)
     .sort((a, b) => (b.bookingCount || 0) - (a.bookingCount || 0))
@@ -304,6 +347,8 @@ export default function SkinPage() {
       <ClientSkinPage 
         allServices={allServices}
         trendingServices={trendingServices}
+        averageRating={RATING_STATS.averageRating}
+        totalReviews={RATING_STATS.totalReviews}
       />
     </>
   );

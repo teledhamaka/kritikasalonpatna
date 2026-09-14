@@ -1,4 +1,4 @@
-// app/bridal/page.tsx
+// app/bridal/page.tsx - SYNCHRONIZED WITH HOMEPAGE & CATEGORY PAGES
 import { Metadata } from 'next';
 import ClientBridalPage from './ClientBridalPage';
 import { Service } from '../../types';
@@ -13,7 +13,46 @@ import seoData from '../../../public/seo.json';
 
 const WEBSITE_URL = seoData.business.contact.website;
 
-// Centralized matching pipeline across multi-file architectures
+// ─── Rating Aggregation ────────────────────────────────────────────────────────
+// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
+interface RatingStats {
+  averageRating:      number;
+  totalReviews:       number;
+  totalRatedServices: number;
+}
+
+const computeRatingStats = (services: Service[]): RatingStats => {
+  let weightedSum = 0;
+  let totalReviews = 0;
+  let simpleSum = 0;
+  let ratedCount = 0;
+
+  for (const s of services) {
+    const rating  = Number(s.rating) || 0;
+    const reviews = Number(s.reviewCount) || 0;
+    if (rating <= 0) continue;
+
+    weightedSum  += rating * reviews;
+    totalReviews += reviews;
+    simpleSum    += rating;
+    ratedCount   += 1;
+  }
+
+  const averageRating =
+    totalReviews > 0
+      ? weightedSum / totalReviews
+      : ratedCount > 0
+        ? simpleSum / ratedCount
+        : 0;
+
+  return {
+    averageRating: Math.round(averageRating * 10) / 10,
+    totalReviews,
+    totalRatedServices: ratedCount,
+  };
+};
+
+// ─── Bridal Service Extraction ─────────────────────────────────────────────────
 function extractBridalServices(services: any[], sourceCategory: string): Service[] {
   if (!Array.isArray(services)) return [];
   
@@ -33,10 +72,37 @@ function extractBridalServices(services: any[], sourceCategory: string): Service
     })) as Service[];
 }
 
+// ─── Hoisted bridal service list ───────────────────────────────────────────────
+// Extracted at module scope so both `generateMetadata` and the page component
+// can reference the same computed arrays — including the rating stats.
+const allBridalServices: Service[] = [
+  ...extractBridalServices(comboServices, 'combo'),
+  ...extractBridalServices(makeupServices, 'makeup'),
+  ...extractBridalServices(skinServices, 'skin'),
+  ...extractBridalServices(hairServices, 'hair'),
+  ...extractBridalServices(nailServices, 'nail'),
+];
+
+// De-duplicate any intersecting object keys across files safely
+const uniqueBridalMap = new Map<string, Service>();
+allBridalServices.forEach(service => {
+  if (service.id) uniqueBridalMap.set(service.id, service);
+});
+
+const BRIDAL_SERVICES = Array.from(uniqueBridalMap.values());
+
+const RATING_STATS = computeRatingStats(BRIDAL_SERVICES);
+
+// ─── Metadata ──────────────────────────────────────────────────────────────────
 export async function generateMetadata(): Promise<Metadata> {
+  const avgRatingText =
+    RATING_STATS.averageRating > 0
+      ? `⭐${RATING_STATS.averageRating} Rated `
+      : '';
+
   return {
-    title: `Premium Bridal Makeup Packages in Patna | Wedding Makeovers | ${seoData.business.name}`,
-    description: `Discover premium pre-bridal grooming and luxury wedding makeover packages at Kritika Salon Patna. Crafted by certified experts using high-definition & airbrush configurations.`,
+    title: `Premium Bridal Makeup Packages in ${seoData.business.address.city} | Wedding Makeovers | ${seoData.business.name}`,
+    description: `${avgRatingText}Discover premium pre-bridal grooming and luxury wedding makeover packages at ${seoData.business.name} ${seoData.business.address.city}. ${BRIDAL_SERVICES.length}+ curated bridal suites crafted by certified experts using high-definition & airbrush configurations.`,
     alternates: {
       canonical: `${WEBSITE_URL}/bridal`,
     },
@@ -47,27 +113,22 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: seoData.business.name,
       type: 'website',
     },
+    other: {
+      'rating': RATING_STATS.averageRating > 0
+        ? RATING_STATS.averageRating.toString()
+        : seoData.business.rating.toString(),
+    },
   };
 }
 
 export default function BridalPage() {
-  // Combine matching objects from all JSON files
-  const allBridalServices: Service[] = [
-    ...extractBridalServices(comboServices, 'combo'),
-    ...extractBridalServices(makeupServices, 'makeup'),
-    ...extractBridalServices(skinServices, 'skin'),
-    ...extractBridalServices(hairServices, 'hair'),
-    ...extractBridalServices(nailServices, 'nail'),
-  ];
-
-  // De-duplicate any intersecting object keys across files safely
-  const uniqueBridalMap = new Map<string, Service>();
-  allBridalServices.forEach(service => {
-    if (service.id) uniqueBridalMap.set(service.id, service);
-  });
-  const finalizedBridalServices = Array.from(uniqueBridalMap.values());
-
-  return <ClientBridalPage bridalServices={finalizedBridalServices} />;
+  return (
+    <ClientBridalPage
+      bridalServices={BRIDAL_SERVICES}
+      averageRating={RATING_STATS.averageRating}
+      totalReviews={RATING_STATS.totalReviews}
+    />
+  );
 }
 
 export const dynamic = 'force-static';

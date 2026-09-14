@@ -104,7 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
 
   return (
-    <html lang="en" className="scroll-smooth h-full">
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth h-full">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

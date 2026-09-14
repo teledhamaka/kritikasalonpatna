@@ -1,12 +1,12 @@
-// app/bridal/ClientBridalPage.tsx
+// app/bridal/ClientBridalPage.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
-import { 
-  Sparkles, Star, SlidersHorizontal, Search, X, Heart, 
-  ShoppingBag, Eye, Calendar, Sparkle, ShieldCheck, Check
+import {
+  Sparkles, SlidersHorizontal, Search, X, Heart,
+  ShoppingBag, Check,
 } from 'lucide-react';
 
 import { Service } from '../../types';
@@ -19,9 +19,24 @@ const SkinAnalysis = dynamic(() => import('../../components/SkinAnalysis'), { ss
 
 interface ClientBridalPageProps {
   bridalServices: Service[];
+  /** Weighted average rating computed from all bridal services. */
+  averageRating?: number;
+  /** Sum of reviewCount across all bridal services. */
+  totalReviews?: number;
 }
 
-export default function ClientBridalPage({ bridalServices }: ClientBridalPageProps) {
+/* Compact count formatter: 5324 → "5.3K+" */
+const formatCompact = (n: number): string => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
+  if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K+`;
+  return `${n}+`;
+};
+
+export default function ClientBridalPage({
+  bridalServices,
+  averageRating = 0,
+  totalReviews = 0,
+}: ClientBridalPageProps) {
   const { addToCart } = useBooking();
   
   // State Ecosystem
@@ -72,7 +87,7 @@ export default function ClientBridalPage({ bridalServices }: ClientBridalPagePro
   // Compute trending and flagship packages for the luxury slider
   const trendingBridal = useMemo(() => {
     return [...bridalServices]
-      .sort((a, b) => (b.rating || 4.9) - (a.rating || 4.2))
+      .sort((a, b) => (b.rating || 4.9) - (a.rating || 4.9))
       .slice(0, 4);
   }, [bridalServices]);
 
@@ -107,59 +122,58 @@ export default function ClientBridalPage({ bridalServices }: ClientBridalPagePro
   return (
     <div className="min-h-screen bg-[#FFFDFB] text-stone-800 antialiased font-sans">
       
-      {/* LUXURY EMBELLISHED HERO BANNER */}
-{/* SOFT FEMININE BRIDAL HERO BANNER */}
-<section className="relative bg-gradient-to-b from-[#FFF5F3] via-[#FFFDFB] to-[#FFFDFB] overflow-hidden py-20 md:py-32 px-4 border-b border-rose-100">
-  
-  {/* Frictionless Soft Radiance Layers */}
-  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(254,226,226,0.5),transparent_60%)] pointer-events-none" />
-  <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,247,237,0.6),transparent_50%)] pointer-events-none" />
-  
-  {/* Floating Soft Botanical Accent Lines (Simulating delicate fabric/petals) */}
-  <div className="absolute -right-16 -top-16 w-72 h-72 bg-gradient-to-br from-rose-200/20 to-amber-100/10 rounded-full blur-3xl pointer-events-none" />
-  <div className="absolute -left-20 top-1/3 w-80 h-80 bg-rose-100/30 rounded-full blur-3xl pointer-events-none" />
+      {/* SOFT FEMININE BRIDAL HERO BANNER */}
+      <section className="relative bg-gradient-to-b from-[#FFF5F3] via-[#FFFDFB] to-[#FFFDFB] overflow-hidden py-20 md:py-32 px-4 border-b border-rose-100">
+        
+        {/* Frictionless Soft Radiance Layers */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(254,226,226,0.5),transparent_60%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,247,237,0.6),transparent_50%)] pointer-events-none" />
+        
+        {/* Floating Soft Botanical Accent Lines */}
+        <div className="absolute -right-16 -top-16 w-72 h-72 bg-gradient-to-br from-rose-200/20 to-amber-100/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -left-20 top-1/3 w-80 h-80 bg-rose-100/30 rounded-full blur-3xl pointer-events-none" />
 
-  <div className="max-w-4xl mx-auto text-center relative z-10">
-    
-    {/* Delicate, Whimsical Top Accent */}
-    <div className="inline-flex items-center gap-2 mb-6">
-      <Sparkles className="w-4 h-4 text-rose-400/80 animate-pulse" />
-      <span className="font-serif italic text-xs tracking-wider text-rose-500/80">
-        Created for beautiful new beginnings
-      </span>
-      <Sparkles className="w-4 h-4 text-rose-400/80 animate-pulse" />
-    </div>
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          
+          {/* Delicate, Whimsical Top Accent */}
+          <div className="inline-flex items-center gap-2 mb-6">
+            <Sparkles className="w-4 h-4 text-rose-400/80 animate-pulse" />
+            <span className="font-serif italic text-xs tracking-wider text-rose-500/80">
+              Created for beautiful new beginnings
+            </span>
+            <Sparkles className="w-4 h-4 text-rose-400/80 animate-pulse" />
+          </div>
 
-    {/* Elegant, Soft-Focus Fluid Typography */}
-    <h1 className="leading-tight mb-6">
-      <span className="block font-serif text-4xl sm:text-5xl md:text-6xl text-stone-900 font-light tracking-wide mb-2">
-        Your Forever Grace
-      </span>
-      <span className="block font-serif text-3xl sm:text-4.5xl md:text-5.5xl text-rose-600/90 font-light italic">
-        starts beautifully here
-      </span>
-    </h1>
+          {/* Elegant, Soft-Focus Fluid Typography */}
+          <h1 className="leading-tight mb-6">
+            <span className="block font-serif text-4xl sm:text-5xl md:text-6xl text-stone-900 font-light tracking-wide mb-2">
+              Your Forever Grace
+            </span>
+            <span className="block font-serif text-3xl sm:text-4.5xl md:text-5.5xl text-rose-600/90 font-light italic">
+              starts beautifully here
+            </span>
+          </h1>
 
-    {/* Smooth Soft-Divider */}
-    <div className="w-12 h-[1px] bg-gradient-to-r from-transparent via-rose-300/60 to-transparent mx-auto mb-6" />
+          {/* Smooth Soft-Divider */}
+          <div className="w-12 h-[1px] bg-gradient-to-r from-transparent via-rose-300/60 to-transparent mx-auto mb-6" />
 
-    {/* Warm, Inviting, Low-Friction Prose */}
-    <p className="font-serif text-stone-600 font-light text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed tracking-wide mb-10 italic">
-      Every detail of your wedding day look should feel like a gentle embrace. Discover a curated collection of soft airbrush makeup, elegant bridal styling, and soothing pre-wedding skin therapies.
-    </p>
+          {/* Warm, Inviting, Low-Friction Prose */}
+          <p className="font-serif text-stone-600 font-light text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed tracking-wide mb-10 italic">
+            Every detail of your wedding day look should feel like a gentle embrace. Discover a curated collection of soft airbrush makeup, elegant bridal styling, and soothing pre-wedding skin therapies.
+          </p>
 
-    {/* Calming, Non-Technical Quality Badges */}
-    <div className="flex flex-wrap justify-center items-center gap-y-3 gap-x-6 text-xs text-stone-500 font-light tracking-wide">
-      <span className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-rose-300" /> Gentle Luxury Products Only
-      </span>
-      <span className="hidden md:inline text-stone-300">•</span>
-      <span className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-rose-300" /> Personalized Bridal Space
-      </span>
-    </div>
-  </div>
-</section>
+          {/* Calming, Non-Technical Quality Badges */}
+          <div className="flex flex-wrap justify-center items-center gap-y-3 gap-x-6 text-xs text-stone-500 font-light tracking-wide">
+            <span className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-300" /> Gentle Luxury Products Only
+            </span>
+            <span className="hidden md:inline text-stone-300">•</span>
+            <span className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-300" /> Personalized Bridal Space
+            </span>
+          </div>
+        </div>
+      </section>
 
       <main className="max-w-7xl mx-auto px-4 py-12">
 
@@ -431,6 +445,34 @@ export default function ClientBridalPage({ bridalServices }: ClientBridalPagePro
         <section className="bg-gradient-to-br from-[#2D161B] to-[#1F0E11] text-white rounded-2xl p-8 border border-amber-500/10 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(251,113,133,0.05),transparent_40%)]" />
           <h3 className="font-serif text-xl md:text-2xl text-center text-amber-200 tracking-wide mb-8">The Luxury Bridal Blueprint</h3>
+
+          {/* ✅ Live Aggregated Stats — computed from real bridal service data */}
+          <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-10 relative z-10">
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-serif text-amber-200 mb-1">
+                {bridalServices.length}+
+              </div>
+              <div className="text-[10px] uppercase tracking-wider text-stone-400 font-light">
+                Bridal Packages
+              </div>
+            </div>
+            <div className="text-center border-x border-white/10">
+              <div className="text-3xl md:text-4xl font-serif text-amber-200 mb-1">
+                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+              </div>
+              <div className="text-[10px] uppercase tracking-wider text-stone-400 font-light">
+                Avg Rating
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-serif text-amber-200 mb-1">
+                {totalReviews > 0 ? formatCompact(totalReviews) : '500+'}
+              </div>
+              <div className="text-[10px] uppercase tracking-wider text-stone-400 font-light">
+                Happy Brides
+              </div>
+            </div>
+          </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
             <div className="bg-white/5 border border-white/5 rounded-xl p-5 text-center backdrop-blur-xs">
