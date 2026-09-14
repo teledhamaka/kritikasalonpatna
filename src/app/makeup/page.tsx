@@ -1,4 +1,4 @@
-// app/makeup/page.tsx - SYNCHRONIZED WITH HOMEPAGE, NAILS & HAIR PATTERNS
+// app/makeup/page.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 import { Metadata } from 'next';
 import ClientMakeupPage from './ClientMakeupPage';
 import { Service } from '../../types/service';
@@ -135,6 +135,7 @@ export const metadata: Metadata = {
   }
 };
 
+// ─── Structured Data ───────────────────────────────────────────────────────────
 const generateServiceOffers = () => {
   return makeupServices
     .sort((a: any, b: any) => (b.bookingCount || 0) - (a.bookingCount || 0))
@@ -314,7 +315,7 @@ const generateFAQSchema = () => {
 };
 
 const getAllServices = (): Service[] => {
-  return makeupServices as Service[];
+  return makeupServices as unknown as Service[];
 };
 
 const getTrendingServices = (allServices: Service[]): Service[] => {

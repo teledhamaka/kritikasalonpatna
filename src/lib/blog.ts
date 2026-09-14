@@ -143,12 +143,6 @@ const BLOG_DATA_PATH = path.join(
   'blog',
   'blogData.json'
 );
-const CONTENT_ROOT = path.join(
-  PROJECT_ROOT,
-  'src',
-  'content',
-  'posts'
-);
 const SITE_URL = 'https://www.kritikasalonpatna.com';
 
 // ─── Utilities ────────────────────────────────────────────────────────────
@@ -552,18 +546,55 @@ export function markdownToHtml(markdown: string): string {
 
 // ─── Data Loading ──────────────────────────────────────────────────────────
 
+/**
+ * Resolves the on-disk path to a blog post's markdown file.
+ *
+ * Turbopack-compatible: the base directory segments are inlined as string
+ * literals inside path.join so static analysis can see the scope is
+ * `src/content/posts/`. Using `path.resolve(process.cwd(), dynamicPath)`
+ * here would cause Turbopack to trace the entire project into the server
+ * bundle (see Turbopack warning "Dynamic filesystem access causes tracing
+ * of the whole project").
+ *
+ * Accepts two filePath shapes from blogData.json:
+ *   - "src/content/posts/foo.md"      (full repo-relative path)
+ *   - "foo.md"  or  "hindi/foo.md"    (relative to content root)
+ */
 function resolveMarkdownPath(filePath: string): string {
   if (!filePath) {
     throw new Error('Blog post has no filePath in blogData.json.');
   }
 
+  // Normalize leading ./ and /
   const normalized = filePath
     .replace(/^\.\/+/, '')
     .replace(/^\/+/, '');
-  const absolutePath = path.resolve(PROJECT_ROOT, normalized);
 
-  // Security: prevent escaping the project directory
-  const relativeToRoot = path.relative(PROJECT_ROOT, absolutePath);
+  // Accept either the full repo-relative form or a bare filename.
+  const CONTENT_PREFIX = 'src/content/posts/';
+  const relativePart = normalized.startsWith(CONTENT_PREFIX)
+    ? normalized.slice(CONTENT_PREFIX.length)
+    : normalized;
+
+  // path.join with static segments — keeps Turbopack's trace scoped to
+  // src/content/posts/ instead of the whole project. Do NOT swap this for
+  // path.resolve with a dynamic base.
+  const absolutePath = path.join(
+    process.cwd(),
+    'src',
+    'content',
+    'posts',
+    relativePart
+  );
+
+  // Security: refuse anything that escapes the content root.
+  const contentRoot = path.join(
+    process.cwd(),
+    'src',
+    'content',
+    'posts'
+  );
+  const relativeToRoot = path.relative(contentRoot, absolutePath);
   if (
     relativeToRoot.startsWith('..') ||
     path.isAbsolute(relativeToRoot)

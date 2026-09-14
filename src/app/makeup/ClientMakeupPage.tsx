@@ -1,4 +1,4 @@
-// kritika/src/app/makeup/ClientMakeupPage.tsx
+// kritika/src/app/makeup/ClientMakeupPage.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 "use client";
 
 import { useState, useRef, useCallback, useMemo } from 'react';
@@ -6,7 +6,6 @@ import dynamic from 'next/dynamic';
 import { ArrowRight, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Service } from '../../types/service';
-import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
 import TrendingCard from '../../components/TrendingCard';
 import ServiceCard from '../../components/ServiceCard';
@@ -19,15 +18,25 @@ const ServiceDetailModal = dynamic(() => import('../../components/ServiceDetailM
 const BeautyQuiz = dynamic(() => import('../../components/BeautyQuiz'), { ssr: false });
 const SkinAnalysis = dynamic(() => import('../../components/SkinAnalysis'), { ssr: false });
 const TestimonialCard = dynamic(() => import('../../components/TestimonialCard'));
-const LoginModal = dynamic(() => import('../../components/LoginModal'), { ssr: false });
 const BookingFlow = dynamic(() => import('../../components/booking/BookingFlow'), { ssr: false });
 
 interface ClientMakeupPageProps {
   allServices: Service[];
   trendingServices: Service[];
+  /** Weighted average rating computed from all makeup services. */
+  averageRating?: number;
+  /** Sum of reviewCount across all makeup services. */
+  totalReviews?: number;
 }
 
-// Subcategories completely preserved with your original metadata strings intact
+/* Compact count formatter: 5324 → "5.3K+" */
+const formatCompact = (n: number): string => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
+  if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K+`;
+  return `${n}+`;
+};
+
+// Subcategories preserved with original metadata strings intact
 const MAKEUP_SUBCATEGORIES = [    
   {
     id: 'bridal-makeup',
@@ -45,7 +54,7 @@ const MAKEUP_SUBCATEGORIES = [
     image: '/images/makeup/bridal_HDLook.webp',
     icon: '💍',
     color: 'from-purple-500 to-pink-600',
-    targetCategory: 'Special Occassions' // Kept matching your string mapping
+    targetCategory: 'Special Occassions'
   },
   {
     id: 'quick-makeup',
@@ -76,13 +85,17 @@ const MAKEUP_SUBCATEGORIES = [
   }
 ] as const;
 
-export default function ClientMakeupPage({ allServices, trendingServices }: ClientMakeupPageProps) {
+export default function ClientMakeupPage({
+  allServices,
+  trendingServices,
+  averageRating = 0,
+  totalReviews = 0,
+}: ClientMakeupPageProps) {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [showServiceDetail, setShowServiceDetail] = useState(false);
   const [showBeautyQuiz, setShowBeautyQuiz] = useState(false);
   const [showSkinAnalysis, setShowSkinAnalysis] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [bookingStep, setBookingStep] = useState<'browsing' | 'booking'>('browsing');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
@@ -279,15 +292,21 @@ export default function ClientMakeupPage({ allServices, trendingServices }: Clie
               <div className="text-2xl font-bold text-gray-900">{allServices.length}+</div>
               <div className="text-xs text-gray-500">Makeup Styles</div>
             </div>
-            <div className="flex flex-col items-center" itemProp="aggregateRating" itemScope itemType="https://schema.org/AggregateRating">
+            <div className="flex flex-col items-center">
               <div className="text-3xl mb-1" role="img" aria-label="Rating">⭐</div>
-              <div className="text-2xl font-bold text-gray-900"><span itemProp="ratingValue">4.9</span></div>
-              <div className="text-xs text-gray-500"><span itemProp="reviewCount">1500+</span> Reviews</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+              </div>
+              <div className="text-xs text-gray-500">
+                {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Top Rated'}
+              </div>
             </div>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1" role="img" aria-label="Brides">👰</div>
-              <div className="text-2xl font-bold text-gray-900">800+</div>
-              <div className="text-xs text-gray-500">Brides</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {totalReviews > 0 ? formatCompact(totalReviews) : '800+'}
+              </div>
+              <div className="text-xs text-gray-500">Happy Brides</div>
             </div>
           </div>
 
@@ -342,12 +361,6 @@ export default function ClientMakeupPage({ allServices, trendingServices }: Clie
       )}
       {showBeautyQuiz && <BeautyQuiz onClose={() => setShowBeautyQuiz(false)} />}
       {showSkinAnalysis && <SkinAnalysis onClose={() => setShowSkinAnalysis(false)} />}
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onLoginSuccess={() => { setShowLoginModal(false); setBookingStep('booking'); }}
-        onSkipToHome={() => setShowLoginModal(false)}
-      />
     </div>
   );
 }
