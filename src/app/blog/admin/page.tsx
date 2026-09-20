@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Save, Eye, Upload, Sparkles } from 'lucide-react';
+import { adminAuthHeaders, BLOG_ADMIN_SECRET_KEY, setBlogAdminSecret } from '@/lib/admin-client';
 
 export default function AdminBlogEditor() {
   const [formData, setFormData] = useState({
@@ -18,6 +19,11 @@ export default function AdminBlogEditor() {
   const [previewMode, setPreviewMode] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  // The write API now requires ADMIN_API_SECRET (see src/lib/auth/admin.ts).
+  // Kept in sessionStorage only — never sent anywhere except our own API.
+  const [adminSecret, setAdminSecret] = useState(
+    () => (typeof window !== 'undefined' && sessionStorage.getItem(BLOG_ADMIN_SECRET_KEY)) || ''
+  );
 
   const categories = [
     { id: 'hair-care', name: 'Hair Care' },
@@ -35,7 +41,7 @@ export default function AdminBlogEditor() {
       // In real app, this would call Supabase API
       const response = await fetch('/api/blog/create', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           ...formData,
           tags: formData.tags.split(',').map(t => t.trim()),
@@ -45,7 +51,11 @@ export default function AdminBlogEditor() {
       if (response.ok) {
         setMessage('✅ Blog saved successfully!');
         // Trigger revalidation
-        await fetch('/api/revalidate?path=/blog');
+        await fetch('/api/revalidate', {
+          method: 'POST',
+          headers: adminAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ path: '/blog' }),
+        });
       } else {
         setMessage('❌ Error saving blog');
       }
@@ -70,6 +80,21 @@ export default function AdminBlogEditor() {
               </h1>
               <p className="text-gray-600 mt-2">Write beautiful content for your readers</p>
             </div>
+          </div>
+          <div className="mt-4 border-t pt-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Admin key (required to save — ask whoever set up the site)
+            </label>
+            <input
+              type="password"
+              value={adminSecret}
+              onChange={(e) => {
+                setAdminSecret(e.target.value);
+                setBlogAdminSecret(e.target.value);
+              }}
+              placeholder="Paste ADMIN_API_SECRET"
+              className="w-full max-w-sm px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            />
             <div className="flex gap-3">
               <button
                 onClick={() => setPreviewMode(!previewMode)}

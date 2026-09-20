@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackEngagement } from '@/lib/analytics';
 
 interface ShareButtonsProps {
   title: string;
@@ -11,28 +12,31 @@ interface ShareButtonsProps {
 
 export default function ShareButtons({ title, slug, compact = false }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
-  const url = `https://kritikasalonpatna.com/blog/${slug}`;
+  const url = `https://www.kritikasalonpatna.com/blog/${slug}`;
 
-  const trackShare = async (platform: string) => {
+  const trackShare = async () => {
     try {
-      await fetch(`/api/analytics/${slug}`, {
+      await fetch('/api/engagement/share', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'share' }),
+        body: JSON.stringify({ contentType: 'blog', contentId: slug }),
+        keepalive: true,
       });
+      trackEngagement('share', 'blog', slug);
     } catch (error) {
       console.error('Failed to track share:', error);
     }
   };
 
-  const handleShare = (platform: string, shareUrl: string) => {
-    trackShare(platform);
+  const handleShare = (_platform: string, shareUrl: string) => {
+    void trackShare();
     window.open(shareUrl, '_blank', 'width=600,height=400');
   };
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(url);
+      void trackShare();
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {

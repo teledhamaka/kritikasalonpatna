@@ -3,6 +3,7 @@ import makeupServices from '../../../public/makeup_services.json';
 import hairServices from '../../../public/hair_services.json';
 import skinServices from '../../../public/skin_services.json';
 import nailServices from '../../../public/nail_services.json';
+import comboServices from '../../../public/combo_services.json';
 
 // Import type from your existing types file
 import { Service } from '@/types/service';
@@ -34,7 +35,8 @@ export function getAllServices(): Service[] {
     ...makeupServices,
     ...hairServices,
     ...skinServices,
-    ...nailServices
+    ...nailServices,
+    ...comboServices
   ];
 
   return rawServices.map(s => ({

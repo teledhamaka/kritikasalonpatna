@@ -1,5 +1,7 @@
 'use client';
 
+import { trackAI } from '@/lib/analytics';
+
 import {
   ChangeEvent,
   useMemo,
@@ -149,6 +151,7 @@ export default function AINailAnalysis({
     }
 
     setIsAnalysing(true);
+    trackAI('start', 'nails');
     setError('');
 
     try {
@@ -182,6 +185,7 @@ export default function AINailAnalysis({
       }
 
       setResult(data);
+      trackAI('complete', 'nails');
     } catch (err) {
       setError(
         err instanceof Error

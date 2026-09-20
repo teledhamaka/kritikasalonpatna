@@ -14,14 +14,9 @@ import {
 } from 'framer-motion';
 
 import {
-  Heart,
-  Bookmark,
   Clock,
   Eye,
   Calendar,
-  Facebook,
-  Twitter,
-  Linkedin,
   Link2,
   Check,
   ChevronUp,
@@ -30,8 +25,16 @@ import {
   Tag,
 } from 'lucide-react';
 
+import {
+  FaFacebook,
+  FaTwitter,
+  FaLinkedin,
+} from 'react-icons/fa';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import BeautyEngagement from '@/components/BeautyEngagement';
+import { trackEngagement } from '@/lib/analytics';
 
 interface BlogPostClientProps {
   post: {
@@ -107,13 +110,6 @@ export default function BlogPostClient({
 
       tags: post.tags || [],
 
-      /*
-       * IMPORTANT:
-       * Do not replace real Markdown content
-       * with "Content coming soon".
-       *
-       * The server has already loaded the .md file.
-       */
       contentHtml: post.contentHtml,
 
       readTime:
@@ -139,12 +135,6 @@ export default function BlogPostClient({
     }),
     [post]
   );
-
-  const [liked, setLiked] =
-    useState(false);
-
-  const [bookmarked, setBookmarked] =
-    useState(false);
 
   const [copied, setCopied] =
     useState(false);
@@ -178,10 +168,6 @@ export default function BlogPostClient({
     }
   );
 
-  /*
-   * Generate TOC from the actual rendered
-   * Markdown headings.
-   */
   useEffect(() => {
     const container =
       contentRef.current;
@@ -268,138 +254,7 @@ export default function BlogPostClient({
     safePost.contentHtml,
   ]);
 
-  /*
-   * Increment views once per browser session
-   * for this article.
-   */
-  useEffect(() => {
-    const storageKey =
-      `blog-viewed:${safePost.slug}`;
-
-    try {
-      if (
-        sessionStorage.getItem(
-          storageKey
-        )
-      ) {
-        return;
-      }
-
-      sessionStorage.setItem(
-        storageKey,
-        '1'
-      );
-    } catch {
-      // Ignore storage errors.
-    }
-
-    fetch(
-      `/api/views/${encodeURIComponent(
-        safePost.slug
-      )}`,
-      {
-        method: 'POST',
-      }
-    ).catch(() => {});
-  }, [
-    safePost.slug,
-  ]);
-
-  const handleLike =
-    async () => {
-      const next =
-        !liked;
-
-      setLiked(next);
-
-      try {
-        await fetch(
-          `/api/blog/${encodeURIComponent(
-            safePost.slug
-          )}/like`,
-          {
-            method: 'POST',
-          }
-        );
-      } catch {
-        // Keep optimistic UI.
-      }
-    };
-
-  const shareUrl =
-    typeof window !==
-    'undefined'
-      ? window.location.href
-      : '';
-
-  const shareOnFacebook =
-    () => {
-      if (!shareUrl) return;
-
-      window.open(
-        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-          shareUrl
-        )}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-    };
-
-  const shareOnTwitter =
-    () => {
-      if (!shareUrl) return;
-
-      window.open(
-        `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-          safePost.title
-        )}&url=${encodeURIComponent(
-          shareUrl
-        )}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-    };
-
-  const shareOnLinkedIn =
-    () => {
-      if (!shareUrl) return;
-
-      window.open(
-        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-          shareUrl
-        )}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-    };
-
-  const copyLink =
-    async () => {
-      try {
-        await navigator.clipboard.writeText(
-          shareUrl
-        );
-
-        setCopied(true);
-
-        window.setTimeout(
-          () => {
-            setCopied(false);
-          },
-          2000
-        );
-      } catch {
-        // Clipboard may be unavailable.
-      }
-    };
-
-  const scrollToTop =
-    () => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
-    };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const formattedDate =
     new Date(
@@ -595,137 +450,12 @@ export default function BlogPostClient({
 
               {/* Actions */}
               <div className="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-6">
-
-                <motion.button
-                  whileHover={{
-                    scale: 1.05,
-                  }}
-                  whileTap={{
-                    scale: 0.95,
-                  }}
-                  onClick={
-                    handleLike
-                  }
-                  aria-label={
-                    liked
-                      ? 'Unlike article'
-                      : 'Like article'
-                  }
-                  className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-all ${
-                    liked
-                      ? 'bg-pink-500 text-white'
-                      : 'bg-pink-50 text-pink-600 hover:bg-pink-100'
-                  }`}
-                >
-                  <Heart
-                    size={18}
-                    fill={
-                      liked
-                        ? 'currentColor'
-                        : 'none'
-                    }
-                  />
-
-                  {safePost.likes +
-                    (liked
-                      ? 1
-                      : 0)}
-                </motion.button>
-
-                <motion.button
-                  whileHover={{
-                    scale: 1.05,
-                  }}
-                  whileTap={{
-                    scale: 0.95,
-                  }}
-                  onClick={() =>
-                    setBookmarked(
-                      !bookmarked
-                    )
-                  }
-                  aria-label={
-                    bookmarked
-                      ? 'Remove bookmark'
-                      : 'Bookmark article'
-                  }
-                  className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-all ${
-                    bookmarked
-                      ? 'bg-purple-500 text-white'
-                      : 'bg-purple-50 text-purple-600 hover:bg-purple-100'
-                  }`}
-                >
-                  <Bookmark
-                    size={18}
-                    fill={
-                      bookmarked
-                        ? 'currentColor'
-                        : 'none'
-                    }
-                  />
-                  Save
-                </motion.button>
-
-                <div className="ml-auto flex gap-2">
-
-                  <button
-                    onClick={
-                      shareOnFacebook
-                    }
-                    aria-label="Share on Facebook"
-                    className="rounded-full bg-blue-50 p-2.5 text-blue-600 transition-colors hover:bg-blue-100"
-                  >
-                    <Facebook
-                      size={18}
-                    />
-                  </button>
-
-                  <button
-                    onClick={
-                      shareOnTwitter
-                    }
-                    aria-label="Share on X"
-                    className="rounded-full bg-sky-50 p-2.5 text-sky-600 transition-colors hover:bg-sky-100"
-                  >
-                    <Twitter
-                      size={18}
-                    />
-                  </button>
-
-                  <button
-                    onClick={
-                      shareOnLinkedIn
-                    }
-                    aria-label="Share on LinkedIn"
-                    className="rounded-full bg-blue-50 p-2.5 text-blue-700 transition-colors hover:bg-blue-100"
-                  >
-                    <Linkedin
-                      size={18}
-                    />
-                  </button>
-
-                  <button
-                    onClick={
-                      copyLink
-                    }
-                    aria-label="Copy article link"
-                    className={`rounded-full p-2.5 transition-all ${
-                      copied
-                        ? 'bg-green-500 text-white'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {copied ? (
-                      <Check
-                        size={18}
-                      />
-                    ) : (
-                      <Link2
-                        size={18}
-                      />
-                    )}
-                  </button>
-                </div>
+                <BeautyEngagement
+                  contentType="blog"
+                  contentId={safePost.slug}
+                  title={safePost.title}
+                  initialLikeCount={safePost.likes}
+                />
               </div>
             </div>
           </motion.article>

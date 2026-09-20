@@ -297,7 +297,7 @@ export default function ClientHairPage({
 
           <div className="flex justify-center mb-5">
             <div className="inline-flex items-center gap-2 bg-white border-2 border-amber-300 text-amber-800 px-4 py-2 rounded-full text-sm font-bold shadow-sm">
-              ✂️ Certified Hair Artists & Stylists
+              ✂️ Hair Styling & Care
             </div>
           </div>
 
@@ -313,13 +313,13 @@ export default function ClientHairPage({
                 {averageRating > 0 ? averageRating.toFixed(1) : '—'}
               </div>
               <div className="text-xs text-gray-500">
-                {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Rated'}
+                {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Customer reviews'}
               </div>
             </div>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1">👤</div>
               <div className="text-2xl font-bold text-gray-900">
-                {totalReviews > 0 ? formatCompact(totalReviews) : '5.0K+'}
+                {totalReviews > 0 ? formatCompact(totalReviews) : '—'}
               </div>
               <div className="text-xs text-gray-500">Happy Clients</div>
             </div>

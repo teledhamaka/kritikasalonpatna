@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 // IMPORTANT: this must exactly match the domain used in metadataBase (seo.json)
 // and in sitemap.ts. Confirmed from your live URLs (hair-smoothening-patna etc.)
 // that the canonical host is the www version.
-const SITE_URL = 'https://www.kritikasalonpatna.com';
 
 export default function robots(): MetadataRoute.Robots {
   return {

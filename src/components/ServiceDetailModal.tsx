@@ -15,6 +15,9 @@ import { Service } from '../types/service';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import seoData from '../../public/seo.json';
+import BeautyEngagement from './BeautyEngagement';
+import { absoluteUrl } from '@/lib/site';
+import { trackBooking, trackContact, trackServiceView } from '@/lib/analytics';
 
 interface ServiceDetailModalProps {
   service:      Service | null;
@@ -34,6 +37,9 @@ const ServiceDetailModal = ({
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isOpen) {
+      trackServiceView({ id: service?.id || '', title: service?.title || '', category: service?.category, price: service?.price });
+    }
     if (!isOpen) { document.body.style.overflow = 'unset'; return; }
     document.body.style.overflow = 'hidden';
     const focusable = modalRef.current?.querySelectorAll<HTMLElement>(
@@ -61,8 +67,17 @@ const ServiceDetailModal = ({
   const toggleFavorite = (e: React.MouseEvent) => { e.stopPropagation(); setIsFavorite(f => !f); };
 
   const handleAddToCart = (svc: Service) => {
-    if ((window as any).gtag) {
-      (window as any).gtag('event', 'add_to_cart', {
+    trackBooking('start', {
+      service_id: svc.id,
+      service_name: svc.title,
+      service_category: svc.category ?? undefined,
+      value: svc.price,
+      currency: 'INR',
+    });
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'add_to_cart', {
+        currency: 'INR',
+        value: svc.price,
         items: [{ item_name: svc.title, item_id: svc.id, price: svc.price, item_category: svc.category }],
       });
     }
@@ -194,6 +209,16 @@ const ServiceDetailModal = ({
                   )}
                 </div>
 
+                {/* Deduplicated public engagement */}
+                <BeautyEngagement
+                  contentType="service"
+                  contentId={service.slug || service.id}
+                  title={service.title}
+                  shareText={`Explore ${service.title} at ${seoData.business.name}, Patna.`}
+                  // Share the service's own page, not whichever category page the modal is open on.
+                  url={service.url ? absoluteUrl(service.url) : undefined}
+                />
+
                 {/* Pricing + Quick Actions */}
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-5 bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-2xl border border-pink-200">
                   <div>
@@ -219,10 +244,11 @@ const ServiceDetailModal = ({
                       <Calendar className="w-4 h-4" /> Book Now
                     </button>
                     <div className="flex gap-3 justify-center">
-                      <a href={`tel:${seoData.business.contact.phone}`} className="flex items-center gap-1 text-gray-600 hover:text-rose-600 text-sm transition-colors">
+                      <a onClick={() => trackContact('phone', 'service_detail')} href={`tel:${seoData.business.contact.phone}`} className="flex items-center gap-1 text-gray-600 hover:text-rose-600 text-sm transition-colors">
                         <Phone className="w-3.5 h-3.5" /> Call
                       </a>
                       <a
+                        onClick={() => trackContact('whatsapp', 'service_detail')}
                         href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, '')}`}
                         target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-1 text-green-600 hover:text-green-700 text-sm transition-colors"
@@ -245,8 +271,8 @@ const ServiceDetailModal = ({
                     },
                     {
                       icon:   <Users className="w-6 h-6 text-blue-600" />,
-                      title:  '5000+ Clients',
-                      sub:    'Highly rated in Patna',
+                      title:  'Service details',
+                      sub:    'Clear pricing & booking information',
                       bg:     'from-blue-50 to-cyan-100',
                       border: 'border-blue-200',
                     },
@@ -570,7 +596,7 @@ const ServiceDetailModal = ({
                   <div className="relative z-10">
                     <h3 className="text-xl md:text-2xl font-bold text-white mb-2">You deserve to feel beautiful ✨</h3>
                     <p className="text-pink-100 text-sm mb-6">
-                      Join {service.bookingCount || 200}+ happy clients who chose {service.category} at Kritika, Patna.
+                      Explore this {service.category || 'beauty'} service at Kritika Ladies Beauty Parlour, Patna.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                       <button
@@ -581,6 +607,7 @@ const ServiceDetailModal = ({
                         Book My Appointment →
                       </button>
                       <a
+                        onClick={() => trackContact('phone', 'service_final_cta')}
                         href={`tel:${seoData.business.contact.phone}`}
                         className="flex-1 bg-black/70 text-white py-3 px-6 rounded-xl font-bold hover:scale-[1.02] transition-transform border-2 border-white/30 shadow-xl flex items-center justify-center gap-2"
                       >
@@ -589,6 +616,7 @@ const ServiceDetailModal = ({
                     </div>
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                       <a
+                        onClick={() => trackContact('whatsapp', 'service_detail')}
                         href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, '')}`}
                         target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-white/90 hover:text-white text-sm bg-green-600/30 px-3 py-1.5 rounded-xl"

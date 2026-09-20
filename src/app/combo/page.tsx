@@ -1,3 +1,4 @@
+import CategoryEngagement from '@/components/CategoryEngagement';
 // app/combo/page.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 import { Metadata } from 'next';
 import ClientComboPage from './ClientComboPage';
@@ -57,7 +58,7 @@ const MIN_PRICE = ALL_COMBOS.length
 // ─── Metadata ──────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   title: `Best Beauty Combo Packages in Patna | Save on Makeup, Hair & Skin | ${seoData.business.name}`,
-  description: `Save big with our curated beauty combo packages at ${seoData.business.name} ${seoData.business.address.city}. Bridal prep, party glam, hair spa, and premium skincare bundles starting from ₹${MIN_PRICE}. ${ALL_COMBOS.length}+ bundles · ${RATING_STATS.averageRating > 0 ? `⭐${RATING_STATS.averageRating} rated · ` : ''}Book your slot online!`,
+  description: `Save big with our curated beauty combo packages at ${seoData.business.name} ${seoData.business.address.city}. Bridal prep, party glam, hair spa, and premium skincare bundles starting from ₹${MIN_PRICE}. ${ALL_COMBOS.length}+ bundles · Book your slot online!`,
   keywords: [
     'beauty combo packages Patna',
     'bridal combo packages Patna',
@@ -92,11 +93,6 @@ export const metadata: Metadata = {
     images: [`${WEBSITE_URL}/images/twitter-combo.jpg`],
     creator: `@${seoData.business.socialMedia.instagram.replace('@', '')}`,
   },
-  other: {
-    'rating': RATING_STATS.averageRating > 0
-      ? RATING_STATS.averageRating.toString()
-      : seoData.business.rating.toString(),
-  },
 };
 
 // ─── Structured Data ───────────────────────────────────────────────────────────
@@ -124,18 +120,6 @@ const structuredData = {
         name: combo.title.split('|')[0].trim(),
       })),
     },
-    {
-      '@type': 'AggregateRating',
-      '@id': `${WEBSITE_URL}/combo#rating`,
-      itemReviewed: {
-        '@type': 'Service',
-        name: 'Beauty Combo Packages',
-      },
-      ratingValue: RATING_STATS.averageRating.toString(),
-      reviewCount: RATING_STATS.totalReviews.toString(),
-      bestRating: '5',
-      worstRating: '1',
-    },
   ],
 };
 
@@ -146,6 +130,9 @@ export default function ComboPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <div className="px-4 md:px-6 lg:px-8 mb-4 flex justify-center">
+        <CategoryEngagement categoryId="combo" title="Like or save this category" />
+      </div>
       <ClientComboPage
         combos={ALL_COMBOS}
         averageRating={RATING_STATS.averageRating}

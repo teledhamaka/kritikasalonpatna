@@ -1,4 +1,4 @@
-# Party Makeup Guide 2026 – Part 3: Color Coordination & Budget-Friendly Products
+# Party Makeup Colour Coordination: Outfit, Skin Tone & Budget Guide
 
 अब तक इस Party Makeup Guide में हमने traditional, western और fusion outfits के साथ अलग-अलग makeup styles देखे।
 

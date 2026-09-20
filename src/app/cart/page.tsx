@@ -150,7 +150,7 @@ const CartScreen: React.FC = () => {
           
           <div className="mt-6">
             <Link
-              href="/book"
+              href="/booking"
               className="w-full flex justify-center items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-pink-600 hover:bg-pink-700"
             >
               Proceed to Booking

@@ -1,4 +1,4 @@
-# 💕 Baal Girna Kaise Roken? 15 Aasaan Hair-Care Tips Jo Aap Ghar Par Try Kar Sakti Hain
+# 💕 Baal Girna Kaise Roken? 15 Easy Hair Care Tips for Hair Fall Control
 
 Baal girna dekhkar tension hona bilkul normal hai. Lekin har hair fall ka reason same nahi hota. Daily routine, stress, diet, hair-care habits, scalp condition aur genetics — sabka role ho sakta hai.
 

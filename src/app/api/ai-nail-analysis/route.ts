@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAIRateLimit } from '@/lib/ai-rate-limit';
 
 import nailLookConfig from '../../../../public/nail_look_config.json';
 
@@ -362,61 +363,14 @@ async function callGemini(
 }
 
 /* -------------------------------------------------------------------------- */
-/* Deterministic fallback (no AI needed)                                      */
-/* -------------------------------------------------------------------------- */
-
-function simpleHash(value: string): number {
-  let hash = 0;
-  for (let i = 0; i < value.length; i++) {
-    hash = (hash << 5) - hash + value.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash);
-}
-
-function buildFallbackResponse(image: File): AIAnalysisResult {
-  const ids = {
-    colours: getIds(nailLookConfig.colours),
-    occasions: getIds(nailLookConfig.occasions),
-    outfits: getIds(nailLookConfig.outfits),
-    vibes: getIds(nailLookConfig.vibes),
-    lengths: getIds(nailLookConfig.lengths),
-    finishes: getIds(nailLookConfig.finishes),
-    shapes: getIds(nailLookConfig.shapes),
-    harmonies: getIds(nailLookConfig.harmonies),
-  };
-
-  const seed = simpleHash(`${image.name}:${image.size}:${image.type}`);
-
-  return {
-    preferences: {
-      colourId: ids.colours[seed % ids.colours.length],
-      occasionId: ids.occasions[(seed >>> 3) % ids.occasions.length],
-      outfitId: ids.outfits[(seed >>> 6) % ids.outfits.length],
-      vibeId: ids.vibes[(seed >>> 9) % ids.vibes.length],
-      lengthId: ids.lengths[(seed >>> 12) % ids.lengths.length],
-      finishId: ids.finishes[(seed >>> 15) % ids.finishes.length],
-      shapeId: ids.shapes[(seed >>> 18) % ids.shapes.length],
-      harmonyId: ids.harmonies[(seed >>> 21) % ids.harmonies.length],
-    },
-    analysis: {
-      nailLength: 'Medium',
-      nailShape: 'Oval',
-      currentStyle: 'Natural',
-      suggestedColours: ['Blush Pink', 'Nude', 'Burgundy'],
-      suggestedStyles: ['Glossy', 'French', 'Chrome'],
-      suggestedFinish: 'Glossy',
-      confidence: 60,
-    },
-  };
-}
-
-/* -------------------------------------------------------------------------- */
 /* Route handler                                                              */
 /* -------------------------------------------------------------------------- */
 
 export async function POST(request: NextRequest) {
   try {
+    const rateLimit = checkAIRateLimit(request);
+    if (!rateLimit.allowed) return rateLimit.response!;
+
     const apiKey = process.env.GEMINI_API_KEY?.trim();
 
     const formData = await request.formData();
@@ -446,12 +400,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // No API key configured → use deterministic fallback so the feature
-    // still works end-to-end for demos and dev.
     if (!apiKey) {
-      console.warn('[ai-nail-analysis] GEMINI_API_KEY missing — using fallback.');
-      const fallback = buildFallbackResponse(image);
-      return NextResponse.json({ success: true, ...fallback });
+      return NextResponse.json(
+        { success: false, message: 'AI Nail Analysis is temporarily unavailable. Please try again later.' },
+        { status: 503 },
+      );
     }
 
     const buffer = Buffer.from(await image.arrayBuffer());
@@ -475,17 +428,21 @@ export async function POST(request: NextRequest) {
     }
 
     if (!geminiData) {
-      console.error('[ai-nail-analysis] All Gemini models failed, using fallback.', lastError);
-      const fallback = buildFallbackResponse(image);
-      return NextResponse.json({ success: true, ...fallback, _fallback: true });
+      console.error('[ai-nail-analysis] All Gemini models failed.', lastError);
+      return NextResponse.json(
+        { success: false, message: 'We could not analyse this photo right now. Please try again later.' },
+        { status: 503 },
+      );
     }
 
     const outputText = extractResponseText(geminiData);
 
     if (!outputText) {
       console.error('[ai-nail-analysis] Empty response from Gemini:', JSON.stringify(geminiData).slice(0, 500));
-      const fallback = buildFallbackResponse(image);
-      return NextResponse.json({ success: true, ...fallback, _fallback: true });
+      return NextResponse.json(
+        { success: false, message: 'The AI returned no usable analysis. Please try again later.' },
+        { status: 503 },
+      );
     }
 
     const parsed = extractJson(outputText);

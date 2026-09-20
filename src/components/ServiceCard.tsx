@@ -8,6 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { getServiceUrl } from '../utils/serviceUrl';
+import { trackBooking, trackServiceView } from '@/lib/analytics';
 
 interface ServiceCardProps {
   service: Service;
@@ -55,12 +56,10 @@ function getSmartBadge(service: Service, discountPct: number): Badge | null {
 }
 
 function getSocialProof(service: Service): string | null {
-  if (service.bookingCount && service.bookingCount >= 500) return `${service.bookingCount}+ women booked this month`;
-  if (service.bookingCount && service.bookingCount >= 100) return `${service.bookingCount}+ bookings — a client favourite`;
-  if (service.reviewCount && service.reviewCount >= 20 && service.rating && service.rating >= 4.5)
-    return `Loved by ${service.reviewCount}+ clients in Patna`;
-  if (service.isTrending) return 'Most booked this week in Patna';
-  if (service.isBestSeller) return 'Consistently our top pick';
+  if (service.bookingCount && service.bookingCount >= 100) return `${service.bookingCount}+ bookings`;
+  if (service.reviewCount && service.reviewCount >= 5) return `${service.reviewCount} service reviews`;
+  if (service.isTrending) return 'Trending service';
+  if (service.isBestSeller) return 'Bestseller service';
   return null;
 }
 
@@ -167,7 +166,7 @@ const ServiceCard = ({
           {service.primaryCategory || service.category}
         </p>
 
-        <Link href={servicePageUrl} prefetch={false} className="focus:outline-none">
+        <Link href={servicePageUrl} prefetch={false} className="focus:outline-none" onClick={() => trackServiceView({ id: service.id, title: service.title, category: service.category, price: service.price })}>
           <h3 className="font-semibold text-gray-900 text-base leading-snug line-clamp-3 mb-2 hover:text-rose-600 transition-colors focus:underline decoration-rose-500 decoration-2">
             {service.title}
           </h3>
@@ -234,7 +233,7 @@ const ServiceCard = ({
 
           <motion.button
             whileTap={{ scale: 0.97 }}
-            onClick={(e) => { e.stopPropagation(); onAddToCart(); }}
+            onClick={(e) => { e.stopPropagation(); trackBooking('start', { service_id: service.id, service_name: service.title, service_category: service.category ?? undefined, value: service.price, currency: 'INR' }); onAddToCart(); }}
             className="flex items-center justify-center py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white text-sm font-bold hover:from-rose-600 hover:to-pink-600 hover:shadow-md transition-all shadow-sm focus:ring-2 focus:ring-rose-400 focus:outline-none"
             aria-label={`Book ${service.title} session now`}
             data-gtm="add-to-cart"

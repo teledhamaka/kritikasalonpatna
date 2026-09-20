@@ -857,19 +857,3 @@ export function getAbsoluteImageUrl(imagePath: string): string {
   }
   return `${SITE_URL}${imagePath.startsWith('/') ? imagePath : `/${imagePath}`}`;
 }
-
-// ─── View Count (API call) ────────────────────────────────────────────────
-
-export async function incrementViewCount(slug: string): Promise<void> {
-  try {
-    await fetch(
-      `/api/views/${encodeURIComponent(slug)}`,
-      {
-        method: 'POST',
-        cache: 'no-store',
-      }
-    );
-  } catch (error) {
-    console.error('[blog] Error incrementing view count:', error);
-  }
-}

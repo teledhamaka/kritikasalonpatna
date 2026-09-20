@@ -606,7 +606,7 @@ export default function ProfilePage() {
                     <Calendar className="w-12 h-12 text-gray-400 mx-auto mb-3" />
                     <p className="text-gray-600">No bookings yet</p>
                     <button
-                      onClick={() => router.push('/book')}
+                      onClick={() => router.push('/booking')}
                       className="mt-4 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg hover:from-pink-600 hover:to-purple-700 transition-colors"
                     >
                       Book Your First Appointment

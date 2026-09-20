@@ -2,7 +2,7 @@
 // src/app/blog/[slug]/page.tsx
 
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import BlogPostClient from './BlogPostClient';
@@ -247,7 +247,7 @@ export default async function BlogPostPage({
     await getPostBySlug(slug);
 
   if (!post) {
-    notFound();
+    permanentRedirect('/');
   }
 
   return (

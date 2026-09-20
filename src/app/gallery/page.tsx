@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { SITE_URL } from '@/lib/site';
+export const metadata: Metadata = { title: 'Beauty Gallery | Kritika Ladies Beauty Parlour Patna', description: 'Explore beauty, hair, nail and makeup visuals from Kritika Ladies Beauty Parlour, Patna.', alternates: { canonical: `${SITE_URL}/gallery` } };
+const images = ['/images/hair/hair_spa.webp','/images/hair/nano_plastia.webp','/images/nails/bridal_luxury_nail.webp','/images/skin/hydrafacial.webp','/images/makeup/matte_hd_makeup.webp','/images/makeup/complete_bridal_package.webp'];
+export default function GalleryPage() { return <div className="max-w-6xl mx-auto px-4 py-10 pb-24"><h1 className="text-3xl font-bold text-gray-900 text-center">Beauty Gallery</h1><p className="text-center text-gray-600 mt-2">Hair, nails, skin and makeup inspiration.</p><div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">{images.map(src => <div key={src} className="relative aspect-square overflow-hidden rounded-2xl bg-pink-50"><Image src={src} alt="Kritika Ladies Beauty Parlour Patna beauty service" fill className="object-cover" sizes="(max-width:768px) 50vw, 33vw" /></div>)}</div></div> }

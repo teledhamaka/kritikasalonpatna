@@ -1,5 +1,7 @@
 'use client';
 
+import { trackAI } from '@/lib/analytics';
+
 import { ChangeEvent, useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -90,6 +92,7 @@ export default function AIHairAnalysis({
     }
 
     setIsAnalysing(true);
+    trackAI('start', 'hair');
     setError('');
 
     try {
@@ -108,6 +111,7 @@ export default function AIHairAnalysis({
       }
 
       setResult(data);
+      trackAI('complete', 'hair');
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Something went wrong. Please try again.',

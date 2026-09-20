@@ -1,4 +1,4 @@
-# Party Makeup Guide 2026 – Part 2: Western & Fusion Styles
+# Party Makeup for Gown, Western & Indo-Western Outfits
 
 Traditional saree और lehenga looks के बाद अब बात करते हैं **western और fusion party makeup** की।
 

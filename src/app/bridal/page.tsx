@@ -1,3 +1,4 @@
+import CategoryEngagement from '@/components/CategoryEngagement';
 // app/bridal/page.tsx - SYNCHRONIZED WITH HOMEPAGE & CATEGORY PAGES
 import { Metadata } from 'next';
 import ClientBridalPage from './ClientBridalPage';
@@ -123,11 +124,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function BridalPage() {
   return (
-    <ClientBridalPage
-      bridalServices={BRIDAL_SERVICES}
-      averageRating={RATING_STATS.averageRating}
-      totalReviews={RATING_STATS.totalReviews}
-    />
+    <>
+      <div className="px-4 md:px-6 lg:px-8 mb-4 flex justify-center">
+        <CategoryEngagement categoryId="bridal" title="Like or save this category" />
+      </div>
+      <ClientBridalPage
+        bridalServices={BRIDAL_SERVICES}
+        averageRating={RATING_STATS.averageRating}
+        totalReviews={RATING_STATS.totalReviews}
+      />
+    </>
   );
 }
 

@@ -305,7 +305,7 @@ export default function AppointmentsPage() {
                 : `No ${filter} appointments.`}
             </p>
             <button
-              onClick={() => router.push('/book')}
+              onClick={() => router.push('/booking')}
               className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg hover:from-pink-600 hover:to-purple-700 transition-all font-medium"
             >
               Book Your First Appointment

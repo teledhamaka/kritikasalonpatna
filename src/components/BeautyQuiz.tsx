@@ -1,6 +1,8 @@
 // app/components/BeautyQuiz.tsx
 'use client';
 
+import { trackQuiz } from '@/lib/analytics';
+
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Gift, Sparkles } from 'lucide-react';
@@ -174,7 +176,10 @@ const GlowReel = ({
     <div key="cta" className="flex flex-col justify-center items-center h-full text-center px-6">
       <h2 className="text-2xl font-bold mb-3">Ready for your glow?</h2>
       <button
-        onClick={() => window.open(`https://wa.me/919650461390?text=${generateWhatsAppMessage()}`, '_blank')}
+        onClick={() => {
+          trackQuiz('book', { quiz_type: 'beauty', channel: 'whatsapp' });
+          window.open(`https://wa.me/919650461390?text=${generateWhatsAppMessage()}`, '_blank');
+        }}
         className="bg-green-500 text-white px-6 py-3 rounded-xl font-bold w-full mb-3"
       >
         {getCTA().text}
@@ -240,6 +245,10 @@ export default function BeautyQuiz({ onClose }: { onClose: () => void }) {
 
   // Funnel order
   const funnel = [1, 2, 14, 15, 31, 35, 56, 61, 71, 83, 99, 98, 100];
+
+  useEffect(() => {
+    trackQuiz('start', { quiz_type: 'beauty' });
+  }, []);
 
   useEffect(() => {
     const init = async () => {
@@ -402,6 +411,10 @@ export default function BeautyQuiz({ onClose }: { onClose: () => void }) {
       setGlowScore(generateGlowScore(finalAnswers));
       setStory(getTransformationStory(finalAnswers));
       setQuizCompleted(true);
+      trackQuiz('complete', {
+        quiz_type: 'beauty',
+        question_count: Object.keys(finalAnswers).length,
+      });
       setShowReel(true);
     } catch (err) {
       console.error(err);

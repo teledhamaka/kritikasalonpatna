@@ -39,24 +39,6 @@ export default function CommentList({ slug }: { slug: string }) {
     fetchComments();
   }, [fetchComments]);
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this comment? 🗑️')) return;
-    
-    try {
-      const response = await fetch(`/api/comments/${slug}`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }),
-      });
-      
-      if (response.ok) {
-        fetchComments();
-      }
-    } catch (err) {
-      console.error('Error deleting:', err);
-    }
-  };
-
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -90,15 +72,7 @@ export default function CommentList({ slug }: { slug: string }) {
                 <h4 className="font-semibold text-gray-900 text-sm">{comment.name}</h4>
                 <p className="text-xs text-gray-500">{formatDate(comment.created_at)}</p>
               </div>
-              <button 
-                onClick={() => handleDelete(comment.id)}
-                className="text-gray-400 hover:text-red-500 transition-colors p-1"
-                title="Delete"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
+
             </div>
             
             <p className="text-gray-700 text-sm leading-relaxed mb-3">{comment.comment}</p>

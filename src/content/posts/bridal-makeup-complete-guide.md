@@ -1,4 +1,4 @@
-# Bridal Makeup in Patna: Complete Guide to Prices, Styles & Choosing a Makeup Artist
+# Bridal Makeup in Patna: Price, Styles & How to Choose a Makeup Artist
 
 शादी का दिन हर दुल्हन के लिए खास होता है। Bridal makeup का उद्देश्य केवल चेहरे पर makeup लगाना नहीं, बल्कि आपकी natural features को enhance करना, wedding outfit और jewellery के साथ look को balance करना और photography के लिए एक polished finish देना है।
 

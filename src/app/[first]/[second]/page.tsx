@@ -1,6 +1,6 @@
 // app/[first]/[second]/page.tsx
 import { Metadata } from 'next';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { createServerClient } from '@/lib/supabase/server';
@@ -8,7 +8,8 @@ import { createStaticClient } from '@/lib/supabase/static-client';
 import { Phone, Star, Clock } from 'lucide-react';
 
 // Keep in sync with sitemap.ts / robots.ts.
-const SITE_URL = 'https://www.kritikasalonpatna.com';
+import { SITE_URL } from '@/lib/site';
+import { getCategoryHub } from '@/lib/services/category-hub';
 
 interface PageProps {
   params: Promise<{ first: string; second: string }>;
@@ -182,7 +183,7 @@ export default async function DynamicServicePage({ params }: PageProps) {
     .select('*')
     .eq('slug', serviceSlug)
     .single();
-  if (!service) notFound();
+  if (!service) permanentRedirect('/');
 
   const { data: location } = await supabase
     .from('locations')
@@ -218,7 +219,7 @@ export default async function DynamicServicePage({ params }: PageProps) {
 
     // This location doesn't actually offer this service — a real location
     // slug isn't enough on its own to justify rendering the page.
-    if (!junction) notFound();
+    if (!junction) permanentRedirect('/');
 
     const finalPrice = junction?.local_price ?? service.price;
     const savings = service.original_price ? service.original_price - finalPrice : 0;
@@ -256,13 +257,6 @@ export default async function DynamicServicePage({ params }: PageProps) {
         priceCurrency: 'INR',
         url: pageUrl,
       },
-      ...(service.rating ? {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: service.rating,
-          reviewCount: service.review_count || reviews.length || 1,
-        },
-      } : {}),
     };
 
     return (
@@ -375,13 +369,16 @@ export default async function DynamicServicePage({ params }: PageProps) {
   const savings = service.original_price ? service.original_price - finalPrice : 0;
   const canonicalUrl = `${SITE_URL}/${slugifyCategory(service.category)}/${service.slug}`;
 
+  // /{category-slug} is not a real page — link to the hub that lists it instead.
+  const hub = getCategoryHub(slugifyCategory(service.category));
+
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: service.category, item: `${SITE_URL}/${slugifyCategory(service.category)}` },
-      { '@type': 'ListItem', position: 3, name: service.title, item: canonicalUrl },
+      ...(hub ? [{ '@type': 'ListItem', position: 2, name: hub.label, item: `${SITE_URL}${hub.href}` }] : []),
+      { '@type': 'ListItem', position: hub ? 3 : 2, name: service.title, item: canonicalUrl },
     ],
   };
 
@@ -401,13 +398,6 @@ export default async function DynamicServicePage({ params }: PageProps) {
       priceCurrency: 'INR',
       url: canonicalUrl,
     },
-    ...(service.rating ? {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: service.rating,
-        reviewCount: service.review_count || 1,
-      },
-    } : {}),
   };
 
   return (
@@ -418,8 +408,12 @@ export default async function DynamicServicePage({ params }: PageProps) {
       <nav className="text-sm text-gray-400 mb-5 flex items-center gap-1 flex-wrap font-serif italic">
         <Link href="/" className="hover:text-rose-500">Home</Link>
         <span className="text-gray-300">/</span>
-        <Link href={`/${slugifyCategory(service.category)}`} className="hover:text-rose-500 capitalize">{service.category}</Link>
-        <span className="text-gray-300">/</span>
+        {hub && (
+          <>
+            <Link href={hub.href} className="hover:text-rose-500">{hub.label}</Link>
+            <span className="text-gray-300">/</span>
+          </>
+        )}
         <span className="text-gray-600 font-normal not-italic">{service.title}</span>
       </nav>
 

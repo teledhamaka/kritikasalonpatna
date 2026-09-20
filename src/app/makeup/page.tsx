@@ -1,3 +1,4 @@
+import CategoryEngagement from '@/components/CategoryEngagement';
 // app/makeup/page.tsx - SYNCHRONIZED WITH ALL CATEGORY PAGES
 import { Metadata } from 'next';
 import ClientMakeupPage from './ClientMakeupPage';
@@ -5,46 +6,6 @@ import { Service } from '../../types/service';
 import makeupServices from '../../../public/makeup_services.json';
 import seoData from '../../../public/seo.json';
 
-// ─── Rating Aggregation ────────────────────────────────────────────────────────
-// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
-interface RatingStats {
-  averageRating:      number;
-  totalReviews:       number;
-  totalRatedServices: number;
-}
-
-const computeRatingStats = (services: Service[]): RatingStats => {
-  let weightedSum = 0;
-  let totalReviews = 0;
-  let simpleSum = 0;
-  let ratedCount = 0;
-
-  for (const s of services) {
-    const rating  = Number(s.rating) || 0;
-    const reviews = Number(s.reviewCount) || 0;
-    if (rating <= 0) continue;
-
-    weightedSum  += rating * reviews;
-    totalReviews += reviews;
-    simpleSum    += rating;
-    ratedCount   += 1;
-  }
-
-  const averageRating =
-    totalReviews > 0
-      ? weightedSum / totalReviews
-      : ratedCount > 0
-        ? simpleSum / ratedCount
-        : 0;
-
-  return {
-    averageRating: Math.round(averageRating * 10) / 10,
-    totalReviews,
-    totalRatedServices: ratedCount,
-  };
-};
-
-const RATING_STATS = computeRatingStats(makeupServices as Service[]);
 
 // ─── Keywords ──────────────────────────────────────────────────────────────────
 const generateMakeupKeywords = () => {
@@ -63,8 +24,7 @@ const generateDescription = () => {
   const categories = [...new Set(makeupServices.map((s: any) => s.category))];
   const minPrice = Math.min(...makeupServices.map((s: any) => s.price));
   const maxPrice = Math.max(...makeupServices.map((s: any) => s.price));
-  
-  return `⭐${RATING_STATS.averageRating} Rated Premium Makeup Artists in ${seoData.business.address.city}. ${serviceCount}+ Luxury Packages including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${RATING_STATS.totalReviews}+ Bridal Transformations. Book: ${seoData.business.contact.phone}`;
+  return `${serviceCount}+ Makeup services in ${seoData.business.address.city} including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. Book: ${seoData.business.contact.phone}`;
 };
 
 const PAGE_TITLE = `Best Bridal Makeup Artist & Party Makeovers in ${seoData.business.address.city} | HD, Airbrush | ${seoData.business.name}`;
@@ -103,7 +63,6 @@ export const metadata: Metadata = {
     canonical: `${seoData.business.contact.website}/makeup`,
     languages: {
       'en-IN': `${seoData.business.contact.website}/makeup`,
-      'hi-IN': `${seoData.business.contact.website}/hi/makeup`
     }
   },
 
@@ -124,7 +83,6 @@ export const metadata: Metadata = {
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    'rating': RATING_STATS.averageRating.toString(),
     'service-category': 'Bridal Makeup, Party Makeup, Airbrush Makeup, Engagement Makeover',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -152,19 +110,12 @@ const generateServiceOffers = () => {
           "name": seoData.business.name
         },
         "category": service.primaryCategory || service.category,
-        "serviceType": service.eventCategory || service.primaryCategory || service.category,
-        "aggregateRating": service.rating && service.reviewCount && service.reviewCount >= 5 ? {
-          "@type": "AggregateRating",
-          "ratingValue": service.rating.toString(),
-          "reviewCount": service.reviewCount.toString()
-        } : undefined
+        "serviceType": service.eventCategory || service.primaryCategory || service.category
       },
       "price": service.price.toString(),
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": service.url 
-        ? `${seoData.business.contact.website}${service.url}`
-        : `${seoData.business.contact.website}/makeup/service/${service.slug || service.id}`
+      "url": `${seoData.business.contact.website}/makeup/${service.slug || service.id}`
     }));
 };
 
@@ -210,13 +161,6 @@ const makeupStructuredData = {
           "closes": seoData.business.workingHours.weekends.split(' - ')[1]
         }
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": RATING_STATS.averageRating.toString(),
-        "reviewCount": RATING_STATS.totalReviews.toString(),
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "makesOffer": generateServiceOffers(),
       "areaServed": {
         "@type": "City",
@@ -349,11 +293,12 @@ export default function MakeupPage() {
         <p>{generateDescription()}</p>
       </div>
 
+      <div className="px-4 md:px-6 lg:px-8 mb-4 flex justify-center">
+        <CategoryEngagement categoryId="makeup" title="Like or save this category" />
+      </div>
       <ClientMakeupPage 
         allServices={allServices}
         trendingServices={trendingServices}
-        averageRating={RATING_STATS.averageRating}
-        totalReviews={RATING_STATS.totalReviews}
       />
     </>
   );

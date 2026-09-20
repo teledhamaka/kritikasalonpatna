@@ -1,3 +1,4 @@
+import CategoryEngagement from '@/components/CategoryEngagement';
 // kritika/src/app/skin/page.tsx - SYNCHRONIZED WITH HOMEPAGE, NAILS, HAIR & MAKEUP PATTERNS
 import { Metadata } from 'next';
 import ClientSkinPage from './ClientSkinPage';
@@ -5,46 +6,6 @@ import { Service } from '../../types/service';
 import skinServices from '../../../public/skin_services.json';
 import seoData from '../../../public/seo.json';
 
-// ─── Rating Aggregation ────────────────────────────────────────────────────────
-// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
-interface RatingStats {
-  averageRating:      number;
-  totalReviews:       number;
-  totalRatedServices: number;
-}
-
-const computeRatingStats = (services: Service[]): RatingStats => {
-  let weightedSum = 0;
-  let totalReviews = 0;
-  let simpleSum = 0;
-  let ratedCount = 0;
-
-  for (const s of services) {
-    const rating  = Number(s.rating) || 0;
-    const reviews = Number(s.reviewCount) || 0;
-    if (rating <= 0) continue;
-
-    weightedSum  += rating * reviews;
-    totalReviews += reviews;
-    simpleSum    += rating;
-    ratedCount   += 1;
-  }
-
-  const averageRating =
-    totalReviews > 0
-      ? weightedSum / totalReviews
-      : ratedCount > 0
-        ? simpleSum / ratedCount
-        : 0;
-
-  return {
-    averageRating: Math.round(averageRating * 10) / 10,
-    totalReviews,
-    totalRatedServices: ratedCount,
-  };
-};
-
-const RATING_STATS = computeRatingStats(skinServices as Service[]);
 
 // ─── Keywords ──────────────────────────────────────────────────────────────────
 const generateSkinKeywords = (): string[] => {
@@ -61,14 +22,14 @@ const SKIN_KEYWORDS = generateSkinKeywords();
 const generateDescription = (): string => {
   const serviceCount = skinServices.length;
   if (serviceCount === 0) {
-    return `⭐${RATING_STATS.averageRating} Rated Expert Skin & Body Care Services in ${seoData.business.address.city} at ${seoData.business.name}.`;
+    return 'Skin and beauty services in Patna.';
   }
   const categories = [...new Set(skinServices.map((s: any) => s.category))];
   const prices = skinServices.map((s: any) => s.price).filter((p) => typeof p === 'number');
   const minPrice = prices.length ? Math.min(...prices) : 0;
   const maxPrice = prices.length ? Math.max(...prices) : 0;
   
-  return `⭐${RATING_STATS.averageRating} Rated Expert Skin & Body Care Services in ${seoData.business.address.city}. ${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. ${RATING_STATS.totalReviews}+ Happy Clients. Book: ${seoData.business.contact.phone}`;
+  return `${serviceCount}+ Services including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. Book: ${seoData.business.contact.phone}`;
 };
 
 const PAGE_TITLE = `Best Skin Treatment & Facial Services in ${seoData.business.address.city} | Hydrafacial, D-Tan & Body Care | ${seoData.business.name}`;
@@ -104,7 +65,6 @@ export const metadata: Metadata = {
     canonical: `${seoData.business.contact.website}/skin`,
     languages: {
       'en-IN': `${seoData.business.contact.website}/skin`,
-      'hi-IN': `${seoData.business.contact.website}/hi/skin`
     }
   },
   robots: {
@@ -123,7 +83,6 @@ export const metadata: Metadata = {
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
     'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
     'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    'rating': RATING_STATS.averageRating.toString(),
     'service-category': 'Skin Treatment & Facial Services',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -134,7 +93,7 @@ export const metadata: Metadata = {
 };
 
 const generateServiceOffers = () => {
-  return [...skinServices]
+  return skinServices
     .sort((a: any, b: any) => (b.bookingCount || 0) - (a.bookingCount || 0))
     .slice(0, 20)
     .map((service: any) => ({
@@ -149,21 +108,12 @@ const generateServiceOffers = () => {
           "name": seoData.business.name
         },
         "category": service.primaryCategory || service.category,
-        "serviceType": service.eventCategory || service.primaryCategory || service.category,
-        ...(service.rating && service.reviewCount && service.reviewCount >= 5 ? {
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": service.rating.toString(),
-            "reviewCount": service.reviewCount.toString()
-          }
-        } : {})
+        "serviceType": service.eventCategory || service.primaryCategory || service.category
       },
       "price": service.price.toString(),
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": service.url 
-        ? `${seoData.business.contact.website}${service.url}`
-        : `${seoData.business.contact.website}/skin/${service.slug || service.id}`
+      "url": `${seoData.business.contact.website}/skin/${service.slug || service.id}`
     }));
 };
 
@@ -209,13 +159,6 @@ const skinStructuredData = {
           "closes": seoData.business.workingHours.weekends.split(' - ')[1]
         }
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": RATING_STATS.averageRating.toString(),
-        "reviewCount": RATING_STATS.totalReviews.toString(),
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "makesOffer": generateServiceOffers(),
       "areaServed": {
         "@type": "City",
@@ -344,11 +287,12 @@ export default function SkinPage() {
         <p>{generateDescription()}</p>
       </div>
 
+      <div className="px-4 md:px-6 lg:px-8 mb-4 flex justify-center">
+        <CategoryEngagement categoryId="skin" title="Like or save this category" />
+      </div>
       <ClientSkinPage 
         allServices={allServices}
         trendingServices={trendingServices}
-        averageRating={RATING_STATS.averageRating}
-        totalReviews={RATING_STATS.totalReviews}
       />
     </>
   );

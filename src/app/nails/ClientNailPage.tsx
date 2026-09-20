@@ -492,14 +492,14 @@ export default function ClientNailsPage({
               <div className="text-xs text-gray-500">
                 {totalReviews > 0
                   ? `${formatCompact(totalReviews)} Reviews`
-                  : "Rated"}
+                  : "Customer reviews"}
               </div>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="mb-1 text-3xl">👤</div>
               <div className="text-2xl font-bold text-gray-900">
-                {totalReviews > 0 ? formatCompact(totalReviews) : "5.0K+"}
+                {totalReviews > 0 ? formatCompact(totalReviews) : "—"}
               </div>
               <div className="text-xs text-gray-500">Happy Clients</div>
             </div>

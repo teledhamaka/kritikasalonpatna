@@ -1,4 +1,4 @@
-# Party Makeup Guide 2026 – Part 4: Pro Secrets & Quick Hacks
+# Party Makeup Tips: Long-Lasting Makeup, Quick Fixes & Photography Guide
 
 Welcome to the **final part of our Complete Party Makeup Guide 2026!** 💕
 

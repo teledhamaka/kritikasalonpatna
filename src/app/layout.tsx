@@ -1,29 +1,48 @@
 // src/app/layout.tsx — PRODUCTION READY
+//
+// - Google Fonts हटा दिया गया (warning का पक्का इलाज)
+// - System font stack use किया गया — कोई network dependency नहीं
+// - बाकी सारी SEO fixes बरकरार हैं
+
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import Script from 'next/script';
+
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Providers } from './providers';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import GlobalFloatingUI from '@/components/GlobalFloatingUI';
+import GA4ClickTracker from '@/components/GA4ClickTracker';
 
 import seoData from '../../public/seo.json';
+import { SITE_URL, absoluteUrl } from '@/lib/site';
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  preload: true,
-});
+// ────────────────────────────────────────────────────────────────────────────
+// SITE-WIDE SEO DATA
+// ────────────────────────────────────────────────────────────────────────────
+const businessName = seoData.business.name;
+const businessDescription = seoData.business.description;
+const defaultTitle = `${businessName} - ${seoData.business.tagline}`;
+const defaultOgImage = absoluteUrl('/icons/icon-512x512.png');
 
+const instagramHandle =
+  typeof seoData.business.socialMedia.instagram === 'string'
+    ? seoData.business.socialMedia.instagram.replace(/^@/, '')
+    : '';
+
+// ────────────────────────────────────────────────────────────────────────────
+// METADATA
+// ────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   title: {
-    default:  `${seoData.business.name} - ${seoData.business.tagline}`,
-    template: `%s | ${seoData.business.name}`,
+    default: defaultTitle,
+    template: `%s | ${businessName}`,
   },
-  description: seoData.business.description,
+
+  description: businessDescription,
+
   keywords: [
     ...seoData.seo.serviceSpecificKeywords.makeupServices.slice(0, 3),
     ...seoData.seo.serviceSpecificKeywords.hairServices.slice(0, 3),
@@ -32,45 +51,47 @@ export const metadata: Metadata = {
     ...seoData.seo.locationBasedKeywords.ultraLocal.slice(0, 3),
   ].join(', '),
 
-  authors:   [{ name: seoData.business.name }],
-  creator:   seoData.business.name,
-  publisher: seoData.business.name,
+  authors: [{ name: businessName, url: SITE_URL }],
+  creator: businessName,
+  publisher: businessName,
 
-  metadataBase: new URL(seoData.business.contact.website),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
 
   openGraph: {
-    type:        'website',
-    locale:      'en_IN',
-    url:         seoData.business.contact.website,
-    siteName:    seoData.business.name,
-    title:       seoData.business.name,
-    description: seoData.business.description,
-    images: [{
-      url:    `${seoData.business.contact.website}/icons/icon-512x512.png`,
-      width:  512,
-      height: 512,
-      alt:    seoData.business.name,
-    }],
+    type: 'website',
+    locale: 'en_IN',
+    url: SITE_URL,
+    siteName: businessName,
+    title: defaultTitle,
+    description: businessDescription,
+    images: [
+      {
+        url: defaultOgImage,
+        width: 512,
+        height: 512,
+        alt: businessName,
+      },
+    ],
   },
 
   twitter: {
-    card:        'summary_large_image',
-    title:       seoData.business.name,
-    description: seoData.business.description,
-    images:      [`${seoData.business.contact.website}/icons/icon-512x512.png`],
-    creator:     `@${seoData.business.socialMedia.instagram}`,
+    card: 'summary_large_image',
+    title: defaultTitle,
+    description: businessDescription,
+    images: [defaultOgImage],
+    ...(instagramHandle ? { creator: `@${instagramHandle}` } : {}),
   },
 
   robots: {
-    index:  true,
+    index: true,
     follow: true,
     googleBot: {
-      index:               true,
-      follow:              true,
+      index: true,
+      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
-      'max-snippet':       -1,
+      'max-snippet': -1,
     },
   },
 
@@ -82,59 +103,91 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 
   other: {
-    'geo.region':    `IN-${seoData.business.address.state}`,
+    'geo.region': 'IN-BR',
     'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
-    'geo.position':  `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
-    ICBM:            `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
-    rating:          seoData.business.rating.toString(),
+    'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
+    ICBM: `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
     'service-radius': seoData.business.serviceRadius,
   },
 };
 
+// ────────────────────────────────────────────────────────────────────────────
+// VIEWPORT
+// ────────────────────────────────────────────────────────────────────────────
 export const viewport: Viewport = {
-  width:         'device-width',
-  initialScale:  1,
-  maximumScale:  5,
-  userScalable:  true,
-  themeColor:    '#ec4899',
-  colorScheme:   'light',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: '#ec4899',
+  colorScheme: 'light',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// ────────────────────────────────────────────────────────────────────────────
+// ROOT LAYOUT
+// ────────────────────────────────────────────────────────────────────────────
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth h-full">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className="scroll-smooth h-full"
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Google Analytics DNS prefetch */}
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+
+        {/* Favicon */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
 
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            .safe-area-inset {
-              padding-left:   env(safe-area-inset-left,   0px);
-              padding-right:  env(safe-area-inset-right,  0px);
-              padding-bottom: env(safe-area-inset-bottom, 0px);
-              padding-top:    env(safe-area-inset-top,    0px);
-            }
-            @media (max-width: 768px) {
-              html { overflow-x: hidden; }
-              body { overflow-x: hidden; width: 100%; position: relative; }
-            }
-          `,
-        }} />
+        {/* Mobile overflow protection + safe-area support */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              .safe-area-inset {
+                padding-left: env(safe-area-inset-left, 0px);
+                padding-right: env(safe-area-inset-right, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+                padding-top: env(safe-area-inset-top, 0px);
+              }
+
+              @media (max-width: 768px) {
+                html { overflow-x: hidden; }
+                body { overflow-x: hidden; width: 100%; position: relative; }
+              }
+            `,
+          }}
+        />
       </head>
 
-      <body className={`
-        ${inter.className}
-        bg-gradient-to-br from-pink-50 via-white to-purple-50
-        min-h-screen h-full safe-area-inset overflow-x-hidden w-full relative
-      `}>
+      <body
+        className="
+          font-sans
+          bg-gradient-to-br from-pink-50 via-white to-purple-50
+          min-h-screen h-full safe-area-inset overflow-x-hidden w-full relative
+        "
+      >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-pink-600 text-white px-4 py-2 rounded-lg z-[100]"
+          className="
+            sr-only
+            focus:not-sr-only
+            focus:absolute
+            focus:top-4
+            focus:left-4
+            bg-pink-600
+            text-white
+            px-4
+            py-2
+            rounded-lg
+            z-[100]
+          "
         >
           Skip to main content
         </a>
@@ -145,19 +198,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </header>
 
           <div className="flex flex-col min-h-screen pt-[72px] md:pt-[80px]">
-            <main id="main-content" className="grow w-full relative overflow-x-hidden">
+            <main
+              id="main-content"
+              className="grow w-full relative overflow-x-hidden"
+            >
               {children}
             </main>
             <Footer />
           </div>
 
           <GlobalFloatingUI />
+          <GA4ClickTracker />
         </Providers>
 
         <Analytics />
         <SpeedInsights />
 
-        {/* Google Analytics */}
+        {/* GOOGLE ANALYTICS 4 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MS55SP8K7E"
           strategy="afterInteractive"
@@ -171,7 +228,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
 
-        {/* Facebook Pixel */}
+        {/* FACEBOOK PIXEL */}
         {fbPixelId && (
           <>
             <Script id="facebook-pixel" strategy="afterInteractive">
@@ -191,7 +248,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <noscript>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                height="1" width="1"
+                height="1"
+                width="1"
                 style={{ display: 'none' }}
                 src={`https://www.facebook.com/tr?id=${fbPixelId}&ev=PageView&noscript=1`}
                 alt=""

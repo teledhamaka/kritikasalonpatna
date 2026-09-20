@@ -3,7 +3,8 @@
 
 import Link from 'next/link';
 import { ROUTES } from '../constants/Routes';
-import { Instagram, Facebook, Youtube, Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -41,13 +42,13 @@ export default function Footer() {
               <h4 className="font-semibold text-gray-800 mb-3">Follow Us</h4>
               <div className="flex space-x-3">
                 <a href="https://instagram.com/kritikasalonpatna" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
-                  <Instagram className="w-5 h-5" />
+                  <FaInstagram className="w-5 h-5" />
                 </a>
                 {/* <a href="https://facebook.com/kritikasalon" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
-                  <Facebook className="w-5 h-5" />
+                  <FaFacebook className="w-5 h-5" />
                 </a>
                 <a href="https://youtube.com/@kritikasalon" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
-                  <Youtube className="w-5 h-5" /> */}
+                  <FaYoutube className="w-5 h-5" /> */}
                 {/* </a> */}
               </div>
             </div>
@@ -129,7 +130,7 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 mr-2 mt-0.5 text-rose-500 shrink-0" />
                 <div>
                   <p className="font-medium text-gray-900">Visit Us</p>
-                  <p>Bhootnath Road, Patna, Bihar 800001</p>
+                  <p>Bhootnath Road, Patna, Bihar 800026</p>
                   <a 
                     href="https://maps.google.com/?q=25.5873981,85.1757259" 
                     target="_blank" 
@@ -153,7 +154,7 @@ export default function Footer() {
                 <Clock className="w-4 h-4 mr-2 text-rose-500" />
                 <div>
                   <p className="font-medium text-gray-900">Open Hours</p>
-                  <p>10:00 AM - 8:00 PM (Daily)</p>
+                  <p>09:00 AM - 09:00 PM (Daily)</p>
                 </div>
               </div>
               

@@ -11,23 +11,23 @@ export const BUSINESS_CONFIG = {
     city: "Patna",
     state: "Bihar",
     country: "India",
-    postalCode: "800001",
+    postalCode: "800026",
     coordinates: {
       latitude: 25.587406341942586,
       longitude: 85.17572682575796
     },
     nearbyLandmarks: [
-      "Patna Junction Railway Station",
-      "Gandhi Maidan",
-      "Ashok Rajpath"
+      "Bhootnath Road Metro Station",
+      "Kankarbagh",
+      "Rajendra Nagar",
     ]
   },
   
   // Contact Information
   contact: {
-    phone: "+91-XXXXXXXXXX",
-    whatsapp: "+91-XXXXXXXXXX",
-    email: "info@glamoursalon.com",
+    phone: "+91-9650461390",
+    whatsapp: "+91-9650461390",
+    email: "info@kritikasalonpatna.com",
     hours: {
       weekdays: "10:00 AM - 8:00 PM",
       weekends: "10:00 AM - 8:00 PM",
@@ -143,13 +143,6 @@ export function generateLocalBusinessSchema() {
     
     "sameAs": Object.values(BUSINESS_CONFIG.social),
     
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "500",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     
     "makesOffer": BUSINESS_CONFIG.mainServices.map(service => ({
       "@type": "Offer",

@@ -212,17 +212,3 @@ export async function getPaginatedPosts(
     currentPage: page,
   };
 }
-
-// View Count Tracking
-export async function incrementViewCount(slug: string): Promise<void> {
-  try {
-    await fetch(`/api/views/${slug}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-  } catch (error) {
-    console.error('Error incrementing view count:', error);
-  }
-}

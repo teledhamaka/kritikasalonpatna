@@ -13,6 +13,7 @@ import dynamic from 'next/dynamic';
 
 const SimpleMDE = dynamic(() => import('react-simplemde-editor'), { ssr: false });
 import 'easymde/dist/easymde.min.css';
+import { adminAuthHeaders } from '@/lib/admin-client';
 
 interface CreatePostFormProps {
   categories: Array<{ id: string; name: string; slug: string }>;
@@ -47,7 +48,7 @@ export default function CreatePostForm({ categories, authors }: CreatePostFormPr
     try {
       const response = await fetch('/api/blog/create', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           ...formData,
           tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
@@ -60,7 +61,7 @@ export default function CreatePostForm({ categories, authors }: CreatePostFormPr
         setMessage('✅ Post created successfully!');
         await fetch('/api/revalidate', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: adminAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ path: '/blog' })
         });
         setTimeout(() => {

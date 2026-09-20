@@ -1,0 +1,8 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { SITE_URL } from '@/lib/site';
+import hair from '../../../public/hair_services.json'; import nails from '../../../public/nail_services.json'; import skin from '../../../public/skin_services.json'; import makeup from '../../../public/makeup_services.json'; import combos from '../../../public/combo_services.json';
+export const metadata: Metadata = { title: 'Trending Beauty Services in Patna', description: 'Explore a curated selection of beauty services from the Kritika Ladies Beauty Parlour catalogue in Patna.', alternates: { canonical: `${SITE_URL}/trending` } };
+const all: any[] = [...makeup, ...hair, ...skin, ...nails, ...combos];
+const items = all.filter(s => s.isBestSeller).sort((a,b) => Number(b.bookingCount||0)-Number(a.bookingCount||0)).slice(0, 30);
+export default function TrendingPage() { return <div className="max-w-6xl mx-auto px-4 py-10 pb-24"><h1 className="text-3xl font-bold text-gray-900">Trending Beauty Services</h1><p className="text-gray-600 mt-2">A catalogue-based selection of services currently marked as best sellers.</p><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">{items.map(s => <Link key={s.id} href={s.url || `/${String(s.primaryCategory||s.category||'services').toLowerCase()}/${s.slug}`} className="bg-white border border-gray-100 rounded-xl p-4 hover:border-pink-300"><h2 className="font-semibold text-gray-900">{s.title}</h2><p className="text-sm text-gray-500 mt-1">₹{s.price}{s.durationText ? ` · ${s.durationText}` : ''}</p></Link>)}</div></div> }

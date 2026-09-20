@@ -13,6 +13,7 @@ import Image from 'next/image';
 
 const SimpleMDE = dynamic(() => import('react-simplemde-editor'), { ssr: false });
 import 'easymde/dist/easymde.min.css';
+import { adminAuthHeaders } from '@/lib/admin-client';
 
 interface Post {
   id: string;
@@ -63,7 +64,7 @@ export default function EditPostForm({ post, categories, authors }: EditPostForm
     try {
       const response = await fetch(`/api/blog/update/${post.id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           ...formData,
           tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
@@ -78,7 +79,7 @@ export default function EditPostForm({ post, categories, authors }: EditPostForm
         // Revalidate
         await fetch('/api/revalidate', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: adminAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ path: `/blog/${post.slug}` })
         });
 
@@ -105,6 +106,7 @@ export default function EditPostForm({ post, categories, authors }: EditPostForm
     try {
       const response = await fetch(`/api/blog/delete/${post.id}`, {
         method: 'DELETE',
+        headers: adminAuthHeaders(),
       });
 
       if (response.ok) {

@@ -1,4 +1,4 @@
-# Party Makeup Guide 2026 – Part 1: Saree & Lehenga Makeup
+# Party Makeup for Saree, Lehenga & Anarkali: Complete Style Guide
 
 Party में खूबसूरत दिखने के लिए सिर्फ अच्छा outfit चुनना ही काफी नहीं है। Makeup, hairstyle, jewellery और outfit—इन सभी का overall look के साथ balance होना भी जरूरी है।
 

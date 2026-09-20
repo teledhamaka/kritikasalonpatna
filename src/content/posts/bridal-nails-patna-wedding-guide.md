@@ -1,6 +1,6 @@
 ---
 
-title: "Bridal Nails in Patna: Bride के लिए Perfect Nail Design कैसे चुनें?"
+title: "Bridal Nails in Patna: How to Choose the Perfect Nail Design"
 slug: "bridal-nails-patna-wedding-guide"
 excerpt: "पटना की Bride के लिए Bridal Nails कैसे चुनें? Lehenga, Saree, Jewellery और Mehendi के साथ कौन-सा Nail Design, Colour, Shape और Extension अच्छा लगेगा—जानिए आसान bridal nail guide."
 date: "2026-09-06"
@@ -221,7 +221,7 @@ Kritika Ladies Beauty Parlour में bridal requirements के लिए **B
 
 अगर आपको complete options देखना है:
 
-👉 [Nail Services in Patna](/nail)
+👉 [Nail Services in Patna](/nails)
 
 Bridal Extensions के लिए:
 
