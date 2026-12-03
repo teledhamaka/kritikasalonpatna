@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import {
+  DEFAULT_HAIR_LOOK,
   getRecommendedServices,
   hairLookConfig,
   type HairLookPreferences,
@@ -342,11 +343,23 @@ function AnalysisResult({
 }) {
   const preferences = result.preferences;
 
+  /*
+   * FIX: always merge whatever the AI returned over DEFAULT_HAIR_LOOK
+   * before calling getRecommendedServices. This guarantees a complete
+   * HairLookPreferences object, so recommendations are ALWAYS produced
+   * whenever at least one service in the catalogue can be scored.
+   *
+   * No more `isCompletePreferences()` type-guard that silently returns [].
+   */
   const recommendations = useMemo(() => {
-    if (!preferences || !isCompletePreferences(preferences)) return [];
+    const mergedPreferences: HairLookPreferences = {
+      ...DEFAULT_HAIR_LOOK,
+      ...(preferences ?? {}),
+    };
+
     return getRecommendedServices(
       services,
-      preferences as HairLookPreferences,
+      mergedPreferences,
     ).slice(0, hairLookConfig.aiAnalysis.maxRecommendations);
   }, [preferences, services]);
 
@@ -508,21 +521,6 @@ function TagSection({ title, items }: { title: string; items: string[] }) {
         ))}
       </div>
     </div>
-  );
-}
-
-function isCompletePreferences(
-  preferences: Partial<HairLookPreferences>,
-): preferences is HairLookPreferences {
-  return Boolean(
-    preferences.colourId &&
-      preferences.occasionId &&
-      preferences.outfitId &&
-      preferences.vibeId &&
-      preferences.lengthId &&
-      preferences.finishId &&
-      preferences.shapeId &&
-      preferences.harmonyId,
   );
 }
 

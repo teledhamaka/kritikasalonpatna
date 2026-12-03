@@ -1,38 +1,39 @@
 {
   "business": {
     "name": "Kritika Ladies Beauty Parlour",
-    "legalName": "My Ladies Beauty Parlour (Kritika Salon)",
-    "tagline": "Best Ladies Beauty Parlour in Bhootnath Road Patna | Bridal Makeup, Hair Spa & Skin Treatments",
+    "legalName": "Kritika Ladies Beauty Parlour",
+    "tagline": "Ladies Beauty Parlour in Bhootnath Road, Patna | Bridal Makeup, Hair Spa & Skin Care",
     "description": "Ladies beauty parlour in Bhootnath Road, Patna offering bridal makeup, hair styling, facials, nail art and beauty services for women.",
     "address": {
       "street": "Bhootnath Road",
-      "locality": "BH Colony",
+      "locality": "Patna",
       "city": "Patna",
       "state": "Bihar",
       "pincode": "800026",
-      "country": "India"
+      "country": "India",
+      "neighborhood": "BH Colony"
     },
     "coordinates": {
-      "latitude": 25.5875,
-      "longitude": 85.1757
+      "latitude": 25.5873981,
+      "longitude": 85.1757259
     },
     "serviceRadius": "5km",
     "established": "2020",
-    "rating": 4.9,
     "contact": {
-      "phone": "+91-9650461390",
-      "whatsapp": "+91-9650461390",
-      "email": "info@kritikasalonpatna.com",
+      "phone": "+91 9650461390",
+      "whatsapp": "+91 9650461390",
+      "email": "kritikasalonpatna@gmail.com",
       "website": "https://www.kritikasalonpatna.com"
     },
     "workingHours": {
-      "weekdays": "9:00 AM - 8:00 PM",
+      "weekdays": "9:00 AM - 9:00 PM",
       "weekends": "9:00 AM - 9:00 PM",
       "sunday": "Open",
       "emergencyBooking": "Available on request"
     },
     "socialMedia": {
       "instagram": "@kritikasalonpatna",
+      "twitter": "@kritikasalonpat",
       "facebook": "KritikaSalonPatna",
       "youtube": "@kritikasalon"
     }
@@ -42,7 +43,7 @@
       "beauty parlour in Bhootnath Road Patna",
       "ladies beauty parlour near Kankarbagh",
       "bridal makeup artist in Bhootnath Road",
-      "best beauty parlour near Zero Mile Patna",
+      "beauty parlour near Zero Mile Patna",
       "makeup artist near Rajendra Nagar Terminus",
       "beauty salon near Medanta Hospital Patna",
       "hair spa in Bhootnath Road",
@@ -141,10 +142,10 @@
         "Korean glass skin facial combo Patna",
         "hair smoothening and keratin combo Kankarbagh",
         "quick glow facial threading combo Bhootnath Road",
-        "acne and pigmentation repair combo near Zero Mile",
+        "clarifying facial combo near Zero Mile",
         "pre wedding photoshoot makeup combo Patna",
         "party makeup express combo Bhootnath Road",
-        "summer tan removal combo near NMCH Patna",
+        "summer post-sun care combo near NMCH Patna",
         "college fest glow combo Bazar Samiti Patna"
       ],
       "makeupServices": [
@@ -168,11 +169,11 @@
         "hair spa near Bhootnath Metro Station",
         "keratin treatment near Kankarbagh",
         "hair smoothening near NMCH Patna",
-        "olaplex bond repair Bhootnath Road",
+        "bond repair hair service Bhootnath Road",
         "hair botox near Khemnichak",
-        "nano plastia hair straightening Patna",
-        "anti hair fall treatment near Zero Mile",
-        "anti dandruff treatment near Bazar Samiti",
+        "nano plastia hair smoothing Patna",
+        "scalp care and relaxing massage near Zero Mile",
+        "scalp flake care near Bazar Samiti",
         "hair gloss treatment Bhootnath Road",
         "split ends sealing near Bahadurpur Housing Colony",
         "protein treatment for damaged hair Kankarbagh",
@@ -190,7 +191,7 @@
         "curtain bangs near NMCH Patna",
         "Italian bob Bhootnath Road",
         "shag cut near Kankarbagh",
-        "kids haircut Bhootnath Road",
+        "girls haircut Bhootnath Road",
         "blow dry near College of Commerce",
         "hair ironing near Bhootnath Metro Station",
         "Korean glass hair styling Patna",
@@ -200,14 +201,14 @@
       ],
       "skinServices": [
         "hydra facial near Bhootnath Metro Station",
-        "bridal O3 facial Bhootnath Road",
+        "bridal glow prep facial Bhootnath Road",
         "fruit vitamin C facial near Kankarbagh",
         "herbal ayurvedic facial near Zero Mile",
         "essential hydrating facial near Bazar Samiti",
         "skin cleanup facial Bhootnath Road",
         "d tan facial near NMCH Patna",
-        "acne control facial near Kankarbagh",
-        "24k gold lifting facial Bhootnath Road",
+        "clarifying facial for oily skin near Kankarbagh",
+        "24k gold radiance facial Bhootnath Road",
         "diamond radiance facial near Rajendra Nagar",
         "vitamin C brightening facial Patna",
         "oxygen infusion facial near Bhootnath Metro Station",
@@ -216,15 +217,15 @@
         "cream face massage near Zero Mile",
         "full body polishing Bhootnath Road",
         "body polish glow near Kankarbagh",
-        "back polishing treatment near NMCH Patna",
-        "back treatment for acne near Kankarbagh",
-        "ubtan body treatment Bhootnath Road",
-        "full body tan removal near Rajendra Nagar",
-        "skin barrier repair Bhootnath Road",
-        "dehydrated skin repair near Kankarbagh",
-        "underarm brightening near Zero Mile",
+        "back polishing care near NMCH Patna",
+        "back skin cleansing care near Kankarbagh",
+        "ubtan body care Bhootnath Road",
+        "full body post-sun care near Rajendra Nagar",
+        "skin comfort hydration facial Bhootnath Road",
+        "dry skin hydration facial near Kankarbagh",
+        "underarm care near Zero Mile",
         "intimate area care Bhootnath Road",
-        "lip pigmentation care near Kankarbagh",
+        "lip hydration care near Kankarbagh",
         "lip tinting near Bhootnath Metro Station",
         "lip plumping care near Bazar Samiti",
         "face threading Bhootnath Road",
@@ -236,7 +237,7 @@
         "dark circle care near Zero Mile",
         "open pores care near Kankarbagh",
         "deep skin cleanup Bhootnath Road",
-        "skin glow treatment near NMCH Patna"
+        "skin glow facial near NMCH Patna"
       ],
       "nailServices": [
         "nail cut shaping near Bhootnath Metro Station",
@@ -263,7 +264,7 @@
         "bridal nail trial consultation Bhootnath Road",
         "luxury bridal nail art near Kankarbagh",
         "bridal nail extensions package Patna",
-        "AI nail analysis Patna"
+        "nail style consultation Patna"
       ],
       "hairRemoval": [
         "full arms and legs waxing Bhootnath Road",
@@ -285,28 +286,28 @@
       "home service beauty parlour in BH Colony Bhootnath Road Patna",
       "best Korean glass skin hydra facial near Kankarbagh for brides",
       "emergency party makeup in 80 minutes near Bhootnath Road",
-      "summer tan removal hydra facial and d tan combo near NMCH Patna",
-      "anti acne and pigmentation facial for oily skin near Zero Mile",
-      "luxury bridal nail art with Swarovski crystals near Bhootnath Road",
-      "full body waxing with Rica wax for wedding prep near Kankarbagh",
+      "summer post-sun facial combo near NMCH Patna",
+      "clarifying facial for oily skin near Zero Mile",
+      "luxury bridal nail art with crystals near Bhootnath Road",
+      "full body waxing with premium wax for wedding prep near Kankarbagh",
       "best keratin treatment cost in Bhootnath Road Patna area",
       "bridal hair styling and makeup trial near Bhootnath Metro Station",
       "beauty parlour open on Sunday near Zero Mile Patna offering facial and threading",
-      "acne control facial for teenagers near College of Commerce Patna",
+      "clarifying facial for teenagers near College of Commerce Patna",
       "nail art for pre wedding photoshoot near Bhootnath Road",
-      "organic ubtan body polishing for haldi ceremony near Kankarbagh",
+      "ubtan body care for haldi ceremony near Kankarbagh",
       "saree draping service with makeup near Bhootnath Road Patna",
       "affordable gel nail extensions near Bahadurpur Housing Colony",
       "best hair spa for dry and frizzy hair near Bhootnath Road",
       "matte HD makeup for oily skin brides near Kankarbagh",
       "waterproof bridal makeup for monsoon wedding near Bhootnath Road",
-      "kids haircut with gentle care near NMCH Patna",
+      "girls haircut with gentle care near NMCH Patna",
       "quick styling for college fest near Bazar Samiti Patna"
     ],
     "voiceSearchOptimization": [
       "beauty parlour near me in Bhootnath Road open now",
       "best bridal makeup artist near Kankarbagh",
-      "hair spa treatment near Bhootnath Metro Station",
+      "hair spa near Bhootnath Metro Station",
       "affordable facial near College of Commerce Patna",
       "beauty parlour near NMCH Patna",
       "makeup artist who comes home in Bhootnath Road",
@@ -322,7 +323,7 @@
       "do you have Korean glass skin facial near Kankarbagh",
       "how much for acrylic nail extensions near Bhootnath Metro Station",
       "can I get same day bridal makeup trial near Bhootnath Road",
-      "best place for underarm brightening near NMCH Patna",
+      "best place for underarm care near NMCH Patna",
       "affordable party makeup near Kankarbagh for birthday"
     ],
     "emergencyKeywords": [
@@ -494,7 +495,7 @@
       {
         "name": "Bhootnath Metro Station",
         "type": "Metro Station",
-        "distance": "0.5km",
+        "distance": "0.2km",
         "pincode": "800026",
         "targetAudience": "Commuters, Daily Travelers",
         "keywords": [
@@ -705,10 +706,10 @@
     "categoryServicePages": {
       "description": "Service pages generated from active services by category.",
       "examples": [
-        "/hair/keratin-treatment",
-        "/makeup/bridal-makeup",
-        "/skin/hydrafacial",
-        "/nails/gel-nail-extensions"
+        "/facial-spa/hydra-facial-patna",
+        "/facial-spa/gold-radiance-facial-patna",
+        "/body-care-wellness/ubtan-body-care-patna",
+        "/eye-brow-lip-care/lip-tinting-patna"
       ]
     },
     "locationServicePages": {
@@ -717,12 +718,11 @@
     },
     "combinedPages": {
       "examples": [
-        "/hair-treatment/hair-spa-patna",
-        "/hair-treatment/keratin-treatment-patna",
-        "/skin/hydra-facial-patna",
-        "/makeup/bridal-makeup-patna",
-        "/nails/acrylic-nail-extensions-patna",
-        "/combo/hair-smoothening-keratin-combo-patna"
+        "/facial-spa/hydra-facial-patna",
+        "/facial-spa/gold-radiance-facial-patna",
+        "/body-care-wellness/body-polishing-patna",
+        "/eye-brow-lip-care/lip-tinting-patna",
+        "/hair-removal-services/face-threading-patna"
       ]
     },
     "rules": [
@@ -734,7 +734,7 @@
   },
   "contentStrategy": {
     "blogTopics": [
-      "Complete Bridal Beauty Guide for Bhootnath Road Patna Brides ",
+      "Complete Bridal Beauty Guide for Bhootnath Road Patna Brides",
       "Top 10 Beauty Trends at Kankarbagh - College Student Edition",
       "Hair Care Tips for Patna's Monsoon Season - Expert Guide",
       "Pre-Wedding Beauty Timeline: 6 Months to Your Big Day",
@@ -748,7 +748,7 @@
     ],
     "locationGuides": [
       "Complete Beauty Services Guide for Bhootnath Road Residents",
-      "Best Beauty Parlour near College of Commerce - Student Guide",
+      "Beauty Parlour near College of Commerce - Student Guide",
       "Beauty Services for Healthcare Professionals near Medanta Hospital",
       "Shopping & Beauty: Kankarbagh Market to Kritika Salon Guide",
       "Commuter's Beauty Guide: Services near Rajendra Nagar Terminus",
@@ -766,6 +766,9 @@
       ],
       "attributes": [
         "Women-led business",
+        "Sanitized equipment"
+      ],
+      "pendingVerification": [
         "Wheelchair accessible",
         "Free Wi-Fi",
         "Accepts credit cards",
@@ -773,7 +776,6 @@
         "Home service available",
         "Student discounts",
         "Emergency appointments",
-        "Sanitized equipment",
         "Premium products",
         "Near metro station",
         "Easy parking"
@@ -784,7 +786,7 @@
         "Hair Spa & Treatments",
         "Keratin Treatment",
         "Skin Facials (All types)",
-        "Acne Treatment",
+        "Clarifying Facial",
         "Nail Art & Extensions",
         "Waxing & Threading",
         "Hair Coloring",
@@ -792,7 +794,7 @@
         "Student Special Packages",
         "Express Services"
       ],
-      "attributeVerificationNote": "Use an attribute only if it is currently true and available at the salon. Verify these in Google Business Profile before publishing."
+      "attributeVerificationNote": "Move attributes from pendingVerification to attributes only after confirming they are true and available at the salon. Verify in Google Business Profile before publishing."
     },
     "localCitations": {
       "justdial": "https://www.justdial.com/Patna/Kritika-Ladies-Beauty-Parlour-Bh-Colony/0612PX612-X612-220522124730-E6U5_BZDET",

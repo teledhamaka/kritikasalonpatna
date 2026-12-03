@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {ArrowLeft, Settings, Lock, Bell, Shield, MapPin, Heart, Moon, Sun, HelpCircle, LogOut,
   ChevronRight, Check, AlertTriangle, Loader, Trash2, Mail, Phone, User} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../../lib/supabase/client';
 
 interface NotificationPreferences {
   email_enabled: boolean;
@@ -124,7 +124,7 @@ export default function SettingsPage() {
         .eq('user_id', profile.id);
 
       if (prefsData) {
-        prefsData.forEach((pref) => {
+        prefsData.forEach((pref: { preference_key: string; preference_value: string }) => {
           if (pref.preference_key === 'theme') {
             setTheme(pref.preference_value as any);
           } else if (pref.preference_key === 'language') {

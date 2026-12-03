@@ -1,100 +1,130 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
-import makeupServices from '../../../../../public/makeup_services.json';
-import hairServices from '../../../../../public/hair_services.json';
-import nailServices from '../../../../../public/nail_services.json';
-import skinServices from '../../../../../public/skin_services.json';
-import comboServices from '../../../../../public/combo_services.json';
+// src/app/api/engagement/summary/route.ts
+// Roll-up used by the home page and category pages:
+//   service likes/saves/shares -> category -> whole site.
+import { NextResponse } from 'next/server';
+import {
+  ENGAGEMENT_CATEGORIES,
+  EngagementCategory,
+  getEngagementAdminClient,
+  serviceIdsForCategory,
+} from '@/lib/engagement-content';
 
-const CATEGORIES = ['makeup', 'hair', 'nails', 'skin', 'combo', 'bridal'] as const;
-type Category = typeof CATEGORIES[number];
+type Admin = NonNullable<ReturnType<typeof getEngagementAdminClient>>;
+type Counts = { like: number; save: number };
 
-function db() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-}
+const PAGE = 1000;
+const IN_CHUNK = 100; // keeps the .in(...) URL well under proxy length limits
 
-function idsForCategory(category: Category): string[] {
-  if (category === 'makeup') return makeupServices.map((s: any) => String(s.id));
-  if (category === 'hair') return hairServices.map((s: any) => String(s.id));
-  if (category === 'nails') return nailServices.map((s: any) => String(s.id));
-  if (category === 'skin') return skinServices.map((s: any) => String(s.id));
-  if (category === 'combo') return comboServices.map((s: any) => String(s.id));
-  return [];
-}
-
-async function countShares(supabase: ReturnType<typeof db>, ids: string[]) {
-  if (!supabase || ids.length === 0) return 0;
-  let total = 0;
-  for (let i = 0; i < ids.length; i += 500) {
-    const chunk = ids.slice(i, i + 500);
-    const { count, error } = await supabase
-      .from('content_share_events')
-      .select('id', { count: 'exact', head: true })
-      .eq('content_type', 'service')
-      .in('content_id', chunk);
-    if (error) throw error;
-    total += count || 0;
-  }
-  return total;
-}
-
-export async function GET(_request: NextRequest) {
-  try {
-    const supabase = db();
-    if (!supabase) return NextResponse.json({ error: 'Engagement tracking is not configured' }, { status: 503 });
-
-    const { data: engagementRows, error } = await supabase
+/** Reads the whole counts view (PostgREST caps a single response at ~1000 rows). */
+async function fetchAllCounts(supabase: Admin) {
+  const rows: { content_type: string; content_id: string; action: string; count: number }[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
       .from('content_engagement_counts')
       .select('content_type,content_id,action,count')
-      .in('content_type', ['service', 'category']);
+      .in('content_type', ['service', 'category'])
+      .order('content_type')
+      .order('content_id')
+      .order('action')
+      .range(from, from + PAGE - 1);
     if (error) throw error;
-
-    const direct = new Map<string, { like: number; save: number }>();
-    for (const row of engagementRows || []) {
-      const key = `${row.content_type}:${row.content_id}`;
-      const item = direct.get(key) || { like: 0, save: 0 };
-      const action = row.action as string;
-  if (action === 'like' || action === 'save') {
-    item[action] = Number(row.count) || 0;
+    rows.push(...(data || []));
+    if (!data || data.length < PAGE) break;
   }
-    }
+  return rows;
+}
 
-    const categories = Object.fromEntries(CATEGORIES.map((category) => [category, {
-      likes: direct.get(`category:${category}`)?.like || 0,
-      saves: direct.get(`category:${category}`)?.save || 0,
-      shares: 0,
-      serviceLikes: 0,
-      serviceSaves: 0,
-      serviceShares: 0,
-    }]));
+async function countShares(supabase: Admin, type: 'service' | 'category', ids: string[]) {
+  if (ids.length === 0) return 0;
+  const chunks: string[][] = [];
+  for (let i = 0; i < ids.length; i += IN_CHUNK) chunks.push(ids.slice(i, i + IN_CHUNK));
 
-    for (const category of CATEGORIES) {
-      const ids = idsForCategory(category);
-      for (const id of ids) {
-        categories[category as Category].serviceLikes += direct.get(`service:${id}`)?.like || 0;
-        categories[category as Category].serviceSaves += direct.get(`service:${id}`)?.save || 0;
-      }
-      const serviceShares = await countShares(supabase, ids);
-      const { count: categoryShares, error: categoryShareError } = await supabase
+  const counts = await Promise.all(
+    chunks.map(async (chunk) => {
+      const { count, error } = await supabase
         .from('content_share_events')
         .select('id', { count: 'exact', head: true })
-        .eq('content_type', 'category')
-        .eq('content_id', category);
-      if (categoryShareError) throw categoryShareError;
-      categories[category as Category].serviceShares = serviceShares;
-      categories[category as Category].shares = serviceShares + (categoryShares || 0);
+        .eq('content_type', type)
+        .in('content_id', chunk);
+      if (error) throw error;
+      return count || 0;
+    }),
+  );
+  return counts.reduce((a, b) => a + b, 0);
+}
+
+export async function GET() {
+  try {
+    const supabase = getEngagementAdminClient();
+    if (!supabase) return NextResponse.json({ error: 'Engagement tracking is not configured' }, { status: 503 });
+
+    const engagementRows = await fetchAllCounts(supabase);
+
+    // BUG FIX: the old loop never stored `item` back into the map, so every like/save
+    // count in this summary was 0. It is now written back with direct.set(...).
+    const direct = new Map<string, Counts>();
+    for (const row of engagementRows) {
+      const key = `${row.content_type}:${row.content_id}`;
+      const item = direct.get(key) || { like: 0, save: 0 };
+      if (row.action === 'like' || row.action === 'save') item[row.action] = Number(row.count) || 0;
+      direct.set(key, item);
     }
 
-    const totals = Object.values(categories).reduce((acc, value) => ({
-      likes: acc.likes + value.likes + value.serviceLikes,
-      saves: acc.saves + value.saves + value.serviceSaves,
-      shares: acc.shares + value.shares,
-    }), { likes: 0, saves: 0, shares: 0 });
+    const perCategory = await Promise.all(
+      ENGAGEMENT_CATEGORIES.map(async (category: EngagementCategory) => {
+        const ids = serviceIdsForCategory(category);
+        const own = direct.get(`category:${category}`);
 
-    return NextResponse.json({ categories, totals }, { headers: { 'Cache-Control': 'no-store' } });
+        let serviceLikes = 0;
+        let serviceSaves = 0;
+        for (const id of ids) {
+          const item = direct.get(`service:${id}`);
+          serviceLikes += item?.like || 0;
+          serviceSaves += item?.save || 0;
+        }
+
+        const [serviceShares, categoryShares] = await Promise.all([
+          countShares(supabase, 'service', ids),
+          countShares(supabase, 'category', [category]),
+        ]);
+
+        const likes = own?.like || 0;
+        const saves = own?.save || 0;
+        const shares = serviceShares + categoryShares;
+
+        return [
+          category,
+          {
+            // Existing fields (unchanged meaning, so current UI keeps working):
+            likes,               // likes on the category itself
+            saves,
+            shares,              // service + category shares combined
+            serviceLikes,        // sum of its services' likes
+            serviceSaves,
+            serviceShares,
+            // New, unambiguous roll-ups (category + its services):
+            totalLikes: likes + serviceLikes,
+            totalSaves: saves + serviceSaves,
+            totalShares: shares,
+          },
+        ] as const;
+      }),
+    );
+
+    const categories = Object.fromEntries(perCategory);
+    const totals = perCategory.reduce(
+      (acc, [, v]) => ({
+        likes: acc.likes + v.totalLikes,
+        saves: acc.saves + v.totalSaves,
+        shares: acc.shares + v.totalShares,
+      }),
+      { likes: 0, saves: 0, shares: 0 },
+    );
+
+    return NextResponse.json(
+      { categories, totals },
+      { headers: { 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=120' } },
+    );
   } catch (error) {
     console.error('Engagement summary failed', error);
     return NextResponse.json({ error: 'Unable to load engagement summary' }, { status: 500 });

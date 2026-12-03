@@ -1,32 +1,30 @@
-// ========================================
-// SUPABASE SEARCH API ROUTE
-// app/api/blog/search/route.ts
-// ========================================
+// src/app/api/blog/search/route.ts
+// Searches the posts the public blog actually serves (blogData.json + published `blog_posts`).
+// Response items use the camelCase shape components/blog/SearchBar.tsx renders:
+//   { slug, title, excerpt, coverImage, category: { name, color }, readTime, publishedAt }
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase/server';
+import { rateLimit } from '@/lib/api-helpers';
+import { searchPosts } from '@/lib/blog-source';
 
 export async function GET(request: NextRequest) {
+  const limited = rateLimit(request, 'blog-search', 30, 60_000);
+  if (!limited.allowed) return limited.response;
+
   try {
-    const searchParams = request.nextUrl.searchParams;
-    const query = searchParams.get('q') || '';
+    const params = request.nextUrl.searchParams;
+    const query = (params.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (query.length < 2) return NextResponse.json({ results: [] });
 
-    const supabase = await createServerClient();
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('*')
-      .eq('status', 'published')
-      .textSearch('title', query)
-      .limit(10);
+    const categories = (params.get('categories') || '').split(',').map(c => c.trim()).filter(Boolean).slice(0, 10);
+    const results = await searchPosts(query, { categories, limit: 10 });
 
-    if (error) throw error;
-
-    return NextResponse.json({ results: data || [] });
+    return NextResponse.json({
+      results: results.map(({ slug, title, excerpt, coverImage, category, readTime, publishedAt }) => ({
+        slug, title, excerpt, coverImage, category: { name: category.name, color: category.color }, readTime, publishedAt,
+      })),
+    });
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json(
-      { results: [], error: errorMessage },
-      { status: 500 }
-    );
+    console.error('Blog search failed:', error);
+    return NextResponse.json({ results: [], error: 'Search failed' }, { status: 500 });
   }
 }
-

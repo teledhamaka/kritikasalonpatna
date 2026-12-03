@@ -1,4 +1,6 @@
 // types/index.ts - Complete type definitions (Single Source of Truth)
+// AUDIT-SYNCED — Service.price / originalPrice / duration are nullable,
+// priceNote + disclaimer + combo fields added.
 
 // ============================================
 // Blog Types
@@ -80,7 +82,10 @@ export interface Profile {
   };
   login_count: number;
   last_login_at: string | null;
-  membership_tier?: 'basic' | 'premium' | 'vip';
+  membership_tier?: 'bronze' | 'silver' | 'gold' | 'diamond';
+  is_premium?: boolean;
+  wallet_balance?: number;
+  signup_method?: 'email' | 'mobile' | 'google' | 'facebook';
   created_at: string;
   preferred_stylist?: string;
   preferred_category?: string;
@@ -129,6 +134,13 @@ export interface ServiceCategory {
 /**
  * Core Service interface — DB-aligned (snake_case) with all frontend fields included.
  * This is the single source of truth. types/service.ts extends this.
+ *
+ * AUDIT NOTES:
+ *  - `price`, `originalPrice` and `duration` are nullable to support
+ *    "Confirm at booking" services (e.g. AI nail consultation).
+ *  - `priceNote` is shown by the UI when `price` is null.
+ *  - `addOns[].price` is nullable; `addOns[].priceNote` carries "Price on request".
+ *  - Combo-only fields (services, recommendedAddOns, …) are optional.
  */
 export interface Service {
   isHomepage?: boolean;
@@ -164,19 +176,22 @@ export interface Service {
 
   // ── Pricing ───────────────────────────────────────────────
   base_price: number;
-  price: number;
+  /** Nullable — audited services may show "Confirm at booking". */
+  price: number | null;
   original_price: number | null;
   discounted_price: number | null;
-  /** Alias used by frontend components */
-  originalPrice?: number;
+  /** Alias used by frontend components — nullable. */
+  originalPrice?: number | null;
   priceCurrency?: string;
   discountPercentage?: number;
+  /** Shown by UI when `price` is null — e.g. "Confirm at booking". */
+  priceNote?: string;
   deal?: string;
 
   // ── Duration ──────────────────────────────────────────────
   duration_minutes: number;
-  /** Alias used by frontend components */
-  duration?: number;
+  /** Alias used by frontend components — nullable for "confirm at booking". */
+  duration?: number | null;
   /** Human-readable e.g. "2–3 hours" */
   durationText?: string;
 
@@ -242,7 +257,8 @@ export interface Service {
   requirements?: string[];
 
   // ── Add-ons ───────────────────────────────────────────────
-  addOns?: { name: string; price: number }[];
+  /** Nullable price + optional priceNote for "Price on request" add-ons. */
+  addOns?: { name: string; price: number | null; priceNote?: string }[];
 
   // ── Geography ─────────────────────────────────────────────
   serviceArea?: { city: string; region: string; country: string; radiusKm?: number };
@@ -254,7 +270,22 @@ export interface Service {
   seasonalTags?: string[];
   processingTime?: string;
   cancellationPolicy?: string;
+  /** Cosmetic-service disclaimer from audited JSON. */
+  disclaimer?: string;
   link?: string;
+
+  // ── Combo package fields (optional) ──────────────────────
+  /** Itemised package breakdown for combo services. */
+  services?: { id: string; title: string; price: number }[];
+  recommendedAddOns?: string[];
+  mustVisitHook?: string;
+  specialLocalPush?: string;
+  freebie?: string;
+  badge?: string;
+  badgeColor?: string;
+  localAreas?: string[];
+  validityDays?: number;
+  availableSlots?: string;
 
   // ── Timestamps ────────────────────────────────────────────
   created_at: string;

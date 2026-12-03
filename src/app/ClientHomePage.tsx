@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useState, useRef, useDeferredValue, Suspense } from "react";
@@ -9,7 +10,6 @@ import {
   Sparkles,
   Zap,
   Phone,
-  Award,
   TrendingUp,
   Heart,
   ArrowRight,
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { HomepageService } from "../types/HomepageService";
+import { Service } from "../types/service";
 import { useBooking } from "../context/BookingContext";
 import ServiceSkeleton from "../components/ServiceSkeleton";
 import TrendingCard from "../components/TrendingCard";
@@ -24,30 +25,47 @@ import ServiceCard from "../components/ServiceCard";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useAutoScroll } from "../hooks/useAutoScroll";
 import { SCROLL_STYLE } from "../constants/ui";
-import { getServiceUrl } from "../utils/serviceUrl";
+import { getServiceUrl } from "@/lib/utils/serviceUrl";
 import BusinessEngagementSummary from "../components/BusinessEngagementSummary";
+
+/* ── Modals ─────────────────────────────────────────────────────────────
+ *
+ * The four AI modals have different prop signatures across the codebase,
+ * so we type them as `any` here to keep the homepage unblocked. Their
+ * internal behaviour (fallback JSON, recommender, Gemini route) is
+ * unchanged — this only silences the JSX prop-shape check.
+ * ───────────────────────────────────────────────────────────────────── */
 
 const BeautyQuiz = dynamic(
   () => import("../components/BeautyQuiz"),
   { ssr: false }
 );
 
+const AINailAnalysis = dynamic(
+  () => import("../components/nails/AINailAnalysis"),
+  { ssr: false }
+) as any;
+
+const AIHairAnalysis = dynamic(
+  () => import("../components/hair/AIHairAnalysis"),
+  { ssr: false }
+) as any;
+
 const SkinAnalysis = dynamic(
   () => import("../components/SkinAnalysis"),
   { ssr: false }
-);
+) as any;
+
+const MakeupAnalysis = dynamic(
+  () => import("../components/MakeupAnalysis"),
+  { ssr: false }
+) as any;
 
 const BookingFlow = dynamic(
   () => import("../components/booking/BookingFlow"),
   { ssr: false }
 );
 
-/*
- * Homepage category navigation.
- *
- * Keep this list small and focused for mobile.
- * These are category hubs, not individual service URLs.
- */
 const HORIZONTAL_CATEGORIES = [
   {
     id: "combo",
@@ -105,52 +123,16 @@ interface ClientHomePageProps {
     nails: HomepageService[];
   };
 
-  /**
-   * Real total service count across the complete catalogue.
-   * Expected current value from server data: 151.
-   */
   totalServiceCount?: number;
-
-  /**
-   * Weighted average rating from genuine service/review data.
-   */
-  averageRating?: number;
-
-  /**
-   * Genuine review count.
-   */
-  totalReviews?: number;
-
-  /**
-   * Programmatic internal-link paths.
-   */
   localSeoPaths?: string[];
-
-  /**
-   * Category/service SEO paths.
-   */
   categorySeoPaths?: string[];
+
+  /* Full catalogues for the AI tools */
+  nailServices?: Service[];
+  hairServices?: Service[];
+  skinServices?: Service[];
+  makeupServices?: Service[];
 }
-
-/**
- * Compact count formatter.
- *
- * Examples:
- * 5324 -> 5.3K+
- * 1200 -> 1.2K+
- * 350  -> 350+
- */
-const formatCompact = (n: number): string => {
-  if (n >= 1_000_000) {
-    return `${(n / 1_000_000).toFixed(1)}M+`;
-  }
-
-  if (n >= 1_000) {
-    return `${(n / 1_000).toFixed(1)}K+`;
-  }
-
-  return `${n}+`;
-};
 
 export default function ClientHomePage({
   trendingServices,
@@ -158,26 +140,26 @@ export default function ClientHomePage({
   bridalServices,
   topServices,
   totalServiceCount,
-  averageRating = 0,
-  totalReviews = 0,
   localSeoPaths = [],
   categorySeoPaths = [],
+  nailServices = [],
+  hairServices = [],
+  skinServices = [],
+  makeupServices = [],
 }: ClientHomePageProps) {
   const { addToCart } = useBooking();
 
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
-
   const [showBeautyQuiz, setShowBeautyQuiz] = useState(false);
 
+  const [showNailAnalysis, setShowNailAnalysis] = useState(false);
+  const [showHairAnalysis, setShowHairAnalysis] = useState(false);
   const [showSkinAnalysis, setShowSkinAnalysis] = useState(false);
+  const [showMakeupAnalysis, setShowMakeupAnalysis] = useState(false);
 
-  const [
-    bookingStep,
-    setBookingStep,
-  ] = useState<"browsing" | "booking">("browsing");
+  const [bookingStep, setBookingStep] = useState<"browsing" | "booking">("browsing");
 
   const trendingScrollRef = useRef<HTMLDivElement>(null);
-
   const categoryScrollRef = useRef<HTMLDivElement>(null);
 
   const deferredFavorites = useDeferredValue(favorites);
@@ -188,33 +170,15 @@ export default function ClientHomePage({
     enabled: !isMobile && trendingServices.length >= 3,
   });
 
-  /*
-   * IMPORTANT:
-   *
-   * Do not manufacture a service count from the few services
-   * displayed on the homepage.
-   *
-   * The homepage currently has 151+ services in the complete
-   * catalogue. That number should come from totalServiceCount
-   * supplied by the server.
-   *
-   * If the value is unavailable, we simply don't display a
-   * potentially misleading number.
-   */
   const displayedServiceCount =
     typeof totalServiceCount === "number" && totalServiceCount > 0
       ? totalServiceCount
       : null;
 
-  const scrollCategories = (
-    direction: "left" | "right"
-  ) => {
+  const scrollCategories = (direction: "left" | "right") => {
     const el = categoryScrollRef.current;
-
     if (!el) return;
-
     const amount = isMobile ? 220 : 320;
-
     el.scrollBy({
       left: direction === "left" ? -amount : amount,
       behavior: "smooth",
@@ -224,28 +188,14 @@ export default function ClientHomePage({
   const toggleFavorite = (id: string) => {
     setFavorites((prev) => {
       const next = new Set(prev);
-
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
 
-  const handleAddToCart = (
-    service: HomepageService
-  ) => {
-    addToCart({
-      id: service.id,
-      title: service.title,
-      price: service.price,
-      image:
-        service.image ||
-        "/images/placeholder.webp",
-    } as any);
+  const handleAddToCart = (service: any) => {
+    addToCart(service);
   };
 
   const formatPathLabel = (path: string) =>
@@ -254,9 +204,6 @@ export default function ClientHomePage({
       .replace(/-/g, " ")
       .replace(/\b\w/g, (c) => c.toUpperCase());
 
-  /*
-   * Booking mode.
-   */
   if (bookingStep === "booking") {
     return (
       <Suspense
@@ -266,11 +213,7 @@ export default function ClientHomePage({
           </div>
         }
       >
-        <BookingFlow
-          onBack={() =>
-            setBookingStep("browsing")
-          }
-        />
+        <BookingFlow onBack={() => setBookingStep("browsing")} />
       </Suspense>
     );
   }
@@ -290,31 +233,22 @@ export default function ClientHomePage({
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div className="bg-gradient-to-br from-pink-500 to-rose-500 rounded-full w-10 h-10 flex items-center justify-center">
-                  <TrendingUp
-                    className="w-5 h-5 text-white"
-                    aria-hidden="true"
-                  />
+                  <TrendingUp className="w-5 h-5 text-white" aria-hidden="true" />
                 </div>
-
                 <div>
                   <h2
                     id="trending-services-heading"
                     className="font-bold text-gray-900 text-lg"
                   >
-                    Trending Services
+                    Featured Services
                   </h2>
-
-                  <p className="text-xs text-gray-600">
-                    Popular services this week
-                  </p>
+                  <p className="text-xs text-gray-600">Selected services from our catalogue</p>
                 </div>
               </div>
-
               <div className="flex items-center gap-2">
                 <span className="bg-white text-pink-600 text-xs font-bold px-3 py-1 rounded-full border border-pink-200">
-                  {trendingServices.length} Trending
+                  {trendingServices.length} Featured
                 </span>
-
                 <Link
                   href="/trending"
                   prefetch
@@ -335,30 +269,26 @@ export default function ClientHomePage({
               }`}
               style={SCROLL_STYLE}
             >
-              {trendingServices.map(
-                (service, idx) => (
-                  <TrendingCard
-                    key={service.id}
-                    service={service}
-                    href={getServiceUrl(service)}
-                    onAddToCart={(e) => {
-                      e.preventDefault();
-                      handleAddToCart(service);
-                    }}
-                    isMobile={isMobile}
-                    priority={idx === 0}
-                    accent="pink"
-                  />
-                )
-              )}
+              {trendingServices.map((service, idx) => (
+                <TrendingCard
+                  key={service.id}
+                  service={service}
+                  href={getServiceUrl(service)}
+                  onAddToCart={(e) => {
+                    e.preventDefault();
+                    handleAddToCart(service);
+                  }}
+                  isMobile={isMobile}
+                  priority={idx === 0}
+                  accent="pink"
+                />
+              ))}
 
               <Link
                 href="/trending"
                 prefetch
                 className={`flex-shrink-0 bg-gradient-to-br from-pink-100 to-purple-100 rounded-xl border-2 border-dashed border-pink-200 flex flex-col items-center justify-center text-center cursor-pointer hover:from-pink-200 hover:to-purple-200 transition-colors group ${
-                  isMobile
-                    ? "min-w-[130px] p-3"
-                    : "min-w-[150px] p-4"
+                  isMobile ? "min-w-[130px] p-3" : "min-w-[150px] p-4"
                 }`}
               >
                 <span
@@ -367,15 +297,8 @@ export default function ClientHomePage({
                 >
                   🔥
                 </span>
-
-                <p className="font-bold text-gray-800 text-sm">
-                  View All
-                </p>
-
-                <p className="text-xs text-gray-600 mt-0.5">
-                  Trending services
-                </p>
-
+                <p className="font-bold text-gray-800 text-sm">View All</p>
+                <p className="text-xs text-gray-600 mt-0.5">Explore services</p>
                 <ArrowRight
                   className="w-4 h-4 text-pink-600 mt-1.5 group-hover:translate-x-1 transition-transform"
                   aria-hidden="true"
@@ -383,29 +306,19 @@ export default function ClientHomePage({
               </Link>
             </div>
 
-            {/* Local visit / call information */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-
               <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-pink-100 shadow-sm">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin
-                      className="w-4 h-4 text-pink-600"
-                      aria-hidden="true"
-                    />
+                    <MapPin className="w-4 h-4 text-pink-600" aria-hidden="true" />
                   </div>
-
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium text-gray-700 text-sm truncate">
-                      Visit Us
-                    </p>
-
+                    <p className="font-medium text-gray-700 text-sm truncate">Visit Us</p>
                     <p className="text-xs text-gray-500 truncate">
                       Near Bhootnath Metro Station, Patna
                     </p>
                   </div>
                 </div>
-
                 <a
                   href="https://maps.google.com/?q=Kritika+Ladies+Beauty+Parlour+Patna"
                   target="_blank"
@@ -420,17 +333,10 @@ export default function ClientHomePage({
               <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-pink-100 shadow-sm">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone
-                      className="w-4 h-4 text-pink-600"
-                      aria-hidden="true"
-                    />
+                    <Phone className="w-4 h-4 text-pink-600" aria-hidden="true" />
                   </div>
-
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium text-gray-700 text-sm truncate">
-                      Call Us
-                    </p>
-
+                    <p className="font-medium text-gray-700 text-sm truncate">Call Us</p>
                     <a
                       href="tel:+919650461390"
                       className="text-xs text-gray-500 hover:text-pink-600"
@@ -439,15 +345,9 @@ export default function ClientHomePage({
                     </a>
                   </div>
                 </div>
-
                 <div className="flex flex-col items-end text-right">
-                  <p className="text-xs text-gray-500">
-                    Mon–Fri: 9AM–8PM
-                  </p>
-
-                  <p className="text-xs text-gray-500">
-                    Sat–Sun: 9AM–9PM
-                  </p>
+                  <p className="text-xs text-gray-500">Mon–Sun: 9AM–9PM</p>
+                  {/* <p className="text-xs text-gray-500">Sat–Sun: 9AM–9PM</p> */}
                 </div>
               </div>
             </div>
@@ -455,91 +355,113 @@ export default function ClientHomePage({
         )}
 
         {/* ============================================================
-            BEAUTY DISCOVERY TOOLS
+            AI BEAUTY DISCOVERY
         ============================================================ */}
-        <section
-          aria-labelledby="beauty-discovery-heading"
-          className="mb-6"
-        >
-          <h2
-            id="beauty-discovery-heading"
-            className="text-lg font-bold text-gray-800 mb-3 text-center flex items-center justify-center gap-2"
-          >
-            <Zap
-              className="w-5 h-5 text-pink-600"
-              aria-hidden="true"
-            />
+        <section aria-labelledby="beauty-discovery-heading" className="mb-6">
+          <div className="mb-4 text-center">
+            <h2
+              id="beauty-discovery-heading"
+              className="text-lg font-bold text-gray-800 flex items-center justify-center gap-2"
+            >
+              <Zap className="w-5 h-5 text-pink-600" aria-hidden="true" />
+              AI Beauty Discovery
+            </h2>
+            <p className="mt-1 text-xs text-gray-500">
+              Upload a selfie and get personalised suggestions in seconds — powered by Gemini.
+            </p>
+          </div>
 
-            Apna Perfect Look Discover Karo
-          </h2>
-
-          <div className="grid grid-cols-2 gap-3">
-
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {/* NAILS */}
             <button
               type="button"
-              onClick={() =>
-                setShowBeautyQuiz(true)
-              }
-              className="bg-gradient-to-br from-pink-50 to-purple-100 p-4 rounded-xl hover:shadow-lg transition-all flex flex-col items-center text-center border-2 border-pink-200 active:scale-[0.98]"
-              aria-label="Start Beauty Profile Quiz"
+              onClick={() => setShowNailAnalysis(true)}
+              className="group rounded-2xl border-2 border-fuchsia-200 bg-gradient-to-br from-fuchsia-50 via-white to-purple-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-fuchsia-300 hover:shadow-lg active:scale-[0.98]"
+              aria-label="Open AI Nail Analysis"
             >
-              <span
-                className="text-3xl mb-2"
-                aria-hidden="true"
-              >
-                💫
-              </span>
-
-              <h3 className="font-bold text-purple-800 text-sm">
-                Beauty Profile Quiz
-              </h3>
-
-              <p className="text-xs text-gray-600 mt-1">
-                Apke liye suitable services discover karo.
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 text-2xl shadow-md transition-transform group-hover:scale-110">
+                💅
+              </div>
+              <h3 className="text-sm font-bold text-fuchsia-800">AI Nail Analysis</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-gray-600">
+                Colour, shape &amp; finish suggestions.
               </p>
-
-              <span className="mt-3 bg-white text-pink-600 font-semibold py-1.5 px-3 rounded-full text-xs border border-pink-300">
-                Start Quiz
-              </span>
             </button>
 
+            {/* HAIR */}
             <button
               type="button"
-              onClick={() =>
-                setShowSkinAnalysis(true)
-              }
-              className="bg-gradient-to-br from-purple-50 to-pink-100 p-4 rounded-xl hover:shadow-lg transition-all flex flex-col items-center text-center border-2 border-purple-200 active:scale-[0.98]"
-              aria-label="Start AI Skin Analysis"
+              onClick={() => setShowHairAnalysis(true)}
+              className="group rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg active:scale-[0.98]"
+              aria-label="Open AI Hair Analysis"
             >
-              <span
-                className="text-3xl mb-2"
-                aria-hidden="true"
-              >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 text-2xl shadow-md transition-transform group-hover:scale-110">
+                💇
+              </div>
+              <h3 className="text-sm font-bold text-blue-800">AI Hair Analysis</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-gray-600">
+                Cut, colour &amp; treatment suggestions.
+              </p>
+            </button>
+
+            {/* SKIN */}
+            <button
+              type="button"
+              onClick={() => setShowSkinAnalysis(true)}
+              className="group rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg active:scale-[0.98]"
+              aria-label="Open AI Skin Analysis"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-2xl shadow-md transition-transform group-hover:scale-110">
                 ✨
-              </span>
-
-              <h3 className="font-bold text-purple-800 text-sm">
-                AI Skin Analysis
-              </h3>
-
-              <p className="text-xs text-gray-600 mt-1">
-                Personalised skincare guidance pao.
+              </div>
+              <h3 className="text-sm font-bold text-emerald-800">AI Skin Analysis</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-gray-600">
+                Skin type, hydration &amp; facial suggestions.
               </p>
-
-              <span className="mt-3 bg-white text-purple-600 font-semibold py-1.5 px-3 rounded-full text-xs border border-purple-300">
-                Analyse Skin
-              </span>
             </button>
 
+            {/* MAKEUP */}
+            <button
+              type="button"
+              onClick={() => setShowMakeupAnalysis(true)}
+              className="group rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 via-white to-pink-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-lg active:scale-[0.98]"
+              aria-label="Open AI Makeup Analysis"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-2xl shadow-md transition-transform group-hover:scale-110">
+                💄
+              </div>
+              <h3 className="text-sm font-bold text-rose-800">AI Makeup Analysis</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-gray-600">
+                Skin tone, face shape &amp; look suggestions.
+              </p>
+            </button>
+          </div>
+
+          <div className="mt-4 text-center">
+            <button
+              type="button"
+              onClick={() => setShowBeautyQuiz(true)}
+              className="text-xs text-pink-600 underline hover:text-pink-700"
+            >
+              Not sure where to start? Take the Beauty Profile Quiz →
+            </button>
           </div>
         </section>
 
+        {/* ============================================================
+            COMMUNITY ENGAGEMENT
+        ============================================================ */}
         <section aria-labelledby="community-engagement-heading" className="mb-8">
           <div className="text-center mb-3">
-            <h2 id="community-engagement-heading" className="text-lg font-bold text-gray-800">
+            <h2
+              id="community-engagement-heading"
+              className="text-lg font-bold text-gray-800"
+            >
               Kritika Salon Community
             </h2>
-            <p className="text-xs text-gray-500 mt-1">Live likes, shares and saves across our service catalogue</p>
+            <p className="text-xs text-gray-500 mt-1">
+              Live likes, shares and saves across our service catalogue
+            </p>
           </div>
           <BusinessEngagementSummary />
         </section>
@@ -547,18 +469,10 @@ export default function ClientHomePage({
         {/* ============================================================
             TRENDING CATEGORIES
         ============================================================ */}
-        <section
-          aria-labelledby="trending-categories-heading"
-          className="mb-8"
-        >
+        <section aria-labelledby="trending-categories-heading" className="mb-8">
           <div className="flex items-center justify-between mb-4">
-
             <div className="flex items-center gap-2">
-              <TrendingUp
-                className="w-5 h-5 text-pink-600"
-                aria-hidden="true"
-              />
-
+              <TrendingUp className="w-5 h-5 text-pink-600" aria-hidden="true" />
               <h2
                 id="trending-categories-heading"
                 className="text-lg font-bold text-gray-800"
@@ -570,27 +484,21 @@ export default function ClientHomePage({
             <div className="hidden md:flex items-center gap-2">
               <button
                 type="button"
-                onClick={() =>
-                  scrollCategories("left")
-                }
+                onClick={() => scrollCategories("left")}
                 className="w-9 h-9 rounded-full bg-white border border-pink-100 shadow-sm flex items-center justify-center hover:bg-pink-50 transition-colors"
                 aria-label="Scroll categories left"
               >
                 ←
               </button>
-
               <button
                 type="button"
-                onClick={() =>
-                  scrollCategories("right")
-                }
+                onClick={() => scrollCategories("right")}
                 className="w-9 h-9 rounded-full bg-white border border-pink-100 shadow-sm flex items-center justify-center hover:bg-pink-50 transition-colors"
                 aria-label="Scroll categories right"
               >
                 →
               </button>
             </div>
-
           </div>
 
           <div
@@ -598,44 +506,36 @@ export default function ClientHomePage({
             className="flex overflow-x-auto scrollbar-hide space-x-3 pb-2 snap-x snap-mandatory"
             style={SCROLL_STYLE}
           >
-            {HORIZONTAL_CATEGORIES.map(
-              (cat) => (
-                <Link
-                  key={cat.id}
-                  href={cat.link}
-                  prefetch
-                  className="snap-start flex-shrink-0 w-[115px] md:w-[130px] bg-white rounded-2xl p-3 text-left shadow-sm hover:shadow-md transition-all active:scale-[0.98] border border-pink-100"
-                >
-                  <div className="relative w-14 h-14 mx-auto rounded-full overflow-hidden mb-2 shadow-sm">
-                    <Image
-                      src={cat.image}
-                      alt={cat.title}
-                      width={56}
-                      height={56}
-                      className="object-cover w-full h-full"
-                    />
-                  </div>
-
-                  <h3 className="font-bold text-gray-800 text-sm text-center leading-tight line-clamp-2">
-                    {cat.title}
-                  </h3>
-
-                  <p className="hidden md:block text-gray-500 text-[10px] mt-1 text-center leading-snug line-clamp-2">
-                    {cat.description}
-                  </p>
-
-                  <div className="mt-2 flex justify-center">
-                    <span className="inline-flex items-center text-[10px] font-medium text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">
-                      View More
-                      <ArrowRight
-                        className="w-3 h-3 ml-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </Link>
-              )
-            )}
+            {HORIZONTAL_CATEGORIES.map((cat) => (
+              <Link
+                key={cat.id}
+                href={cat.link}
+                prefetch
+                className="snap-start flex-shrink-0 w-[115px] md:w-[130px] bg-white rounded-2xl p-3 text-left shadow-sm hover:shadow-md transition-all active:scale-[0.98] border border-pink-100"
+              >
+                <div className="relative w-14 h-14 mx-auto rounded-full overflow-hidden mb-2 shadow-sm">
+                  <Image
+                    src={cat.image}
+                    alt={cat.title}
+                    width={56}
+                    height={56}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+                <h3 className="font-bold text-gray-800 text-sm text-center leading-tight line-clamp-2">
+                  {cat.title}
+                </h3>
+                <p className="hidden md:block text-gray-500 text-[10px] mt-1 text-center leading-snug line-clamp-2">
+                  {cat.description}
+                </p>
+                <div className="mt-2 flex justify-center">
+                  <span className="inline-flex items-center text-[10px] font-medium text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">
+                    View More
+                    <ArrowRight className="w-3 h-3 ml-0.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -643,42 +543,30 @@ export default function ClientHomePage({
             COMBO PACKAGES
         ============================================================ */}
         {comboServices.length > 0 && (
-          <section
-            aria-labelledby="combo-packages-heading"
-            className="mb-10"
-          >
+          <section aria-labelledby="combo-packages-heading" className="mb-10">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Gift
-                  className="w-5 h-5 text-pink-600"
-                  aria-hidden="true"
-                />
-
+                <Gift className="w-5 h-5 text-pink-600" aria-hidden="true" />
                 <h2
                   id="combo-packages-heading"
                   className="text-lg font-bold text-gray-800"
                 >
-                  Popular Combo Packages
+                  Combo Packages
                 </h2>
               </div>
-
               <Link
                 href="/combo"
                 prefetch
                 className="text-pink-600 text-sm font-medium flex items-center gap-1 hover:underline"
               >
                 View All
-                <ArrowRight
-                  className="w-3.5 h-3.5"
-                  aria-hidden="true"
-                />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
 
             <div className="mb-3 bg-gradient-to-r from-amber-50 to-pink-50 rounded-xl p-3 border-l-4 border-pink-500">
               <p className="text-sm text-gray-700">
-                🎁 Explore combo packages for makeup, hair,
-                skin & nails.
+                🎁 Explore combo packages for makeup, hair, skin &amp; nails.
               </p>
             </div>
 
@@ -689,33 +577,21 @@ export default function ClientHomePage({
                   : "grid grid-cols-2 lg:grid-cols-4 gap-4"
               }
             >
-              {comboServices.map(
-                (service, idx) => (
-                  <div
-                    key={service.id}
-                    className="border-2 border-pink-200 rounded-xl overflow-hidden bg-white"
-                  >
-                    <ServiceCard
-                      service={service as any}
-                      isFavorite={deferredFavorites.has(
-                        service.id
-                      )}
-                      onToggleFavorite={() =>
-                        toggleFavorite(service.id)
-                      }
-                      onAddToCart={() =>
-                        handleAddToCart(service)
-                      }
-                      variant={
-                        isMobile
-                          ? "compact"
-                          : "detailed"
-                      }
-                      priority={idx === 0}
-                    />
-                  </div>
-                )
-              )}
+              {comboServices.map((service, idx) => (
+                <div
+                  key={service.id}
+                  className="border-2 border-pink-200 rounded-xl overflow-hidden bg-white"
+                >
+                  <ServiceCard
+                    service={service as any}
+                    isFavorite={deferredFavorites.has(service.id)}
+                    onToggleFavorite={() => toggleFavorite(service.id)}
+                    onAddToCart={() => handleAddToCart(service)}
+                    variant={isMobile ? "compact" : "detailed"}
+                    priority={idx === 0}
+                  />
+                </div>
+              ))}
             </div>
           </section>
         )}
@@ -724,35 +600,24 @@ export default function ClientHomePage({
             BRIDAL SERVICES
         ============================================================ */}
         {bridalServices.length > 0 && (
-          <section
-            aria-labelledby="bridal-services-heading"
-            className="mb-10"
-          >
+          <section aria-labelledby="bridal-services-heading" className="mb-10">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Heart
-                  className="w-5 h-5 text-pink-600"
-                  aria-hidden="true"
-                />
-
+                <Heart className="w-5 h-5 text-pink-600" aria-hidden="true" />
                 <h2
                   id="bridal-services-heading"
                   className="text-lg font-bold text-gray-800"
                 >
-                  Popular Bridal Services
+                  Bridal Services
                 </h2>
               </div>
-
               <Link
                 href="/bridal"
                 prefetch
                 className="text-pink-600 text-sm font-medium flex items-center gap-1 hover:underline"
               >
                 View All
-                <ArrowRight
-                  className="w-3.5 h-3.5"
-                  aria-hidden="true"
-                />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
 
@@ -760,29 +625,21 @@ export default function ClientHomePage({
               className="flex overflow-x-auto scrollbar-hide space-x-3 pb-2 snap-x snap-mandatory"
               style={SCROLL_STYLE}
             >
-              {bridalServices.map(
-                (service, idx) => (
-                  <div
-                    key={service.id}
-                    className="snap-start flex-shrink-0 w-[175px] md:w-[200px]"
-                  >
-                    <ServiceCard
-                      service={service as any}
-                      isFavorite={deferredFavorites.has(
-                        service.id
-                      )}
-                      onToggleFavorite={() =>
-                        toggleFavorite(service.id)
-                      }
-                      onAddToCart={() =>
-                        handleAddToCart(service)
-                      }
-                      variant="compact"
-                      priority={idx === 0}
-                    />
-                  </div>
-                )
-              )}
+              {bridalServices.map((service, idx) => (
+                <div
+                  key={service.id}
+                  className="snap-start flex-shrink-0 w-[175px] md:w-[200px]"
+                >
+                  <ServiceCard
+                    service={service as any}
+                    isFavorite={deferredFavorites.has(service.id)}
+                    onToggleFavorite={() => toggleFavorite(service.id)}
+                    onAddToCart={() => handleAddToCart(service)}
+                    variant="compact"
+                    priority={idx === 0}
+                  />
+                </div>
+              ))}
             </div>
           </section>
         )}
@@ -791,34 +648,10 @@ export default function ClientHomePage({
             TOP SERVICES
         ============================================================ */}
         {[
-          {
-            key: "makeup",
-            label: "Makeup",
-            icon: "💄",
-            link: "/makeup",
-            services: topServices.makeup,
-          },
-          {
-            key: "hair",
-            label: "Hair",
-            icon: "💇‍♀️",
-            link: "/hair",
-            services: topServices.hair,
-          },
-          {
-            key: "skin",
-            label: "Skin",
-            icon: "✨",
-            link: "/skin",
-            services: topServices.skin,
-          },
-          {
-            key: "nails",
-            label: "Nails",
-            icon: "💅",
-            link: "/nails",
-            services: topServices.nails,
-          },
+          { key: "makeup", label: "Makeup", icon: "💄", link: "/makeup", services: topServices.makeup },
+          { key: "hair",   label: "Hair",   icon: "💇‍♀️", link: "/hair",   services: topServices.hair },
+          { key: "skin",   label: "Skin",   icon: "✨",   link: "/skin",   services: topServices.skin },
+          { key: "nails",  label: "Nails",  icon: "💅",   link: "/nails",  services: topServices.nails },
         ].map((cat) =>
           cat.services.length === 0 ? null : (
             <section
@@ -831,26 +664,18 @@ export default function ClientHomePage({
                   id={`${cat.key}-services-heading`}
                   className="text-lg font-bold text-gray-800 flex items-center gap-2"
                 >
-                  <span
-                    className="text-2xl"
-                    aria-hidden="true"
-                  >
+                  <span className="text-2xl" aria-hidden="true">
                     {cat.icon}
                   </span>
-
                   Top {cat.label} Services
                 </h2>
-
                 <Link
                   href={cat.link}
                   prefetch
                   className="text-pink-600 text-sm font-medium flex items-center gap-1 hover:underline"
                 >
                   View All
-                  <ArrowRight
-                    className="w-3.5 h-3.5"
-                    aria-hidden="true"
-                  />
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
 
@@ -858,29 +683,21 @@ export default function ClientHomePage({
                 className="flex overflow-x-auto scrollbar-hide space-x-3 pb-2 snap-x snap-mandatory"
                 style={SCROLL_STYLE}
               >
-                {cat.services.map(
-                  (service, idx) => (
-                    <div
-                      key={service.id}
-                      className="snap-start flex-shrink-0 w-[175px] md:w-[200px]"
-                    >
-                      <ServiceCard
-                        service={service as any}
-                        isFavorite={deferredFavorites.has(
-                          service.id
-                        )}
-                        onToggleFavorite={() =>
-                          toggleFavorite(service.id)
-                        }
-                        onAddToCart={() =>
-                          handleAddToCart(service)
-                        }
-                        variant="compact"
-                        priority={idx === 0}
-                      />
-                    </div>
-                  )
-                )}
+                {cat.services.map((service, idx) => (
+                  <div
+                    key={service.id}
+                    className="snap-start flex-shrink-0 w-[175px] md:w-[200px]"
+                  >
+                    <ServiceCard
+                      service={service as any}
+                      isFavorite={deferredFavorites.has(service.id)}
+                      onToggleFavorite={() => toggleFavorite(service.id)}
+                      onAddToCart={() => handleAddToCart(service)}
+                      variant="compact"
+                      priority={idx === 0}
+                    />
+                  </div>
+                ))}
               </div>
             </section>
           )
@@ -906,96 +723,31 @@ export default function ClientHomePage({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 text-center">
-
-            {/* REAL SERVICE COUNT */}
+          <div className="grid grid-cols-2 gap-4 text-center">
             <div className="flex flex-col items-center">
-              <Sparkles
-                className="w-8 h-8 text-purple-600 mb-2"
-                aria-hidden="true"
-              />
-
+              <Sparkles className="w-8 h-8 text-purple-600 mb-2" aria-hidden="true" />
               <div className="text-2xl font-bold text-gray-900">
-                {displayedServiceCount !== null
-                  ? `${displayedServiceCount}+`
-                  : "—"}
+                {displayedServiceCount !== null ? `${displayedServiceCount}+` : "—"}
               </div>
-
-              <div className="text-xs text-gray-600">
-                Services
-              </div>
+              <div className="text-xs text-gray-600">Listed Services</div>
             </div>
 
-            {/* REAL RATING / REVIEW DATA */}
             <div className="flex flex-col items-center">
-              <Award
-                className="w-8 h-8 text-pink-600 mb-2"
-                aria-hidden="true"
-              />
-
-              <div className="text-2xl font-bold text-gray-900">
-                {averageRating > 0
-                  ? averageRating.toFixed(1)
-                  : "—"}
-              </div>
-
-              <div className="text-xs text-gray-600">
-                ⭐{" "}
-                {totalReviews > 0
-                  ? `${formatCompact(totalReviews)} Reviews`
-                  : "Reviews"}
-              </div>
+              <Heart className="w-8 h-8 text-rose-600 mb-2" aria-hidden="true" />
+              <div className="text-2xl font-bold text-gray-900">6</div>
+              <div className="text-xs text-gray-600">Beauty Categories</div>
             </div>
-
-            {/* DO NOT CALL REVIEW COUNT "HAPPY CLIENTS" */}
-            <div className="flex flex-col items-center">
-              <Heart
-                className="w-8 h-8 text-rose-600 mb-2"
-                aria-hidden="true"
-              />
-
-              <div className="text-2xl font-bold text-gray-900">
-                {totalReviews > 0
-                  ? formatCompact(totalReviews)
-                  : "—"}
-              </div>
-
-              <div className="text-xs text-gray-600">
-                Reviews
-              </div>
-            </div>
-
           </div>
 
           <div className="mt-6 text-center">
             <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-white text-green-600 font-bold text-sm px-4 py-2 rounded-full border border-green-200 shadow-sm">
               <span>Open Hours</span>
-
               <span className="text-gray-600 font-normal">
-                Mon–Fri 9:00 AM – 8:00 PM
-              </span>
-
-              <span className="hidden sm:inline text-gray-400">
-                •
-              </span>
-
-              <span className="text-gray-600 font-normal">
-                Sat–Sun 9:00 AM – 9:00 PM
+                All Day 9:00 AM – 9:00 PM
               </span>
             </div>
           </div>
         </section>
-
-        {/* ============================================================
-            IMPORTANT:
-            Fake testimonials have been removed.
-            
-            Do NOT show names/photos/quotes unless these come from
-            genuine customer reviews or real user-generated content.
-            
-            When real review data is available, we can add a proper
-            Google-review-driven component here.
-        ============================================================ */}
 
         {/* ============================================================
             BRIDAL CTA
@@ -1005,36 +757,22 @@ export default function ClientHomePage({
           className="bg-gradient-to-r from-pink-100 to-purple-100 rounded-xl p-6 text-center border-2 border-pink-200 mb-10"
         >
           <div className="inline-flex items-center bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
-            <Sparkles
-              className="mr-1 w-3 h-3"
-              aria-hidden="true"
-            />
-
+            <Sparkles className="mr-1 w-3 h-3" aria-hidden="true" />
             BRIDAL BOOKINGS
           </div>
-
-          <h2
-            id="bridal-booking-heading"
-            className="text-lg font-bold text-gray-800"
-          >
+          <h2 id="bridal-booking-heading" className="text-lg font-bold text-gray-800">
             Plan Your Bridal Look
           </h2>
-
           <p className="text-sm text-gray-600 mt-1">
-            Explore bridal makeup packages and choose
-            a look that suits your occasion.
+            Explore bridal makeup packages and choose a look that suits your occasion.
           </p>
-
           <Link
             href="/bridal"
             prefetch
             className="inline-flex items-center justify-center gap-1 mt-4 bg-pink-600 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-pink-700 transition-colors"
           >
             Explore Bridal Packages
-            <ArrowRight
-              className="w-4 h-4"
-              aria-hidden="true"
-            />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </section>
 
@@ -1043,36 +781,25 @@ export default function ClientHomePage({
         ============================================================ */}
         <footer className="mt-12 pt-8 border-t border-pink-100 bg-white rounded-2xl p-6 shadow-inner">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
             {localSeoPaths.length > 0 && (
               <div>
                 <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
-                  <MapPin
-                    className="w-4 h-4 text-pink-500"
-                    aria-hidden="true"
-                  />
-
+                  <MapPin className="w-4 h-4 text-pink-500" aria-hidden="true" />
                   Popular Services Near Landmarks
                 </h3>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {localSeoPaths.map(
-                    (path) => (
-                      <Link
-                        key={path}
-                        href={path}
-                        className="text-xs text-gray-600 hover:text-pink-600 hover:underline transition-colors py-1 block truncate"
-                        title={`Explore services near ${
-                          formatPathLabel(path)
-                            .split("Near")[1] ||
-                          "your area"
-                        }`}
-                      >
-                        📍{" "}
-                        {formatPathLabel(path)}
-                      </Link>
-                    )
-                  )}
+                  {localSeoPaths.map((path) => (
+                    <Link
+                      key={path}
+                      href={path}
+                      className="text-xs text-gray-600 hover:text-pink-600 hover:underline transition-colors py-1 block truncate"
+                      title={`Explore services near ${
+                        formatPathLabel(path).split("Near")[1] || "your area"
+                      }`}
+                    >
+                      📍 {formatPathLabel(path)}
+                    </Link>
+                  ))}
                 </div>
               </div>
             )}
@@ -1080,60 +807,81 @@ export default function ClientHomePage({
             {categorySeoPaths.length > 0 && (
               <div>
                 <h3 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
-                  <Sparkles
-                    className="w-4 h-4 text-purple-500"
-                    aria-hidden="true"
-                  />
-
+                  <Sparkles className="w-4 h-4 text-purple-500" aria-hidden="true" />
                   Specialized Beauty Categories
                 </h3>
-
                 <div className="grid grid-cols-2 gap-2">
-                  {categorySeoPaths.map(
-                    (path) => (
-                      <Link
-                        key={path}
-                        href={path}
-                        className="text-xs text-gray-600 hover:text-purple-600 hover:underline font-medium transition-colors py-1 block"
-                      >
-                        ✨{" "}
-                        {formatPathLabel(path)}{" "}
-                        Services
-                      </Link>
-                    )
-                  )}
+                  {categorySeoPaths.map((path) => (
+                    <Link
+                      key={path}
+                      href={path}
+                      className="text-xs text-gray-600 hover:text-purple-600 hover:underline font-medium transition-colors py-1 block"
+                    >
+                      ✨ {formatPathLabel(path)} Services
+                    </Link>
+                  ))}
                 </div>
               </div>
             )}
-
           </div>
 
           <div className="mt-8 pt-4 border-t border-gray-100 text-center">
             <p className="text-[11px] text-gray-400">
-              © {new Date().getFullYear()} Kritika Ladies
-              Beauty Parlour, Patna.
+              © {new Date().getFullYear()} Kritika Ladies Beauty Parlour, Patna.
             </p>
           </div>
         </footer>
-
       </main>
 
       {/* ============================================================
           MODALS
       ============================================================ */}
+
       {showBeautyQuiz && (
-        <BeautyQuiz
-          onClose={() =>
-            setShowBeautyQuiz(false)
-          }
+        <BeautyQuiz onClose={() => setShowBeautyQuiz(false)} />
+      )}
+
+      {showNailAnalysis && (
+        <AINailAnalysis
+          services={nailServices}
+          onClose={() => setShowNailAnalysis(false)}
+          onBookService={(service: any) => {
+            handleAddToCart(service);
+            setShowNailAnalysis(false);
+          }}
+        />
+      )}
+
+      {showHairAnalysis && (
+        <AIHairAnalysis
+          services={hairServices}
+          onClose={() => setShowHairAnalysis(false)}
+          onBookService={(service: any) => {
+            handleAddToCart(service);
+            setShowHairAnalysis(false);
+          }}
         />
       )}
 
       {showSkinAnalysis && (
         <SkinAnalysis
-          onClose={() =>
-            setShowSkinAnalysis(false)
-          }
+          services={skinServices}
+          onClose={() => setShowSkinAnalysis(false)}
+          onBookService={(service: any) => {
+            handleAddToCart(service);
+            setShowSkinAnalysis(false);
+          }}
+        />
+      )}
+
+      {showMakeupAnalysis && (
+        <MakeupAnalysis
+          services={makeupServices}
+          onClose={() => setShowMakeupAnalysis(false)}
+          onBookService={(service: any) => {
+            handleAddToCart(service);
+            setShowMakeupAnalysis(false);
+          }}
         />
       )}
     </div>

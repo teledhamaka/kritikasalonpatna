@@ -13,7 +13,7 @@ import Image from 'next/image';
 
 const SimpleMDE = dynamic(() => import('react-simplemde-editor'), { ssr: false });
 import 'easymde/dist/easymde.min.css';
-import { adminAuthHeaders } from '@/lib/admin-client';
+import { adminAuthHeaders } from '@/lib/auth/admin-client';
 
 interface Post {
   id: string;

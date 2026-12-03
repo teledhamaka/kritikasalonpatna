@@ -5,6 +5,8 @@ import MobileBottomNav from '@/components/MobileBottomNav';
 import BlogCard from '@/components/blog/BlogCard';
 import SearchBar from '@/components/blog/SearchBar';
 import { getAllPosts } from '@/lib/blog';
+import { getViewCounts } from '@/lib/blog/views-server';
+import blogData from './blogData.json';
 
 const SITE_URL = 'https://www.kritikasalonpatna.com';
 
@@ -13,6 +15,90 @@ export const revalidate = 3600;
 
 interface SearchParams {
   search?: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Author / category resolvers                                         */
+/*                                                                     */
+/* blogData.json stores each post's author and category as string IDs. */
+/* If getAllPosts() returns those raw strings, we resolve them here.   */
+/* If it already resolves them to objects, we pass those through.      */
+/* ------------------------------------------------------------------ */
+
+type AuthorRecord = {
+  id?: string;
+  name?: string;
+  avatar?: string;
+  bio?: string;
+};
+
+type CategoryRecord = {
+  id?: string;
+  name?: string;
+  color?: string;
+  icon?: string;
+};
+
+function resolveAuthor(raw: unknown): AuthorRecord {
+  if (raw && typeof raw === 'object') {
+    const r = raw as AuthorRecord;
+    return {
+      id: r.id,
+      name: r.name || 'Kritika Salon Team',
+      avatar: r.avatar || '/images/Kritikasalon_logo.webp',
+      bio: r.bio || '',
+    };
+  }
+  if (typeof raw === 'string' && raw in blogData.authors) {
+    const a = (blogData.authors as Record<string, AuthorRecord>)[raw];
+    return {
+      id: a.id || raw,
+      name: a.name || 'Kritika Salon Team',
+      avatar: a.avatar || '/images/Kritikasalon_logo.webp',
+      bio: a.bio || '',
+    };
+  }
+  return {
+    id: 'team',
+    name: 'Kritika Salon Team',
+    avatar: '/images/Kritikasalon_logo.webp',
+    bio: '',
+  };
+}
+
+function resolveCategory(raw: unknown): CategoryRecord {
+  if (raw && typeof raw === 'object') {
+    const r = raw as CategoryRecord;
+    return {
+      id: r.id,
+      name: r.name || 'Beauty',
+      color: r.color || 'pink',
+      icon: r.icon,
+    };
+  }
+  if (typeof raw === 'string') {
+    const found = (blogData.categories as CategoryRecord[]).find(
+      (c) => c.id === raw
+    );
+    if (found) {
+      return {
+        id: found.id,
+        name: found.name || 'Beauty',
+        color: found.color || 'pink',
+        icon: found.icon,
+      };
+    }
+    // Category ID present but not in categories list — still show something.
+    return {
+      id: raw,
+      name: raw
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' '),
+      color: 'pink',
+    };
+  }
+  return { id: 'general', name: 'Beauty', color: 'pink' };
 }
 
 export async function generateMetadata({
@@ -33,14 +119,8 @@ export async function generateMetadata({
       canonical: `${SITE_URL}/blog`,
     },
     robots: isSearch
-      ? {
-          index: false,
-          follow: true,
-        }
-      : {
-          index: true,
-          follow: true,
-        },
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
   };
 }
 
@@ -51,27 +131,15 @@ export default async function BlogPage({
 }) {
   const params = await searchParams;
 
-  /*
-   * ============================================================
-   * SINGLE SOURCE OF TRUTH
-   * ============================================================
-   *
-   * Blog content and metadata come from:
-   *
-   *   src/app/blog/blogData.json
-   *   src/content/posts/*.md
-   *
-   * through:
-   *
-   *   src/lib/blog.ts
-   *
-   * Supabase is NOT used for blog metadata/content.
-   */
   const posts = await getAllPosts();
 
   /*
-   * Search
+   * Persistent view counts. One Supabase read for the whole listing.
+   * Failures return {} so every card still renders with "0 views".
    */
+  const viewCounts = await getViewCounts(posts.map((p) => p.slug));
+
+  /* Search */
   let filteredPosts = posts;
 
   if (params.search) {
@@ -89,7 +157,9 @@ export default async function BlogPage({
           tag.toLowerCase().includes(query)
         );
 
-        const categoryMatch = post.category?.name
+        // Use resolved category name for search, not the raw value.
+        const resolvedCategory = resolveCategory(post.category);
+        const categoryMatch = resolvedCategory.name
           ?.toLowerCase()
           .includes(query);
 
@@ -103,69 +173,61 @@ export default async function BlogPage({
     }
   }
 
-  /*
-   * Featured and regular posts
-   */
-  const featuredPosts = filteredPosts.filter(
-    (post) => post.featured
-  );
+  const featuredPosts = filteredPosts.filter((post) => post.featured);
+  const regularPosts = filteredPosts.filter((post) => !post.featured);
 
-  const regularPosts = filteredPosts.filter(
-    (post) => !post.featured
-  );
+  /* Transform local BlogPost structure into the structure BlogCard expects. */
+  const transformPostForCard = (post: (typeof posts)[number]) => {
+    const author = resolveAuthor(post.author);
+    const category = resolveCategory(post.category);
 
-  /*
-   * Transform local BlogPost structure into the structure
-   * expected by BlogCard.
-   */
-  const transformPostForCard = (post: (typeof posts)[number]) => ({
-    slug: post.slug,
+    return {
+      slug: post.slug,
+      title: post.title,
+      excerpt: post.excerpt,
+      coverImage: post.coverImage || '/images/all-services.webp',
 
-    title: post.title,
+      category: {
+        name: category.name || 'Beauty',
+        color: category.color || 'pink',
+      },
 
-    excerpt: post.excerpt,
+      author: {
+        name: author.name || 'Kritika Salon Team',
+        avatar: author.avatar || '/images/Kritikasalon_logo.webp',
+      },
 
-    coverImage:
-      post.coverImage || '/images/all-services.webp',
+      readTime: post.readTime || 5,
 
-    category: {
-      name: post.category?.name || 'Beauty',
-      color: post.category?.color || 'pink',
-    },
+      /* Persistent Supabase counter, not JSON. Falls back to 0. */
+      views: viewCounts[post.slug] ?? 0,
+      likes: post.likes || 0,
 
-    author: {
-      name: post.author?.name || 'Kritika Salon Team',
-      avatar:
-        '/images/Kritikasalon_logo.webp',
-    },
+      publishedAt: post.publishedAt,
+      featured: post.featured || false,
+    };
+  };
 
-    readTime: post.readTime || 5,
-
-    /*
-     * The local JSON/Markdown architecture does not currently
-     * store persistent view/like counts.
-     *
-     * Keep these fields for BlogCard compatibility.
-     */
-    views: post.views || 0,
-    likes: post.likes || 0,
-
-    publishedAt: post.publishedAt,
-
-    featured: post.featured || false,
-  });
+  /* Category pills — same resolver, deduped by ID. */
+  const categoryPills = Array.from(
+    new Map(
+      posts.map((p) => {
+        const c = resolveCategory(p.category);
+        return [c.id, c] as const;
+      })
+    ).values()
+  )
+    .filter((c): c is CategoryRecord & { id: string; name: string } => !!c.id && !!c.name)
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="min-h-screen bg-linear-to-br from-pink-50 via-purple-50 to-blue-50">
       <div className="container mx-auto px-4 py-12">
 
-        {/* ======================================================
-            HERO
-        ====================================================== */}
+        {/* HERO */}
         <section className="text-center mb-16">
           <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-6 border border-pink-200">
             <span className="text-xl">💖</span>
-
             <span className="text-sm font-semibold text-gray-700">
               Bhootnath Road, Patna
             </span>
@@ -181,43 +243,25 @@ export default async function BlogPage({
             Parlour, Patna
           </p>
 
-          {/* Trust Pills */}
           <div className="flex flex-wrap justify-center gap-3">
             {[
-              {
-                icon: '⭐',
-                text: 'Expert Beauty Advice',
-              },
-              {
-                icon: '❤️',
-                text: 'Beauty Tips & Guides',
-              },
-              {
-                icon: '👑',
-                text: 'Professional Insights',
-              },
-              {
-                icon: '💎',
-                text: 'Patna Beauty Trends',
-              },
+              { icon: '⭐', text: 'Expert Beauty Advice' },
+              { icon: '❤️', text: 'Beauty Tips & Guides' },
+              { icon: '👑', text: 'Professional Insights' },
+              { icon: '💎', text: 'Patna Beauty Trends' },
             ].map((item) => (
               <span
                 key={item.text}
                 className="px-4 py-2 bg-white rounded-full border border-pink-200 text-sm font-medium flex items-center gap-2"
               >
-                <span className="text-lg">
-                  {item.icon}
-                </span>
-
+                <span className="text-lg">{item.icon}</span>
                 {item.text}
               </span>
             ))}
           </div>
         </section>
 
-        {/* ======================================================
-            SEARCH
-        ====================================================== */}
+        {/* SEARCH */}
         <div className="mb-12 bg-white rounded-3xl shadow-2xl p-6 border border-pink-100 max-w-2xl mx-auto">
           <SearchBar />
 
@@ -236,9 +280,7 @@ export default async function BlogPage({
           </div>
         </div>
 
-        {/* ======================================================
-            CATEGORIES
-        ====================================================== */}
+        {/* CATEGORIES */}
         <div className="mb-8 flex flex-wrap gap-2 justify-center">
           <Link
             href="/blog"
@@ -247,35 +289,19 @@ export default async function BlogPage({
             All
           </Link>
 
-          {Array.from(
-            new Map(
-              posts
-                .filter((post) => post.category)
-                .map((post) => [
-                  post.category.id,
-                  post.category,
-                ])
-            ).values()
-          )
-            .sort((a, b) =>
-              a.name.localeCompare(b.name)
-            )
-            .map((category) => (
-              <Link
-                key={category.id}
-                href={`/blog/category/${category.id}`}
-                className="px-4 py-2 bg-white border border-pink-200 rounded-full text-sm font-medium hover:bg-pink-50 transition-colors flex items-center gap-2"
-              >
-                <span>{category.icon}</span>
-
-                {category.name}
-              </Link>
-            ))}
+          {categoryPills.map((category) => (
+            <Link
+              key={category.id}
+              href={`/blog/category/${category.id}`}
+              className="px-4 py-2 bg-white border border-pink-200 rounded-full text-sm font-medium hover:bg-pink-50 transition-colors flex items-center gap-2"
+            >
+              {category.icon && <span>{category.icon}</span>}
+              {category.name}
+            </Link>
+          ))}
         </div>
 
-        {/* ======================================================
-            FEATURED POSTS
-        ====================================================== */}
+        {/* FEATURED POSTS */}
         {featuredPosts.length > 0 && (
           <section className="mb-16">
             <div className="text-center mb-8">
@@ -296,9 +322,7 @@ export default async function BlogPage({
           </section>
         )}
 
-        {/* ======================================================
-            REGULAR POSTS
-        ====================================================== */}
+        {/* REGULAR POSTS */}
         {regularPosts.length > 0 && (
           <section>
             <h2 className="text-3xl font-bold mb-8 text-gray-800">
@@ -316,34 +340,24 @@ export default async function BlogPage({
           </section>
         )}
 
-        {/* ======================================================
-            EMPTY STATE
-        ====================================================== */}
+        {/* EMPTY STATE */}
         {filteredPosts.length === 0 && (
           <div className="text-center py-20 bg-white rounded-3xl shadow-xl">
-            <div className="text-6xl mb-4">
-              😔
-            </div>
-
+            <div className="text-6xl mb-4">😔</div>
             <h3 className="text-2xl font-bold text-gray-700 mb-2">
               No articles found
             </h3>
-
             <p className="text-gray-500">
-              Try different keywords or browse our
-              categories
+              Try different keywords or browse our categories
             </p>
           </div>
         )}
 
-        {/* ======================================================
-            CTA
-        ====================================================== */}
+        {/* CTA */}
         <section className="mt-20 bg-linear-to-r from-pink-500 via-purple-500 to-blue-500 rounded-3xl p-12 text-center text-white">
           <h2 className="text-4xl font-bold mb-4">
             Ready For Your Glow Up? ✨
           </h2>
-
           <p className="text-xl mb-8 opacity-95">
             Discover beauty services at Kritika Ladies
             Beauty Parlour, Bhootnath Road, Patna
@@ -368,11 +382,7 @@ export default async function BlogPage({
           </div>
         </section>
 
-        {/* ======================================================
-            MOBILE NAVIGATION
-        ====================================================== */}
         <MobileBottomNav />
-
       </div>
     </div>
   );

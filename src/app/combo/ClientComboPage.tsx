@@ -254,7 +254,7 @@ export default function ClientComboPage({
               style={SCROLL_STYLE}
             >
               {trendingCombos.map((combo) => {
-                const savings = combo.originalPrice ? combo.originalPrice - combo.price : 0;
+                const savings = combo.originalPrice ? combo.originalPrice - (combo.price ?? 0) : 0;
                 const title = combo.title.split('|')[0].trim();
                 return (
                   <div
@@ -296,7 +296,7 @@ export default function ClientComboPage({
                     <div className="flex items-center justify-between mt-1 pt-1.5 border-t border-gray-50">
                       <div className="flex flex-col">
                         <span className="font-extrabold text-pink-600 text-sm">₹{combo.price}</span>
-                        {combo.originalPrice && combo.originalPrice > combo.price && (
+                        {combo.originalPrice && combo.originalPrice > (combo.price ?? 0) && (
                           <span className="text-gray-400 text-[10px] line-through">₹{combo.originalPrice}</span>
                         )}
                       </div>

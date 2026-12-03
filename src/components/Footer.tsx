@@ -1,10 +1,11 @@
 // kritika/src/components/Footer.tsx
 "use client";
 
+import { BUSINESS, DISPLAY_HOURS, DISPLAY_PHONE, TEL_URL } from '@/lib/site';
 import Link from 'next/link';
 import { ROUTES } from '../constants/Routes';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
-import { FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
+import { FaInstagram, FaTwitter, FaFacebook, FaYoutube } from 'react-icons/fa';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -41,8 +42,11 @@ export default function Footer() {
             <div className="mb-6">
               <h4 className="font-semibold text-gray-800 mb-3">Follow Us</h4>
               <div className="flex space-x-3">
-                <a href="https://instagram.com/kritikasalonpatna" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
+                <a href={BUSINESS.social.instagram} target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
                   <FaInstagram className="w-5 h-5" />
+                </a>
+                <a href={BUSINESS.social.twitter} target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
+                  <FaTwitter className="w-5 h-5" />
                 </a>
                 {/* <a href="https://facebook.com/kritikasalon" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-100 to-purple-100 p-2 rounded-full shadow-sm text-pink-500 hover:text-pink-700 transition-all hover:shadow-md">
                   <FaFacebook className="w-5 h-5" />
@@ -146,7 +150,7 @@ export default function Footer() {
                 <Phone className="w-4 h-4 mr-2 text-rose-500" />
                 <div>
                   <p className="font-medium text-gray-900">Call Us</p>
-                  <a href="tel:+919650461390" className="hover:text-rose-600">+91 96504 61390</a>
+                  <a href={TEL_URL} className="hover:text-rose-600">{DISPLAY_PHONE}</a>
                 </div>
               </div>
               
@@ -154,7 +158,7 @@ export default function Footer() {
                 <Clock className="w-4 h-4 mr-2 text-rose-500" />
                 <div>
                   <p className="font-medium text-gray-900">Open Hours</p>
-                  <p>09:00 AM - 09:00 PM (Daily)</p>
+                  <p>{DISPLAY_HOURS}</p>
                 </div>
               </div>
               

@@ -4,49 +4,15 @@ import { Metadata } from 'next';
 import ClientComboPage from './ClientComboPage';
 import { Service } from '../../types/service';
 import comboServices from '../../../public/combo_services.json';
+import { SITE_URL, BUSINESS } from '@/lib/site';
+import { calculateRatingStats } from '@/lib/business-stats';
 import seoData from '../../../public/seo.json';
 
-const WEBSITE_URL = seoData.business.contact.website;
+const WEBSITE_URL = SITE_URL;
 const ALL_COMBOS = comboServices as unknown as Service[];
 
-// ─── Rating Aggregation ────────────────────────────────────────────────────────
-// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
-interface RatingStats {
-  averageRating:      number;
-  totalReviews:       number;
-  totalRatedServices: number;
-}
-
-const computeRatingStats = (services: Service[]): RatingStats => {
-  let weightedSum = 0;
-  let totalReviews = 0;
-  let simpleSum = 0;
-  let ratedCount = 0;
-
-  for (const s of services) {
-    const rating  = Number(s.rating) || 0;
-    const reviews = Number(s.reviewCount) || 0;
-    if (rating <= 0) continue;
-
-    weightedSum  += rating * reviews;
-    totalReviews += reviews;
-    simpleSum    += rating;
-    ratedCount   += 1;
-  }
-
-  const averageRating =
-    totalReviews > 0
-      ? weightedSum / totalReviews
-      : ratedCount > 0
-        ? simpleSum / ratedCount
-        : 0;
-
-  return {
-    averageRating: Math.round(averageRating * 10) / 10,
-    totalReviews,
-    totalRatedServices: ratedCount,
-  };
-};
+// Rating maths lives in lib/business-stats.ts (one implementation for every page).
+const computeRatingStats = calculateRatingStats;
 
 const RATING_STATS = computeRatingStats(ALL_COMBOS);
 
@@ -57,8 +23,8 @@ const MIN_PRICE = ALL_COMBOS.length
 
 // ─── Metadata ──────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: `Best Beauty Combo Packages in Patna | Save on Makeup, Hair & Skin | ${seoData.business.name}`,
-  description: `Save big with our curated beauty combo packages at ${seoData.business.name} ${seoData.business.address.city}. Bridal prep, party glam, hair spa, and premium skincare bundles starting from ₹${MIN_PRICE}. ${ALL_COMBOS.length}+ bundles · Book your slot online!`,
+  title: `Best Beauty Combo Packages in Patna | Save on Makeup, Hair & Skin | ${BUSINESS.name}`,
+  description: `Save big with our curated beauty combo packages at ${BUSINESS.name} ${BUSINESS.address.city}. Bridal prep, party glam, hair spa, and premium skincare bundles starting from ₹${MIN_PRICE}. ${ALL_COMBOS.length}+ bundles · Book your slot online!`,
   keywords: [
     'beauty combo packages Patna',
     'bridal combo packages Patna',
@@ -78,17 +44,17 @@ export const metadata: Metadata = {
     canonical: `${WEBSITE_URL}/combo`,
   },
   openGraph: {
-    title: `Value-for-Money Beauty Combos at ${seoData.business.name} Patna`,
+    title: `Value-for-Money Beauty Combos at ${BUSINESS.name} Patna`,
     description: `Pre-Bridal, Party Glam, Hair Smoothening, and Hydrafacial bundles. Relax and save 20-30% compared to individual salon rates.`,
     url: `${WEBSITE_URL}/combo`,
-    siteName: seoData.business.name,
+    siteName: BUSINESS.name,
     locale: 'en_IN',
     type: 'website',
     images: [{ url: `${WEBSITE_URL}/images/og-combo.jpg`, width: 1200, height: 630, alt: 'Kritika Beauty Parlour Combo Packages' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Exclusive Beauty Combo Offers – ${seoData.business.name} Patna`,
+    title: `Exclusive Beauty Combo Offers – ${BUSINESS.name} Patna`,
     description: `Get professional bridal, makeup, skin, and hair combos under one roof. ${ALL_COMBOS.length}+ value packs available.`,
     images: [`${WEBSITE_URL}/images/twitter-combo.jpg`],
     creator: `@${seoData.business.socialMedia.instagram.replace('@', '')}`,

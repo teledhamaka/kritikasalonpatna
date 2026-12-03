@@ -13,7 +13,7 @@ import dynamic from 'next/dynamic';
 
 const SimpleMDE = dynamic(() => import('react-simplemde-editor'), { ssr: false });
 import 'easymde/dist/easymde.min.css';
-import { adminAuthHeaders } from '@/lib/admin-client';
+import { adminAuthHeaders } from '@/lib/auth/admin-client';
 
 interface CreatePostFormProps {
   categories: Array<{ id: string; name: string; slug: string }>;

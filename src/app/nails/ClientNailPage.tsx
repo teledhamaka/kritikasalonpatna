@@ -1,33 +1,17 @@
 // kritika/src/app/nails/ClientNailPage.tsx
 "use client";
 
-import {
-  useState,
-  useRef,
-  useCallback,
-  useMemo,
-} from "react";
-
+import { useState, useRef, useCallback, useMemo,} from "react";
 import dynamic from "next/dynamic";
-
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  TrendingUp,
-} from "lucide-react";
-
+import {ArrowRight, ChevronLeft, ChevronRight, TrendingUp, MapPin, Phone} from "lucide-react";
 import { Service } from "../../types/service";
 import { useBooking } from "../../context/BookingContext";
-
 import TrendingCard from "../../components/TrendingCard";
 import ServiceCard from "../../components/ServiceCard";
-
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { useAutoScroll } from "../../hooks/useAutoScroll";
-
 import { SCROLL_STYLE } from "../../constants/ui";
-import { getServiceUrl } from "../../utils/serviceUrl";
+import { getServiceUrl } from "@/lib/utils/serviceUrl";
 
 /* -------------------------------------------------------------------------- */
 /* DYNAMIC COMPONENTS                                                         */
@@ -295,83 +279,55 @@ export default function ClientNailsPage({
                 <ArrowRight className="mt-1.5 h-4 w-4 text-pink-600 transition-transform group-hover:translate-x-1" />
               </div>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-pink-100 shadow-sm">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-4 h-4 text-pink-600" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-gray-700 text-sm truncate">Visit Us</p>
+                    <p className="text-xs text-gray-500 truncate">
+                      Near Bhootnath Metro Station, Patna
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Kritika+Ladies+Beauty+Parlour+Patna"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pink-600 text-sm font-medium hover:underline whitespace-nowrap ml-2"
+                  aria-label="Get directions to Kritika Ladies Beauty Parlour"
+                >
+                  Directions →
+                </a>
+              </div>
+
+              <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-pink-100 shadow-sm">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-4 h-4 text-pink-600" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-gray-700 text-sm truncate">Call Us</p>
+                    <a
+                      href="tel:+919650461390"
+                      className="text-xs text-gray-500 hover:text-pink-600"
+                    >
+                      +91-9650461390
+                    </a>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end text-right">
+                  <p className="text-xs text-gray-500">Mon–Sun: 9AM–9PM</p>
+                  {/* <p className="text-xs text-gray-500">Sat–Sun: 9AM–9PM</p> */}
+                </div>
+              </div>
+            </div>
+
           </section>
         )}
-
-        {/* ================================================================== */}
-        {/* NAIL SERVICES                                                      */}
-        {/* ================================================================== */}
-
-        <div id="nails-services-start">
-          {NAIL_SUBCATEGORIES.map(category => {
-            const services = servicesByCategory.get(category.id) || [];
-            if (services.length === 0) return null;
-
-            return (
-              <section
-                key={category.id}
-                className="mb-10"
-                data-category={category.title}
-              >
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl">{category.icon}</span>
-                    <h2 className="text-lg font-bold text-gray-800">
-                      {category.title}
-                    </h2>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => scrollCategory("left", category.id)}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-pink-200 bg-white shadow-sm transition-colors hover:bg-pink-50"
-                      aria-label={`Scroll ${category.title} left`}
-                    >
-                      <ChevronLeft className="h-4 w-4 text-pink-600" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollCategory("right", category.id)}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-pink-200 bg-white shadow-sm transition-colors hover:bg-pink-50"
-                      aria-label={`Scroll ${category.title} right`}
-                    >
-                      <ChevronRight className="h-4 w-4 text-pink-600" />
-                    </button>
-                  </div>
-                </div>
-
-                <div
-                  ref={element => {
-                    scrollRefs.current[category.id] = element;
-                  }}
-                  className="scrollbar-hide flex snap-x snap-mandatory space-x-3 overflow-x-auto pb-2"
-                  style={SCROLL_STYLE}
-                >
-                  {services.map((service, index) => (
-                    <div
-                      key={service.id}
-                      className="w-[175px] flex-shrink-0 snap-start md:w-[200px]"
-                    >
-                      <ServiceCard
-                        service={service}
-                        isFavorite={favorites.has(service.id)}
-                        onToggleFavorite={() => toggleFavorite(service.id)}
-                        onAddToCart={() => addToCart(service)}
-                        onViewDetails={() => {
-                          setSelectedService(service);
-                          setShowServiceDetail(true);
-                        }}
-                        variant="compact"
-                        locationSlug="nails"
-                        priority={index === 0}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
 
         {/* ================================================================== */}
         {/* NAIL LOOK DISCOVERY                                                */}
@@ -461,6 +417,81 @@ export default function ClientNailsPage({
         </section>
 
         {/* ================================================================== */}
+        {/* NAIL SERVICES                                                      */}
+        {/* ================================================================== */}
+
+        <div id="nails-services-start">
+          {NAIL_SUBCATEGORIES.map(category => {
+            const services = servicesByCategory.get(category.id) || [];
+            if (services.length === 0) return null;
+
+            return (
+              <section
+                key={category.id}
+                className="mb-10"
+                data-category={category.title}
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{category.icon}</span>
+                    <h2 className="text-lg font-bold text-gray-800">
+                      {category.title}
+                    </h2>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => scrollCategory("left", category.id)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-pink-200 bg-white shadow-sm transition-colors hover:bg-pink-50"
+                      aria-label={`Scroll ${category.title} left`}
+                    >
+                      <ChevronLeft className="h-4 w-4 text-pink-600" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollCategory("right", category.id)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-pink-200 bg-white shadow-sm transition-colors hover:bg-pink-50"
+                      aria-label={`Scroll ${category.title} right`}
+                    >
+                      <ChevronRight className="h-4 w-4 text-pink-600" />
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  ref={element => {
+                    scrollRefs.current[category.id] = element;
+                  }}
+                  className="scrollbar-hide flex snap-x snap-mandatory space-x-3 overflow-x-auto pb-2"
+                  style={SCROLL_STYLE}
+                >
+                  {services.map((service, index) => (
+                    <div
+                      key={service.id}
+                      className="w-[175px] flex-shrink-0 snap-start md:w-[200px]"
+                    >
+                      <ServiceCard
+                        service={service}
+                        isFavorite={favorites.has(service.id)}
+                        onToggleFavorite={() => toggleFavorite(service.id)}
+                        onAddToCart={() => addToCart(service)}
+                        onViewDetails={() => {
+                          setSelectedService(service);
+                          setShowServiceDetail(true);
+                        }}
+                        variant="compact"
+                        locationSlug="nails"
+                        priority={index === 0}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>        
+
+        {/* ================================================================== */}
         {/* WHY CHOOSE US                                                      */}
         {/* ================================================================== */}
 
@@ -506,10 +537,11 @@ export default function ClientNailsPage({
           </div>
 
           <div className="mt-6 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-4 py-2 text-sm font-bold text-pink-600 shadow-sm">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
-              <span>Open Now</span>
-              <span className="font-normal text-gray-600">9:00 AM – 8:00 PM</span>
+            <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-white text-green-600 font-bold text-sm px-4 py-2 rounded-full border border-green-200 shadow-sm">
+              <span>Open Hours</span>
+              <span className="text-gray-600 font-normal">
+                All Day 9:00 AM – 9:00 PM
+              </span>
             </div>
           </div>
         </section>

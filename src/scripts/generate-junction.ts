@@ -12,7 +12,6 @@ import {
   generateMetaTitle,
   generateMetaDescription,
   generateLocalHighlights,
-  generateLocalReviews,
   generateGenericDescription,
   type ServiceJSON,
   type LocationProfile,
@@ -40,7 +39,6 @@ const LOCATION_PROFILES: Record<string, LocationProfile> = {
     proximity: '2 minutes from Bhootnath Metro Station',
     localTrait: 'Patna’s busiest metro corridor — most convenient salon',
     priceMultiplier: 1.0,
-    reviewNames: ['Priya Sharma', 'Aarti Singh', 'Neha Kumari', 'Sunita Devi', 'Ritu Gupta'],
   },
   'kankarbagh': {
     slug: 'kankarbagh',
@@ -50,7 +48,6 @@ const LOCATION_PROFILES: Record<string, LocationProfile> = {
     proximity: '5 minutes from Kankarbagh Overbridge',
     localTrait: 'Trusted residential salon for years',
     priceMultiplier: 0.95,
-    reviewNames: ['Anjali Verma', 'Shikha Rani', 'Mamta Singh', 'Kavita Devi', 'Pooja Kumari'],
   },
   'patna-city': {
     slug: 'patna-city',
@@ -60,7 +57,6 @@ const LOCATION_PROFILES: Record<string, LocationProfile> = {
     proximity: '7 minutes from Gandhi Maidan',
     localTrait: 'Blend of traditional + modern beauty expertise',
     priceMultiplier: 0.9,
-    reviewNames: ['Savita Prasad', 'Meena Devi', 'Rekha Sinha', 'Usha Kumari', 'Geeta Singh'],
   },
 }
 
@@ -239,7 +235,7 @@ async function main() {
           nearby_landmarks: profile.landmarks,
 
           seo_keywords: generateSEOKeywords(service, profile),
-          local_reviews: generateLocalReviews(service, profile),
+          local_reviews: [], // never auto-generate testimonials; real reviews come from service_reviews
 
           is_active: true,
         }, { onConflict: 'service_id,location_id' })

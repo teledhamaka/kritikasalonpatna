@@ -11,10 +11,12 @@ import { useBooking } from '../context/BookingContext';
 
 const navItems = [
   { name: 'Home', path: '/' },
+  { name: 'Bridal', path: '/bridal' },
   { name: 'Makeup', path: '/makeup' },
   { name: 'Skin', path: '/skin' },
   { name: 'Hair', path: '/hair' },
   { name: 'Nails', path: '/nails' },
+  { name: 'Combo Offers', path: '/combo' },
   { name: 'Blog', path: '/blog' },
 ];
 

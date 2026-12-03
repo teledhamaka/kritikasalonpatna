@@ -1,12 +1,13 @@
 // app/components/BeautyQuiz.tsx
 'use client';
 
+import { WHATSAPP_URL } from '@/lib/site';
 import { trackQuiz } from '@/lib/analytics';
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Gift, Sparkles } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '@/lib/supabase/client';
 
 // ---------- Types ----------
 interface QuizQuestion {
@@ -178,7 +179,7 @@ const GlowReel = ({
       <button
         onClick={() => {
           trackQuiz('book', { quiz_type: 'beauty', channel: 'whatsapp' });
-          window.open(`https://wa.me/919650461390?text=${generateWhatsAppMessage()}`, '_blank');
+          window.open(`${WHATSAPP_URL}?text=${generateWhatsAppMessage()}`, '_blank');
         }}
         className="bg-green-500 text-white px-6 py-3 rounded-xl font-bold w-full mb-3"
       >

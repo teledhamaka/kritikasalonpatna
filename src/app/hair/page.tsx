@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import ClientHairPage from './ClientHairPage';
 import { Service } from '../../types/service';
 import hairServices from '../../../public/hair_services.json';
+import { SITE_URL, BUSINESS } from '@/lib/site';
 import seoData from '../../../public/seo.json';
 
 
@@ -24,10 +25,10 @@ const generateDescription = () => {
   const categories = [...new Set(hairServices.map((s: any) => s.category))];
   const minPrice = Math.min(...hairServices.map((s: any) => s.price));
   const maxPrice = Math.max(...hairServices.map((s: any) => s.price));
-  return `${serviceCount}+ Hair services in ${seoData.business.address.city} including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. Book: ${seoData.business.contact.phone}`;
+  return `${serviceCount}+ Hair services in ${BUSINESS.address.city} including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. Book: ${BUSINESS.contact.phone}`;
 };
 
-const PAGE_TITLE = `Best Hair Salon & Treatment in ${seoData.business.address.city} | Keratin, Hair Spa, Coloring | ${seoData.business.name}`;
+const PAGE_TITLE = `Best Hair Salon & Treatment in ${BUSINESS.address.city} | Keratin, Hair Spa, Coloring | ${BUSINESS.name}`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -35,34 +36,34 @@ export const metadata: Metadata = {
   keywords: HAIR_KEYWORDS.join(', '),
 
   openGraph: {
-    title: `Expert Hair Services ${seoData.business.address.city} | ${seoData.business.name}`,
+    title: `Expert Hair Services ${BUSINESS.address.city} | ${BUSINESS.name}`,
     description: generateDescription(),
     images: [
       {
-        url: `${seoData.business.contact.website}/images/hair/hair-transformation-patna-kritika.jpg`,
+        url: `${SITE_URL}/images/hair/hair-transformation-patna-kritika.jpg`,
         width: 1200,
         height: 630,
-        alt: `Best Hair Salon in ${seoData.business.address.city} - ${seoData.business.name}`
+        alt: `Best Hair Salon in ${BUSINESS.address.city} - ${BUSINESS.name}`
       }
     ],
     type: "website",
     locale: "en_IN",
-    siteName: seoData.business.name,
-    url: `${seoData.business.contact.website}/hair`
+    siteName: BUSINESS.name,
+    url: `${SITE_URL}/hair`
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `Best Hair Salon ${seoData.business.address.city} | ${seoData.business.name}`,
+    title: `Best Hair Salon ${BUSINESS.address.city} | ${BUSINESS.name}`,
     description: generateDescription(),
-    images: [`${seoData.business.contact.website}/images/hair/hair-twitter-card.jpg`],
+    images: [`${SITE_URL}/images/hair/hair-twitter-card.jpg`],
     creator: `@${seoData.business.socialMedia.instagram.replace('@', '')}`
   },
 
   alternates: {
-    canonical: `${seoData.business.contact.website}/hair`,
+    canonical: `${SITE_URL}/hair`,
     languages: {
-      'en-IN': `${seoData.business.contact.website}/hair`,
+      'en-IN': `${SITE_URL}/hair`,
     }
   },
 
@@ -79,10 +80,10 @@ export const metadata: Metadata = {
   },
 
   other: {
-    'geo.region': `IN-${seoData.business.address.state}`,
-    'geo.placename': `${seoData.business.address.city}, ${seoData.business.address.state}`,
-    'geo.position': `${seoData.business.coordinates.latitude};${seoData.business.coordinates.longitude}`,
-    'ICBM': `${seoData.business.coordinates.latitude}, ${seoData.business.coordinates.longitude}`,
+    'geo.region': `IN-${BUSINESS.address.state}`,
+    'geo.placename': `${BUSINESS.address.city}, ${BUSINESS.address.state}`,
+    'geo.position': `${BUSINESS.geo.latitude};${BUSINESS.geo.longitude}`,
+    'ICBM': `${BUSINESS.geo.latitude}, ${BUSINESS.geo.longitude}`,
     'service-category': 'Hair Care, Treatment, Styling, Coloring, Keratin',
     'business-hours': seoData.business.workingHours.weekdays,
     'price-range': '₹₹-₹₹₹'
@@ -103,10 +104,10 @@ const generateServiceOffers = () => {
         "@type": "Service",
         "name": service.title,
         "description": service.shortDescription || service.description,
-        "image": `${seoData.business.contact.website}${service.image}`,
+        "image": `${SITE_URL}${service.image}`,
         "provider": {
           "@type": "BeautySalon",
-          "name": seoData.business.name
+          "name": BUSINESS.name
         },
         "category": service.primaryCategory || service.category,
         "serviceType": service.eventCategory || service.primaryCategory || service.category
@@ -114,7 +115,7 @@ const generateServiceOffers = () => {
       "price": service.price.toString(),
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": `${seoData.business.contact.website}/hair/${service.slug || service.id}`
+      "url": `${SITE_URL}/hair/${service.slug || service.id}`
     }));
 };
 
@@ -123,28 +124,28 @@ const hairStructuredData = {
   "@graph": [
     {
       "@type": "BeautySalon",
-      "@id": `${seoData.business.contact.website}/#organization`,
-      "name": seoData.business.name,
-      "legalName": seoData.business.legalName,
+      "@id": `${SITE_URL}/#organization`,
+      "name": BUSINESS.name,
+      "legalName": BUSINESS.legalName,
       "description": seoData.business.description,
-      "url": seoData.business.contact.website,
-      "logo": `${seoData.business.contact.website}/logo.png`,
-      "image": `${seoData.business.contact.website}/images/salon-exterior.jpg`,
-      "telephone": seoData.business.contact.phone,
-      "email": seoData.business.contact.email,
+      "url": SITE_URL,
+      "logo": `${SITE_URL}/logo.png`,
+      "image": `${SITE_URL}/images/salon-exterior.jpg`,
+      "telephone": BUSINESS.contact.phone,
+      "email": BUSINESS.contact.email,
       "priceRange": "₹₹-₹₹₹",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": seoData.business.address.street,
-        "addressLocality": seoData.business.address.city,
-        "addressRegion": seoData.business.address.state,
-        "postalCode": seoData.business.address.pincode,
+        "streetAddress": BUSINESS.address.streetAddress,
+        "addressLocality": BUSINESS.address.city,
+        "addressRegion": BUSINESS.address.state,
+        "postalCode": BUSINESS.address.postalCode,
         "addressCountry": seoData.business.address.country
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": seoData.business.coordinates.latitude,
-        "longitude": seoData.business.coordinates.longitude
+        "latitude": BUSINESS.geo.latitude,
+        "longitude": BUSINESS.geo.longitude
       },
       "openingHoursSpecification": [
         {
@@ -163,7 +164,7 @@ const hairStructuredData = {
       "makesOffer": generateServiceOffers(),
       "areaServed": {
         "@type": "City",
-        "name": seoData.business.address.city
+        "name": BUSINESS.address.city
       },
       "sameAs": [
         `https://instagram.com/${seoData.business.socialMedia.instagram}`,
@@ -181,19 +182,19 @@ const hairStructuredData = {
     },
     {
       "@type": "WebPage",
-      "@id": `${seoData.business.contact.website}/hair/#webpage`,
-      "url": `${seoData.business.contact.website}/hair`,
+      "@id": `${SITE_URL}/hair/#webpage`,
+      "url": `${SITE_URL}/hair`,
       "name": PAGE_TITLE,
       "description": generateDescription(),
       "isPartOf": {
-        "@id": `${seoData.business.contact.website}/#website`
+        "@id": `${SITE_URL}/#website`
       },
       "about": {
-        "@id": `${seoData.business.contact.website}/#organization`
+        "@id": `${SITE_URL}/#organization`
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": `${seoData.business.contact.website}/images/hair/hair-hero-banner.jpg`
+        "url": `${SITE_URL}/images/hair/hair-hero-banner.jpg`
       },
       "datePublished": "2024-01-01T00:00:00+05:30",
       "dateModified": new Date().toISOString()
@@ -205,13 +206,13 @@ const hairStructuredData = {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": seoData.business.contact.website
+          "item": SITE_URL
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Hair Services",
-          "item": `${seoData.business.contact.website}/hair`
+          "item": `${SITE_URL}/hair`
         }
       ]
     }
@@ -234,10 +235,10 @@ const generateFAQSchema = () => {
   const generalFAQs = [
     {
       "@type": "Question",
-      "name": `Where is ${seoData.business.name} located?`,
+      "name": `Where is ${BUSINESS.name} located?`,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `We are located at ${seoData.business.address.street}, ${seoData.business.address.city} - ${seoData.business.address.pincode}.`
+        "text": `We are located at ${BUSINESS.address.streetAddress}, ${BUSINESS.address.city} - ${BUSINESS.address.postalCode}.`
       }
     },
     {

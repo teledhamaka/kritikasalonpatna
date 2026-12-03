@@ -1,10 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Heart, Clock, Eye, Sparkles } from 'lucide-react';
+import { Heart, Clock, Sparkles } from 'lucide-react';
 //import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import ViewCounter from '@/components/blog/ViewCounter';
 
 interface BlogCardProps {
   post: {
@@ -24,7 +25,7 @@ interface BlogCardProps {
 
 export default function BlogCard({ post }: BlogCardProps) {
   const router = useRouter();
-  
+
   // Safely handle undefined values
   const safePost = {
     slug: post?.slug || '',
@@ -77,13 +78,13 @@ export default function BlogCard({ post }: BlogCardProps) {
             e.currentTarget.src = '/images/all-services.webp';
           }}
         />
-        
+
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        
+
         {/* Category Badge on Image */}
         <div className="absolute bottom-4 left-4">
-          <span 
+          <span
             className="px-4 py-1.5 rounded-full text-xs font-semibold text-white backdrop-blur-md shadow-lg"
             style={{ backgroundColor: `${safePost.category.color}80` }}
           >
@@ -136,10 +137,11 @@ export default function BlogCard({ post }: BlogCardProps) {
               <Clock size={14} className="text-pink-500" />
               {safePost.readTime} min
             </span>
-            <span className="flex items-center gap-1">
-              <Eye size={14} className="text-purple-500" />
-              {safePost.views.toLocaleString()}
-            </span>
+            <ViewCounter
+              slug={safePost.slug}
+              initialViews={safePost.views}
+              className="text-purple-500"
+            />
             <span className="flex items-center gap-1">
               <Heart size={14} className="text-rose-500" />
               {safePost.likes}

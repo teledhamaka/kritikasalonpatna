@@ -1,18 +1,28 @@
 // app/auth/callback/route.ts
+// The ONLY auth landing route (OAuth/PKCE code, email confirmation, password recovery).
+// Errors are returned as /login?msg=<key>; LoginClient maps keys to friendly text.
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import type { EmailOtpType } from '@supabase/supabase-js';
+import { safeRedirectPath } from '@/lib/auth/redirect';
+
+const OTP_TYPES: EmailOtpType[] = ['signup', 'invite', 'magiclink', 'recovery', 'email_change', 'email'];
 
 export async function GET(request: Request) {
-  const requestUrl = new URL(request.url);
-  const code = requestUrl.searchParams.get('code');
-  const token_hash = requestUrl.searchParams.get('token_hash');
-  const type = requestUrl.searchParams.get('type');
-  const next = requestUrl.searchParams.get('next') || '/';
+  const { origin, searchParams } = new URL(request.url);
+  const code          = searchParams.get('code');
+  const tokenHash     = searchParams.get('token_hash');
+  const type          = searchParams.get('type') as EmailOtpType | null;
+  const providerError = searchParams.get('error');
+  const next          = safeRedirectPath(searchParams.get('next'));
 
-  const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/';
+  const toLogin = (msg: string) => NextResponse.redirect(`${origin}/login?msg=${msg}`);
+
+  // User pressed "cancel" on Google, or provider refused
+  if (providerError) return toLogin(providerError === 'access_denied' ? 'cancelled' : 'google_failed');
+
   const cookieStore = await cookies();
-
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -20,49 +30,29 @@ export async function GET(request: Request) {
       cookies: {
         getAll() { return cookieStore.getAll(); },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
-          );
+          cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
         },
       },
     }
   );
 
-  // --- Password recovery flow ---
-  if (type === 'recovery' && token_hash) {
-    const { error } = await supabase.auth.verifyOtp({ token_hash, type: 'recovery' });
-    if (error) {
-      return NextResponse.redirect(`${requestUrl.origin}/login?error=recovery_failed`);
-    }
-    return NextResponse.redirect(`${requestUrl.origin}/reset-password`);
+  // Email links using the token_hash template (works even if opened in another browser)
+  if (tokenHash && type && OTP_TYPES.includes(type)) {
+    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+    if (error) return toLogin('link_expired');
+    return NextResponse.redirect(`${origin}${type === 'recovery' ? '/reset-password' : next}`);
   }
 
-  // --- OAuth (Google) / Email confirmation flow ---
+  // OAuth / PKCE code exchange
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (error) {
-      console.error('exchangeCodeForSession error:', error);
-      return NextResponse.redirect(`${requestUrl.origin}/login?error=oauth_failed`);
+      console.error('[auth/callback] exchangeCodeForSession:', error.message);
+      return toLogin(next.startsWith('/reset-password') ? 'link_expired' : 'auth_failed');
     }
-
-    // Get user and upsert profile
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      await supabase.from('profiles').upsert({
-        id: user.id,
-        email: user.email,
-        full_name: user.user_metadata?.full_name || user.user_metadata?.name || '',
-        first_name: user.user_metadata?.full_name?.split(' ')[0] || '',
-        last_name: user.user_metadata?.full_name?.split(' ').slice(1).join(' ') || '',
-        profile_image_url: user.user_metadata?.avatar_url || '',
-        signup_method: user.app_metadata?.provider === 'google' ? 'google' : 'email',
-        updated_at: new Date().toISOString(),
-      }, { onConflict: 'id' });
-    }
-
-    return NextResponse.redirect(`${requestUrl.origin}${safeNext}`);
+    // Profile row is created by AuthContext.fetchProfile (single source of truth).
+    return NextResponse.redirect(`${origin}${next}`);
   }
 
-  // Fallback
-  return NextResponse.redirect(`${requestUrl.origin}/login`);
+  return NextResponse.redirect(`${origin}/login`);
 }

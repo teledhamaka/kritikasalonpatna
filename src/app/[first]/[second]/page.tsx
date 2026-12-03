@@ -8,7 +8,7 @@ import { createStaticClient } from '@/lib/supabase/static-client';
 import { Phone, Star, Clock } from 'lucide-react';
 
 // Keep in sync with sitemap.ts / robots.ts.
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL, TEL_URL, whatsappLink } from '@/lib/site';
 import { getCategoryHub } from '@/lib/services/category-hub';
 
 interface PageProps {
@@ -225,7 +225,6 @@ export default async function DynamicServicePage({ params }: PageProps) {
     const savings = service.original_price ? service.original_price - finalPrice : 0;
     const landmarks = junction?.nearby_landmarks ?? [location.landmark];
     const highlights = junction?.local_highlights ?? [];
-    const reviews = junction?.local_reviews ?? [];
 
     const pageUrl = junction.canonical_url
       ? `${SITE_URL}${junction.canonical_url.startsWith('/') ? '' : '/'}${junction.canonical_url}`
@@ -310,8 +309,8 @@ export default async function DynamicServicePage({ params }: PageProps) {
                 {service.original_price && service.original_price > finalPrice && <span className="text-base text-gray-400 line-through font-light font-serif">₹{service.original_price}</span>}
               </div>
               <div className="flex gap-4">
-                <a href="tel:+919650461390" className="flex-1 bg-rose-600 hover:bg-rose-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">📞 Call to Book</a>
-                <a href={`https://wa.me/919650461390?text=Hi, I want to book ${encodeURIComponent(service.title)} at ${location.name}`} className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">💬 WhatsApp</a>
+                <a href={TEL_URL} className="flex-1 bg-rose-600 hover:bg-rose-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">📞 Call to Book</a>
+                <a href={whatsappLink(`Hi, I want to book ${service.title} at ${location.name}`)} className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">💬 WhatsApp</a>
               </div>
               {landmarks[0] && <p className="text-xs text-emerald-700 font-serif italic mt-3 text-center">Just {landmarks[0].toLowerCase().includes('metro') ? '2–3 mins walk' : '5–7 mins'} from {landmarks[0]}</p>}
             </div>
@@ -334,20 +333,6 @@ export default async function DynamicServicePage({ params }: PageProps) {
             <article className="prose prose-rose max-w-none mb-10 selection:bg-rose-100" dangerouslySetInnerHTML={{ __html: junction.local_description }} />
           )}
 
-          {reviews.length > 0 && (
-            <div className="mb-8">
-              <h2 className="font-serif text-rose-800 font-medium mb-4">What {location.name} Clients Say</h2>
-              <div className="space-y-4">
-                {reviews.map((r: any, idx: number) => (
-                  <div key={idx} className="bg-white border border-rose-100/40 rounded-xl p-5 shadow-[0_1px_4px_rgba(254,242,242,0.5)]">
-                    <div className="flex gap-0.5 mb-2.5">{[...Array(5)].map((_, i) => <span key={i} className={i < r.rating ? 'text-amber-400 text-sm' : 'text-gray-200 text-sm'}>★</span>)}</div>
-                    <p className="text-sm font-serif italic text-gray-700 leading-relaxed">"{r.review_text}"</p>
-                    <p className="text-xs text-rose-400 font-serif italic mt-3 text-right">— {r.customer_name}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Cross-link to the blog: a service page linking out to relevant
               how-to content is exactly the internal-linking pattern discussed
@@ -462,10 +447,10 @@ export default async function DynamicServicePage({ params }: PageProps) {
             )}
           </div>
           <div className="flex gap-4">
-            <a href="tel:+919650461390" className="flex-1 bg-rose-600 hover:bg-rose-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm flex items-center justify-center gap-2">
+            <a href={TEL_URL} className="flex-1 bg-rose-600 hover:bg-rose-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm flex items-center justify-center gap-2">
               Call to Book
             </a>
-            <a href={`https://wa.me/919650461390?text=Hi, I want to book ${encodeURIComponent(service.title)}`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">
+            <a href={whatsappLink(`Hi, I want to book ${service.title}`)} target="_blank" rel="noopener noreferrer" className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">
               💬 WhatsApp
             </a>
           </div>
@@ -507,7 +492,7 @@ export default async function DynamicServicePage({ params }: PageProps) {
         <h2 className="text-xl font-serif font-medium text-rose-800 mb-2">Ready to glow? ✨</h2>
         <p className="text-sm font-serif italic text-gray-600 mb-6">Book your personalized {service.title} experience today at our Bhootnath Road branch – just 2 minutes away from the metro exit.</p>
         <div className="flex gap-4 justify-center">
-          <a href="tel:+919650461390" className="bg-rose-600 hover:bg-rose-700 transition-colors text-white px-6 py-2.5 rounded-xl font-serif font-medium text-sm shadow-sm">📞 Call Now</a>
+          <a href={TEL_URL} className="bg-rose-600 hover:bg-rose-700 transition-colors text-white px-6 py-2.5 rounded-xl font-serif font-medium text-sm shadow-sm">📞 Call Now</a>
           {/* was /appointments — every other CTA on the site uses /booking */}
           <Link href="/booking" className="bg-white border border-rose-200 text-rose-700 hover:bg-rose-50/50 transition-colors px-6 py-2.5 rounded-xl font-serif font-medium text-sm shadow-xs">Book Online →</Link>
         </div>
@@ -515,8 +500,8 @@ export default async function DynamicServicePage({ params }: PageProps) {
 
       {/* Sticky mobile CTA bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-rose-50 p-3 flex gap-3 z-[80] lg:hidden shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
-        <a href="tel:+919650461390" className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-xs">📞 Call Now</a>
-        <a href={`https://wa.me/919650461390?text=Hi, I want to book ${encodeURIComponent(service.title)}`} target="_blank" rel="noopener noreferrer" className="flex-1 bg-rose-600 text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-xs">💬 WhatsApp</a>
+        <a href={TEL_URL} className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-xs">📞 Call Now</a>
+        <a href={whatsappLink(`Hi, I want to book ${service.title}`)} target="_blank" rel="noopener noreferrer" className="flex-1 bg-rose-600 text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-xs">💬 WhatsApp</a>
       </div>
     </div>
   );

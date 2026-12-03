@@ -135,7 +135,10 @@
         "date": "2026-09-06",
         "coverImage": "/images/blog/party-makeup-looks-traditional-outfits.webp",
         "category": "makeup",
-        "author": "neelamSharma",
+        "author": {
+          "@type": "Person",
+          "name": "Parvati Kumari"
+        },
         "tags": [
           "party makeup",
           "traditional party makeup",
@@ -245,7 +248,7 @@
         "image": "https://kritikasalonpatna.com/images/blog/party-makeup-looks-traditional-outfits.webp",
         "author": {
           "@type": "Person",
-          "name": "Neelam Sharma",
+          "name": "Parvati Kumari",
           "jobTitle": "Professional Makeup Artist",
           "worksFor": {
             "@type": "BeautySalon",
@@ -293,7 +296,7 @@
         "date": "2026-09-06",
         "coverImage": "/images/blog/party-makeup-western-fusion.webp",
         "category": "makeup",
-        "author": "neelamSharma",
+        "author": "parvatikumari",
         "tags": [
           "western party makeup",
           "fusion makeup",
@@ -398,7 +401,7 @@
         "image": "https://kritikasalonpatna.com/images/blog/party-makeup-western-fusion.webp",
         "author": {
           "@type": "Person",
-          "name": "Neelam Sharma",
+          "name": "Parvati Kumari",
           "jobTitle": "Professional Makeup Artist",
           "worksFor": {
             "@type": "BeautySalon",
@@ -446,7 +449,7 @@
         "date": "2026-09-06",
         "coverImage": "/images/blog/party-makeup-color-coordination.webp",
         "category": "makeup",
-        "author": "neelamSharma",
+        "author": "parvatikumari",
         "tags": [
           "makeup color coordination",
           "budget makeup products",
@@ -550,7 +553,7 @@
         "image": "https://kritikasalonpatna.com/images/blog/party-makeup-color-coordination.webp",
         "author": {
           "@type": "Person",
-          "name": "Neelam Sharma",
+          "name": "Parvati Kumari",
           "jobTitle": "Professional Makeup Artist",
           "worksFor": {
             "@type": "BeautySalon",
@@ -598,7 +601,7 @@
         "date": "2026-09-06",
         "coverImage": "/images/blog/party-makeup-professional-secrets.webp",
         "category": "makeup",
-        "author": "neelamSharma",
+        "author": "parvatikumari",
         "tags": [
           "professional makeup secrets",
           "quick makeup hacks",
@@ -707,7 +710,7 @@
         "image": "https://kritikasalonpatna.com/images/blog/party-makeup-professional-secrets.webp",
         "author": {
           "@type": "Person",
-          "name": "Neelam Sharma",
+          "name": "Parvati Kumari",
           "jobTitle": "Professional Makeup Artist",
           "worksFor": {
             "@type": "BeautySalon",
@@ -755,7 +758,10 @@
         "date": "2025-10-15",
         "coverImage": "/images/blog/bridal-makeup-kritika-salon.webp",
         "category": "bridal",
-        "author": "priyankaVerma",
+        "author": {
+          "@type": "Person",
+          "name": "Parvati Kumari"
+        },
         "tags": [
           "bridal makeup",
           "wedding makeup patna",
@@ -870,7 +876,7 @@
         "image": "https://kritikasalonpatna.com/images/blog/bridal-makeup-kritika-salon.webp",
         "author": {
           "@type": "Person",
-          "name": "Priyanka Verma",
+          "name": "Parvati Kumari",
           "jobTitle": "Senior Bridal Makeup Artist",
           "worksFor": {
             "@type": "BeautySalon",
@@ -1053,7 +1059,10 @@
         "date": "2026-09-06",
         "coverImage": "/images/blog/bridal-nails-wedding-nails.webp",
         "category": "bridal",
-        "author": "kritikaSalon",
+        "author": {
+          "@type": "Person",
+          "name": "Parvati Kumari"
+        },
         "tags": [
           "Bridal Nails Patna",
           "Bridal Nail Art Patna",
@@ -1401,10 +1410,7 @@
         "facebook": "https://facebook.com/priyankavermaofficial",
         "youtube": "https://youtube.com/@priyankavermabeauty"
       },
-      "achievements": [
-        "500+ Brides Makeover",
-        "Featured in Bihar Wedding Magazine",
-        "4.9★ Rating (200+ Reviews)"
+      "achievements": [        
       ]
     },
     "kritikaSalon": {

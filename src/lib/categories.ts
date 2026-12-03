@@ -1,5 +1,5 @@
 // src/lib/categories.ts
-import { BlogPost } from '../types/types';
+import type { BlogPost } from '@/types';
 
 export interface Category {
   id: string;

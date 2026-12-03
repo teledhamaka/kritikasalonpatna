@@ -1,7 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
-import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { getHashSecret } from '@/lib/hash-secret';
 
 export type EngagementContentType = 'service' | 'blog' | 'category';
 export type EngagementAction = 'like' | 'save';
@@ -13,7 +14,7 @@ const COOKIE_NAME = 'beauty_visitor_id';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 function secret() {
-  return process.env.ENGAGEMENT_HASH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || 'change-me';
+  return getHashSecret();
 }
 
 export async function getActorHash() {
@@ -48,7 +49,7 @@ export async function getEngagementState(
   // that was just written.
   knownActorHash?: string,
 ) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createAdminClient();
   const actorHash = knownActorHash ?? (await getActorHash()).actorHash;
 
   const [{ data: rows }, { data: mine }] = await Promise.all([
@@ -76,7 +77,7 @@ export async function toggleEngagement(
   action: EngagementAction,
   enabled: boolean,
 ) {
-  const supabase = createServerSupabaseClient();
+  const supabase = createAdminClient();
   const identity = await getActorHash();
 
   if (enabled) {

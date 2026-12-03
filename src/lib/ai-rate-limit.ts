@@ -4,6 +4,7 @@
 
 import { createHash } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { getHashSecret } from '@/lib/hash-secret';
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
@@ -16,7 +17,7 @@ function getClientIdentity(request: NextRequest): string {
   const realIp = request.headers.get('x-real-ip');
   const ip = (forwarded?.split(',')[0]?.trim() || realIp || 'unknown').slice(0, 100);
   const userAgent = (request.headers.get('user-agent') || 'unknown').slice(0, 300);
-  const secret = process.env.ENGAGEMENT_HASH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || 'kritika-ai-rate-limit';
+  const secret = getHashSecret();
   return createHash('sha256').update(`${secret}:${ip}:${userAgent}`).digest('hex');
 }
 

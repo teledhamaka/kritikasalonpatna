@@ -1,0 +1,611 @@
+{
+  "version": 2,
+  "enabled": true,
+  "branding": {
+    "title": "Skin Look Studio",
+    "subtitle": "Find the skin protocol that matches your skin type, concerns and goals.",
+    "badge": "Personalised Skin Styling",
+    "resultTitle": "My Skin Protocol",
+    "resultSubtitle": "Your personalised skin treatment recommendations"
+  },
+  "tools": {
+    "skinWheel": {
+      "enabled": true,
+      "title": "Skin Type Wheel",
+      "subtitle": "Start with your skin type",
+      "icon": "🎨"
+    },
+    "quiz": {
+      "enabled": true,
+      "title": "Skin Style Quiz",
+      "subtitle": "Tell us your concerns",
+      "icon": "💆‍♀️"
+    },
+    "aiAnalysis": {
+      "enabled": true,
+      "title": "AI Skin Analysis",
+      "subtitle": "Upload a selfie",
+      "icon": "✨"
+    }
+  },
+  "skinTypes": [
+    {
+      "id": "oily",
+      "name": "Oily",
+      "hex": "#F4B183",
+      "family": "Oil",
+      "description": "Shiny T-zone, visible pores, prone to breakouts.",
+      "keywords": [
+        "oily",
+        "greasy",
+        "sebum",
+        "shiny"
+      ]
+    },
+    {
+      "id": "dry",
+      "name": "Dry",
+      "hex": "#E8B4A0",
+      "family": "Dry",
+      "description": "Tight, flaky, dull – needs deep hydration.",
+      "keywords": [
+        "dry",
+        "flaky",
+        "tight",
+        "dehydrated"
+      ]
+    },
+    {
+      "id": "combination",
+      "name": "Combination",
+      "hex": "#C9A66B",
+      "family": "Combo",
+      "description": "Oily T-zone with dry cheeks – most common.",
+      "keywords": [
+        "combination",
+        "t-zone",
+        "mixed"
+      ]
+    },
+    {
+      "id": "normal",
+      "name": "Normal",
+      "hex": "#D9C3A9",
+      "family": "Normal",
+      "description": "Balanced, healthy, minimal concerns.",
+      "keywords": [
+        "normal",
+        "balanced",
+        "healthy"
+      ]
+    },
+    {
+      "id": "sensitive",
+      "name": "Sensitive",
+      "hex": "#E6A8B7",
+      "family": "Sensitive",
+      "description": "Reactive, redness-prone, needs calming care.",
+      "keywords": [
+        "sensitive",
+        "redness",
+        "irritation",
+        "reactive"
+      ]
+    }
+  ],
+  "concerns": [
+    {
+      "id": "acne",
+      "label": "Acne & Breakouts",
+      "emoji": "🔥",
+      "keywords": [
+        "acne",
+        "pimple",
+        "breakout",
+        "blemish"
+      ]
+    },
+    {
+      "id": "dullness",
+      "label": "Dullness",
+      "emoji": "✨",
+      "keywords": [
+        "dull",
+        "glow",
+        "bright",
+        "radiance",
+        "lumin"
+      ]
+    },
+    {
+      "id": "tanning",
+      "label": "Tan & Uneven Tone",
+      "emoji": "☀️",
+      "keywords": [
+        "tan",
+        "d-tan",
+        "dtan",
+        "uneven",
+        "pigment"
+      ]
+    },
+    {
+      "id": "aging",
+      "label": "Fine Lines & Aging",
+      "emoji": "💎",
+      "keywords": [
+        "anti ageing",
+        "anti-aging",
+        "firm",
+        "lift",
+        "fine line",
+        "youth"
+      ]
+    },
+    {
+      "id": "pigmentation",
+      "label": "Pigmentation & Dark Spots",
+      "emoji": "🌓",
+      "keywords": [
+        "pigment",
+        "dark spot",
+        "melasma",
+        "bright"
+      ]
+    },
+    {
+      "id": "dryness",
+      "label": "Dryness & Flakiness",
+      "emoji": "💧",
+      "keywords": [
+        "dry",
+        "dehydrat",
+        "flak",
+        "moistur",
+        "hydration",
+        "hydrat"
+      ]
+    },
+    {
+      "id": "oiliness",
+      "label": "Oiliness & Large Pores",
+      "emoji": "💦",
+      "keywords": [
+        "oil",
+        "sebum",
+        "pore",
+        "matte",
+        "mattif"
+      ]
+    },
+    {
+      "id": "redness",
+      "label": "Redness & Sensitivity",
+      "emoji": "🌸",
+      "keywords": [
+        "redness",
+        "sooth",
+        "calm",
+        "barrier",
+        "sensitive"
+      ]
+    }
+  ],
+  "ageGroups": [
+    {
+      "id": "teen",
+      "label": "Teen (<20)",
+      "emoji": "🌱",
+      "keywords": [
+        "teen",
+        "acne",
+        "oil"
+      ]
+    },
+    {
+      "id": "early20s",
+      "label": "Early 20s",
+      "emoji": "🌸",
+      "keywords": [
+        "acne",
+        "glow",
+        "young"
+      ]
+    },
+    {
+      "id": "late20s",
+      "label": "Late 20s",
+      "emoji": "✨",
+      "keywords": [
+        "glow",
+        "bright",
+        "maintenance"
+      ]
+    },
+    {
+      "id": "early30s",
+      "label": "Early 30s",
+      "emoji": "💎",
+      "keywords": [
+        "firm",
+        "glow",
+        "anti ageing"
+      ]
+    },
+    {
+      "id": "late30s",
+      "label": "Late 30s",
+      "emoji": "💫",
+      "keywords": [
+        "anti ageing",
+        "firm",
+        "lift"
+      ]
+    },
+    {
+      "id": "40plus",
+      "label": "40+",
+      "emoji": "👑",
+      "keywords": [
+        "anti ageing",
+        "firm",
+        "youth revival",
+        "mature"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "glow",
+      "label": "Instant Glow",
+      "emoji": "✨",
+      "keywords": [
+        "glow",
+        "radiance",
+        "bright",
+        "lumin"
+      ]
+    },
+    {
+      "id": "hydration",
+      "label": "Deep Hydration",
+      "emoji": "💧",
+      "keywords": [
+        "hydrat",
+        "moistur",
+        "nourish",
+        "dehydrat"
+      ]
+    },
+    {
+      "id": "clarity",
+      "label": "Clear Skin",
+      "emoji": "🔬",
+      "keywords": [
+        "acne",
+        "clean",
+        "pore",
+        "clarif",
+        "deep cleanse"
+      ]
+    },
+    {
+      "id": "antiaging",
+      "label": "Anti-Aging",
+      "emoji": "💎",
+      "keywords": [
+        "anti ageing",
+        "firm",
+        "lift",
+        "fine line",
+        "youth"
+      ]
+    },
+    {
+      "id": "brightening",
+      "label": "Brightening",
+      "emoji": "🌟",
+      "keywords": [
+        "bright",
+        "vitamin c",
+        "d-tan",
+        "dtan",
+        "even"
+      ]
+    },
+    {
+      "id": "relaxation",
+      "label": "Relax & De-Stress",
+      "emoji": "🧘‍♀️",
+      "keywords": [
+        "relax",
+        "massage",
+        "spa",
+        "stress",
+        "calm"
+      ]
+    },
+    {
+      "id": "bridal",
+      "label": "Bridal Radiance",
+      "emoji": "👰",
+      "keywords": [
+        "bridal",
+        "wedding",
+        "glow",
+        "o3",
+        "pearl"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": "face",
+      "label": "Face",
+      "emoji": "😊",
+      "keywords": [
+        "facial",
+        "face",
+        "glow"
+      ]
+    },
+    {
+      "id": "eye",
+      "label": "Under-Eye",
+      "emoji": "👁️",
+      "keywords": [
+        "under eye",
+        "dark circle",
+        "puff"
+      ]
+    },
+    {
+      "id": "lips",
+      "label": "Lips",
+      "emoji": "💋",
+      "keywords": [
+        "lip",
+        "tint",
+        "plump"
+      ]
+    },
+    {
+      "id": "neck",
+      "label": "Neck & Décolletage",
+      "emoji": "✨",
+      "keywords": [
+        "neck",
+        "décollet",
+        "décolletage"
+      ]
+    },
+    {
+      "id": "body",
+      "label": "Body",
+      "emoji": "🧴",
+      "keywords": [
+        "body",
+        "polish",
+        "back",
+        "full body"
+      ]
+    },
+    {
+      "id": "underarm",
+      "label": "Underarm",
+      "emoji": "🪶",
+      "keywords": [
+        "underarm",
+        "deodor"
+      ]
+    }
+  ],
+  "intensities": [
+    {
+      "id": "gentle",
+      "label": "Gentle",
+      "emoji": "🌿",
+      "keywords": [
+        "gentle",
+        "basic",
+        "essential",
+        "hydrating",
+        "calm",
+        "soothing"
+      ]
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate",
+      "emoji": "🌊",
+      "keywords": [
+        "cleanup",
+        "fruit",
+        "herbal",
+        "d-tan",
+        "acne",
+        "dermaplaning"
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "emoji": "🔬",
+      "keywords": [
+        "hydra",
+        "carbon",
+        "vitamin c",
+        "oxygen",
+        "korean",
+        "glass",
+        "peel"
+      ]
+    },
+    {
+      "id": "luxury",
+      "label": "Luxury",
+      "emoji": "👑",
+      "keywords": [
+        "gold",
+        "diamond",
+        "pearl",
+        "24k",
+        "bridal",
+        "o3"
+      ]
+    }
+  ],
+  "frequencies": [
+    {
+      "id": "one-time",
+      "label": "One-time",
+      "emoji": "⚡",
+      "keywords": [
+        "quick",
+        "instant",
+        "one session",
+        "same day"
+      ]
+    },
+    {
+      "id": "monthly",
+      "label": "Monthly",
+      "emoji": "📅",
+      "keywords": [
+        "monthly",
+        "maintenance",
+        "every 4"
+      ]
+    },
+    {
+      "id": "package",
+      "label": "Package",
+      "emoji": "📦",
+      "keywords": [
+        "package",
+        "sessions",
+        "course",
+        "3-5 sessions"
+      ]
+    },
+    {
+      "id": "bridal",
+      "label": "Bridal Prep",
+      "emoji": "👰",
+      "keywords": [
+        "bridal",
+        "pre bridal",
+        "wedding",
+        "trial"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "facial-spa",
+      "label": "Facial Spa",
+      "description": "Relaxing facials: hydra, D-tan, glow, oxygen.",
+      "keywords": [
+        "facial spa",
+        "facial"
+      ]
+    },
+    {
+      "id": "skin-care-clinic",
+      "label": "Skin Care Clinic",
+      "description": "Targeted treatments: acne, pores, barrier repair.",
+      "keywords": [
+        "clinic",
+        "acne",
+        "pore",
+        "barrier",
+        "glass"
+      ]
+    },
+    {
+      "id": "body-care",
+      "label": "Body Care & Wellness",
+      "description": "Body polish, back care, ubtan, massage.",
+      "keywords": [
+        "body",
+        "polish",
+        "ubtan",
+        "massage",
+        "champi"
+      ]
+    },
+    {
+      "id": "eye-lip",
+      "label": "Eye_brow & Lip Care",
+      "description": "Lashes, brows, lip tint and pigmentation.",
+      "keywords": [
+        "lash",
+        "brow",
+        "lip",
+        "eye",
+        "tint"
+      ]
+    },
+    {
+      "id": "hair-removal",
+      "label": "Hair Removal Services",
+      "description": "Waxing, threading, intimate care.",
+      "keywords": [
+        "wax",
+        "thread",
+        "hair removal",
+        "intimate"
+      ]
+    }
+  ],
+  "scoring": {
+    "skinType": 12,
+    "concern": 10,
+    "goal": 8,
+    "ageGroup": 6,
+    "area": 7,
+    "intensity": 7,
+    "frequency": 5,
+    "category": 6,
+    "bestSeller": 5,
+    "trending": 4,
+    "homepage": 3,
+    "popular": 2,
+    "rating": 3,
+    "reviewCount": 2,
+    "bookingCount": 2
+  },
+  "recommendation": {
+    "minimumScore": 8,
+    "maximumResults": 3,
+    "excludeServiceSlugs": [
+      "ai-skin-analysis-patna"
+    ]
+  },
+  "aiAnalysis": {
+    "enabled": true,
+    "endpoint": "/api/ai-skin-analysis",
+    "maxFileSizeMB": 8,
+    "acceptedTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "maxRecommendations": 3,
+    "disclaimer": "AI suggestions are for cosmetic style discovery only, not a medical diagnosis. If you choose photo analysis, your selfie is sent to Google Gemini for recommendations after consent.",
+    "requiresConsent": true,
+    "consentText": "To continue, your selfie will be sent to Google Gemini for cosmetic skin-style recommendations. Derived visual measurements may also be sent to our server. We do not intentionally store the selfie in our Supabase analysis log. This is not a medical or dermatological diagnosis.",
+    "clientVision": {
+      "enabled": true,
+      "required": false,
+      "provider": "MediaPipe Face Landmarker",
+      "sendRawLandmarks": false,
+      "sendDerivedMetrics": true
+    },
+    "privacy": {
+      "photoSentToGemini": true,
+      "rawPhotoStoredInSupabase": false,
+      "consentRequiredBeforeUpload": true
+    }
+  }
+}

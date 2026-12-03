@@ -1,5 +1,6 @@
 'use client';
 
+import { DISPLAY_PHONE } from '@/lib/site';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Calendar, Check, ChevronLeft, Clock, MessageCircle, Phone, User, X } from 'lucide-react';
@@ -357,7 +358,7 @@ export default function BookingFlow({ onBack }: BookingFlowProps) {
               {form.date && form.time && <div className="mt-1">{form.date} · {TIME_SLOTS.find(([value]) => value === form.time)?.[1] || form.time}</div>}
             </div>
             <div className="mt-4 flex gap-2 text-[11px] text-plum-light">
-              <Phone className="w-3.5 h-3.5 text-rose-brand" /> +91 96504 61390
+              <Phone className="w-3.5 h-3.5 text-rose-brand" /> {DISPLAY_PHONE}
             </div>
           </aside>
         </div>

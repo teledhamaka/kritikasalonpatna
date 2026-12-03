@@ -1,5 +1,6 @@
 "use client";
 
+import { TEL_URL } from '@/lib/site';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FiArrowLeft, FiDownload, FiPrinter, FiShare2, FiLoader } from 'react-icons/fi';
@@ -200,7 +201,7 @@ export default function MarkdownPage({ title, markdownFile, lastUpdated }: Markd
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <a
-              href="tel:+919650461390"
+              href={TEL_URL}
               className="flex items-center justify-center px-4 py-3 bg-white text-pink-600 rounded-lg hover:shadow-md transition-all font-medium"
             >
               <FiArrowLeft className="w-5 h-5 mr-2 rotate-180" />

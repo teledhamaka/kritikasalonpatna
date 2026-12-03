@@ -1,6 +1,8 @@
 // components/FAQSection.tsx
 'use client';
 
+import { DISPLAY_PHONE, TEL_URL } from '@/lib/site';
+
 //import { Shield, Check, Lock, Award } from 'lucide-react';
 
 export default function FAQSection() {
@@ -51,7 +53,7 @@ export default function FAQSection() {
             </h3>
             <p className="text-gray-600 text-sm">
               <strong>Visit our salon</strong> at Bhootnath Road, Patna or 
-              <strong> call +91-9650461390</strong> to verify. 
+              <strong> call {DISPLAY_PHONE}</strong> to verify. 
               Check our Google Business profile for authentic reviews.
             </p>
           </div>
@@ -75,10 +77,10 @@ export default function FAQSection() {
             Call us directly to verify this is our official app
           </p>
           <a 
-            href="tel:+919650461390"
+            href={TEL_URL}
             className="inline-flex items-center bg-red-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-red-600 transition-colors"
           >
-            📞 Call +91-9650461390
+            📞 Call {DISPLAY_PHONE}
           </a>
         </div>
       </div>

@@ -8,7 +8,7 @@ const categories = [
   { name: 'Skin', icon: '/icons/skin.svg', count: 15, href: '/skin' },
   { name: 'Nails', icon: '/icons/nails.svg', count: 10, href: '/nails' },
   { name: 'Bridal', icon: '/icons/bridal.svg', count: 12, href: '/bridal' },
-  { name: 'All', icon: '/icons/all.svg', count: 72, href: '/services' },
+  { name: 'All', icon: '/icons/all.svg', count: 72, href: '/' },
 ];
 
 const CategoryGrid = () => {

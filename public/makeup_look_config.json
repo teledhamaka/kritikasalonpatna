@@ -1,0 +1,671 @@
+{
+  "version": 2,
+  "enabled": true,
+  "branding": {
+    "title": "Makeup Look Studio",
+    "subtitle": "Find the makeup look that matches your occasion, style and skin.",
+    "badge": "Personalised Makeup Styling",
+    "resultTitle": "My Makeup Look",
+    "resultSubtitle": "Your personalised makeup recommendations"
+  },
+  "tools": {
+    "lookWheel": {
+      "enabled": true,
+      "title": "Occasion Wheel",
+      "subtitle": "Start with the event",
+      "icon": "💄"
+    },
+    "quiz": {
+      "enabled": true,
+      "title": "Makeup Style Quiz",
+      "subtitle": "Tell us your vibe",
+      "icon": "💋"
+    },
+    "aiAnalysis": {
+      "enabled": true,
+      "title": "AI Makeup Analysis",
+      "subtitle": "Upload a selfie",
+      "icon": "✨"
+    }
+  },
+  "occasions": [
+    {
+      "id": "bridal",
+      "name": "Bridal",
+      "emoji": "👰",
+      "hex": "#C2185B",
+      "family": "Wedding",
+      "description": "Your wedding day — flawless, long-lasting and photographic.",
+      "keywords": [
+        "bridal",
+        "wedding",
+        "bride"
+      ]
+    },
+    {
+      "id": "reception",
+      "name": "Reception",
+      "emoji": "💫",
+      "hex": "#7B1FA2",
+      "family": "Wedding",
+      "description": "Evening reception — glam, bold and dance-proof.",
+      "keywords": [
+        "reception",
+        "evening",
+        "glam"
+      ]
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement",
+      "emoji": "💍",
+      "hex": "#AD1457",
+      "family": "Wedding",
+      "description": "Camera-ready engagement look.",
+      "keywords": [
+        "engagement",
+        "hd",
+        "camera ready"
+      ]
+    },
+    {
+      "id": "mehendi",
+      "name": "Mehendi",
+      "emoji": "🌿",
+      "hex": "#2E7D32",
+      "family": "Wedding",
+      "description": "Fresh, vibrant and photo-friendly for day functions.",
+      "keywords": [
+        "mehendi",
+        "vibrant",
+        "bright"
+      ]
+    },
+    {
+      "id": "sangeet",
+      "name": "Sangeet",
+      "emoji": "🎶",
+      "hex": "#F57C00",
+      "family": "Wedding",
+      "description": "Bold glam for dancing and stage photos.",
+      "keywords": [
+        "sangeet",
+        "dramatic",
+        "shimmer",
+        "glitter"
+      ]
+    },
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "emoji": "💛",
+      "hex": "#FBC02D",
+      "family": "Wedding",
+      "description": "Waterproof and lightweight for turmeric ceremonies.",
+      "keywords": [
+        "haldi",
+        "waterproof",
+        "turmeric",
+        "traditional"
+      ]
+    },
+    {
+      "id": "party",
+      "name": "Party",
+      "emoji": "🥂",
+      "hex": "#E91E63",
+      "family": "Event",
+      "description": "Night out or celebration — HD, long-lasting and camera-ready.",
+      "keywords": [
+        "party",
+        "hd",
+        "instagram",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "birthday",
+      "name": "Birthday",
+      "emoji": "🎂",
+      "hex": "#FF6F00",
+      "family": "Event",
+      "description": "Custom look based on your theme and outfit.",
+      "keywords": [
+        "birthday",
+        "custom",
+        "celebration"
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Office",
+      "emoji": "💼",
+      "hex": "#455A64",
+      "family": "Daily",
+      "description": "Subtle, professional and breathable.",
+      "keywords": [
+        "office",
+        "professional",
+        "natural",
+        "interview"
+      ]
+    },
+    {
+      "id": "casual",
+      "name": "Casual",
+      "emoji": "🌸",
+      "hex": "#F48FB1",
+      "family": "Daily",
+      "description": "Quick and fresh for everyday outings.",
+      "keywords": [
+        "casual",
+        "quick",
+        "no makeup",
+        "minimalist"
+      ]
+    }
+  ],
+  "skinTones": [
+    {
+      "id": "fair",
+      "label": "Fair",
+      "hex": "#FBE5D6",
+      "keywords": [
+        "fair",
+        "light skin",
+        "porcelain"
+      ]
+    },
+    {
+      "id": "light",
+      "label": "Light",
+      "hex": "#F0C9A5",
+      "keywords": [
+        "light",
+        "fair medium"
+      ]
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "hex": "#D9A876",
+      "keywords": [
+        "medium",
+        "beige",
+        "wheatish"
+      ]
+    },
+    {
+      "id": "olive",
+      "label": "Olive",
+      "hex": "#C08A5C",
+      "keywords": [
+        "olive",
+        "warm medium"
+      ]
+    },
+    {
+      "id": "dusky",
+      "label": "Dusky",
+      "hex": "#8B5A3C",
+      "keywords": [
+        "dusky",
+        "deep",
+        "tan",
+        "brown"
+      ]
+    },
+    {
+      "id": "deep",
+      "label": "Deep",
+      "hex": "#5D3A2A",
+      "keywords": [
+        "deep",
+        "dark",
+        "rich"
+      ]
+    }
+  ],
+  "faceShapes": [
+    {
+      "id": "oval",
+      "label": "Oval",
+      "emoji": "🥚",
+      "keywords": [
+        "oval"
+      ]
+    },
+    {
+      "id": "round",
+      "label": "Round",
+      "emoji": "🔵",
+      "keywords": [
+        "round"
+      ]
+    },
+    {
+      "id": "heart",
+      "label": "Heart",
+      "emoji": "💗",
+      "keywords": [
+        "heart",
+        "inverted triangle"
+      ]
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "emoji": "⬛",
+      "keywords": [
+        "square"
+      ]
+    },
+    {
+      "id": "diamond",
+      "label": "Diamond",
+      "emoji": "💎",
+      "keywords": [
+        "diamond"
+      ]
+    },
+    {
+      "id": "long",
+      "label": "Long",
+      "emoji": "📏",
+      "keywords": [
+        "long",
+        "oblong",
+        "rectangular"
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "dewy",
+      "label": "Dewy",
+      "emoji": "💧",
+      "keywords": [
+        "dewy",
+        "glow",
+        "glass",
+        "radiant",
+        "hydrating"
+      ]
+    },
+    {
+      "id": "matte",
+      "label": "Matte",
+      "emoji": "🖤",
+      "keywords": [
+        "matte",
+        "oil control",
+        "shine free",
+        "blotting",
+        "mattifying"
+      ]
+    },
+    {
+      "id": "hd",
+      "label": "HD",
+      "emoji": "📸",
+      "keywords": [
+        "hd",
+        "camera ready",
+        "photography",
+        "no flashback"
+      ]
+    },
+    {
+      "id": "airbrush",
+      "label": "Airbrush",
+      "emoji": "💨",
+      "keywords": [
+        "airbrush",
+        "lightweight",
+        "transfer resistant"
+      ]
+    },
+    {
+      "id": "natural",
+      "label": "Natural",
+      "emoji": "🌿",
+      "keywords": [
+        "natural",
+        "no makeup",
+        "minimalist",
+        "breathable"
+      ]
+    },
+    {
+      "id": "glitter",
+      "label": "Glitter",
+      "emoji": "✨",
+      "keywords": [
+        "glitter",
+        "shimmer",
+        "sparkle",
+        "stage"
+      ]
+    },
+    {
+      "id": "waterproof",
+      "label": "Waterproof",
+      "emoji": "🌧️",
+      "keywords": [
+        "waterproof",
+        "sweat proof",
+        "monsoon",
+        "pool",
+        "water resistant"
+      ]
+    }
+  ],
+  "coverages": [
+    {
+      "id": "light",
+      "label": "Light",
+      "emoji": "🤍",
+      "keywords": [
+        "light coverage",
+        "sheer",
+        "tint",
+        "cc cream",
+        "tinted"
+      ]
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "emoji": "🎨",
+      "keywords": [
+        "medium coverage",
+        "natural coverage",
+        "skin tint"
+      ]
+    },
+    {
+      "id": "full",
+      "label": "Full",
+      "emoji": "🎭",
+      "keywords": [
+        "full coverage",
+        "hd foundation",
+        "flawless",
+        "airbrush"
+      ]
+    }
+  ],
+  "vibes": [
+    {
+      "id": "natural",
+      "label": "Natural",
+      "emoji": "🌸",
+      "keywords": [
+        "natural",
+        "minimalist",
+        "no makeup",
+        "soft"
+      ]
+    },
+    {
+      "id": "minimal",
+      "label": "Minimal",
+      "emoji": "🤍",
+      "keywords": [
+        "minimal",
+        "quick",
+        "light",
+        "fresh"
+      ]
+    },
+    {
+      "id": "elegant",
+      "label": "Elegant",
+      "emoji": "💎",
+      "keywords": [
+        "elegant",
+        "classic",
+        "sophisticated",
+        "timeless"
+      ]
+    },
+    {
+      "id": "glam",
+      "label": "Glam",
+      "emoji": "💫",
+      "keywords": [
+        "glam",
+        "glamorous",
+        "bold eyes",
+        "evening"
+      ]
+    },
+    {
+      "id": "bold",
+      "label": "Bold",
+      "emoji": "🔥",
+      "keywords": [
+        "bold",
+        "dramatic",
+        "statement",
+        "graphic"
+      ]
+    },
+    {
+      "id": "traditional",
+      "label": "Traditional",
+      "emoji": "🥻",
+      "keywords": [
+        "traditional",
+        "ethnic",
+        "bridal",
+        "saree",
+        "lehenga"
+      ]
+    }
+  ],
+  "durations": [
+    {
+      "id": "few-hours",
+      "label": "Few hours",
+      "emoji": "⏱️",
+      "keywords": [
+        "quick",
+        "30 minutes",
+        "45 minutes",
+        "1 hour",
+        "daytime"
+      ]
+    },
+    {
+      "id": "all-day",
+      "label": "All day",
+      "emoji": "☀️",
+      "keywords": [
+        "all day",
+        "8 hours",
+        "10 hours",
+        "daytime"
+      ]
+    },
+    {
+      "id": "extended",
+      "label": "Extended (12h+)",
+      "emoji": "🌙",
+      "keywords": [
+        "12 hour",
+        "long lasting",
+        "transfer proof",
+        "waterproof"
+      ]
+    },
+    {
+      "id": "multi-day",
+      "label": "Multi-day event",
+      "emoji": "🎊",
+      "keywords": [
+        "multi",
+        "wedding",
+        "package",
+        "trial",
+        "multiple sessions"
+      ]
+    }
+  ],
+  "budgets": [
+    {
+      "id": "budget",
+      "label": "Budget (<₹1.5K)",
+      "emoji": "💰",
+      "keywords": [
+        "basic",
+        "quick",
+        "simple",
+        "affordable",
+        "touchup"
+      ]
+    },
+    {
+      "id": "mid",
+      "label": "Mid (₹1.5K–3K)",
+      "emoji": "💳",
+      "keywords": [
+        "party",
+        "birthday",
+        "hd",
+        "natural"
+      ]
+    },
+    {
+      "id": "premium",
+      "label": "Premium (₹3K–6K)",
+      "emoji": "💎",
+      "keywords": [
+        "reception",
+        "engagement",
+        "hd bridal",
+        "airbrush"
+      ]
+    },
+    {
+      "id": "luxury",
+      "label": "Luxury (₹6K+)",
+      "emoji": "👑",
+      "keywords": [
+        "bridal package",
+        "luxury",
+        "premium",
+        "complete",
+        "airbrush bridal"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "bridal-makeup",
+      "label": "Bridal Makeup",
+      "description": "Wedding day and pre-wedding bridal looks.",
+      "keywords": [
+        "bridal makeup",
+        "bridal"
+      ]
+    },
+    {
+      "id": "special-occassions",
+      "label": "Special Occassions",
+      "description": "Reception, engagement, mehendi, sangeet, haldi.",
+      "keywords": [
+        "special occasion",
+        "reception",
+        "engagement",
+        "mehendi",
+        "sangeet",
+        "haldi"
+      ]
+    },
+    {
+      "id": "quick-makeup",
+      "label": "Quick Makeup",
+      "description": "Fast party-ready looks for college and casual events.",
+      "keywords": [
+        "quick",
+        "party",
+        "basic",
+        "soft glam",
+        "natural"
+      ]
+    },
+    {
+      "id": "camera-ready-makeup",
+      "label": "Camera Ready Makeup",
+      "description": "HD, glass-skin, matte HD and photoshoot looks.",
+      "keywords": [
+        "camera ready",
+        "hd",
+        "glass skin",
+        "matte hd",
+        "waterproof"
+      ]
+    },
+    {
+      "id": "bridal-packages",
+      "label": "Bridal Packages",
+      "description": "Multi-session bridal preparation packages.",
+      "keywords": [
+        "bridal package",
+        "package",
+        "trial",
+        "pre-bridal"
+      ]
+    }
+  ],
+  "scoring": {
+    "occasion": 12,
+    "skinTone": 5,
+    "faceShape": 4,
+    "finish": 10,
+    "coverage": 7,
+    "vibe": 9,
+    "duration": 6,
+    "budget": 6,
+    "category": 8,
+    "bestSeller": 5,
+    "trending": 4,
+    "homepage": 3,
+    "popular": 2,
+    "rating": 3,
+    "reviewCount": 2,
+    "bookingCount": 2
+  },
+  "recommendation": {
+    "minimumScore": 10,
+    "maximumResults": 3,
+    "excludeServiceSlugs": []
+  },
+  "aiAnalysis": {
+    "enabled": true,
+    "endpoint": "/api/ai-makeup-analysis",
+    "maxFileSizeMB": 8,
+    "acceptedTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "maxRecommendations": 3,
+    "disclaimer": "AI suggestions are for style discovery only. Your final makeup look is always your choice. Photo analysis uses MediaPipe in your browser and sends the selfie to Google Gemini for recommendations.",
+    "requiresConsent": true,
+    "consentText": "To continue, your selfie will be sent to Google Gemini for AI makeup recommendations. Derived face-analysis data will also be sent to our server. We do not intentionally store your selfie in our Supabase analysis log. Continue?",
+    "clientVision": {
+      "enabled": true,
+      "required": true,
+      "provider": "MediaPipe Face Landmarker",
+      "sendRawLandmarks": false,
+      "sendDerivedMetrics": true
+    },
+    "privacy": {
+      "photoSentToGemini": true,
+      "rawPhotoStoredInSupabase": false,
+      "consentRequiredBeforeUpload": true
+    }
+  }
+}

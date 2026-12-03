@@ -3,7 +3,7 @@
 
 import { useState, useRef, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, TrendingUp, ChevronLeft, ChevronRight, MapPin, Phone } from 'lucide-react';
 
 import { Service } from '../../types/service';
 import { useBooking } from '../../context/BookingContext';
@@ -12,13 +12,16 @@ import ServiceCard from '../../components/ServiceCard';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { useAutoScroll } from '../../hooks/useAutoScroll';
 import { SCROLL_STYLE } from '../../constants/ui';
-import { getServiceUrl } from '../../utils/serviceUrl';
+import { getServiceUrl } from '@/lib/utils/serviceUrl';
+
+/* ── Modals (dynamic) ──────────────────────────────────────────────────── */
 
 const ServiceDetailModal = dynamic(() => import('../../components/ServiceDetailModal'), { ssr: false });
-const BeautyQuiz = dynamic(() => import('../../components/BeautyQuiz'), { ssr: false });
-const SkinAnalysis = dynamic(() => import('../../components/SkinAnalysis'), { ssr: false });
-const TestimonialCard = dynamic(() => import('../../components/TestimonialCard'));
-const BookingFlow = dynamic(() => import('../../components/booking/BookingFlow'), { ssr: false });
+const MakeupLookStudio   = dynamic(() => import('../../components/makeup/MakeupLookStudio'), { ssr: false });
+const MakeupStyleQuiz    = dynamic(() => import('../../components/makeup/MakeupStyleQuiz'),  { ssr: false });
+const MakeupAnalysis     = dynamic(() => import('../../components/MakeupAnalysis'),          { ssr: false });
+const TestimonialCard    = dynamic(() => import('../../components/TestimonialCard'));
+const BookingFlow        = dynamic(() => import('../../components/booking/BookingFlow'), { ssr: false });
 
 interface ClientMakeupPageProps {
   allServices: Service[];
@@ -37,7 +40,7 @@ const formatCompact = (n: number): string => {
 };
 
 // Subcategories preserved with original metadata strings intact
-const MAKEUP_SUBCATEGORIES = [    
+const MAKEUP_SUBCATEGORIES = [
   {
     id: 'bridal-makeup',
     title: 'Bridal Makeup',
@@ -45,8 +48,8 @@ const MAKEUP_SUBCATEGORIES = [
     image: '/images/makeup/complete_bridal_package.webp',
     icon: '👰',
     color: 'from-pink-500 to-rose-600',
-    targetCategory: 'Bridal Makeup'
-  },    
+    targetCategory: 'Bridal Makeup',
+  },
   {
     id: 'special-occassions',
     title: 'Special Occasions',
@@ -54,7 +57,7 @@ const MAKEUP_SUBCATEGORIES = [
     image: '/images/makeup/bridal_HDLook.webp',
     icon: '💍',
     color: 'from-purple-500 to-pink-600',
-    targetCategory: 'Special Occassions'
+    targetCategory: 'Special Occassions',
   },
   {
     id: 'quick-makeup',
@@ -63,7 +66,7 @@ const MAKEUP_SUBCATEGORIES = [
     image: '/images/makeup/reception_airbrush.webp',
     icon: '✨',
     color: 'from-amber-500 to-red-600',
-    targetCategory: 'Quick Makeup'
+    targetCategory: 'Quick Makeup',
   },
   {
     id: 'camera-ready-makeup',
@@ -72,7 +75,7 @@ const MAKEUP_SUBCATEGORIES = [
     image: '/images/makeup/hd_makeup.webp',
     icon: '📸',
     color: 'from-blue-500 to-cyan-600',
-    targetCategory: 'Camera Ready Makeup'
+    targetCategory: 'Camera Ready Makeup',
   },
   {
     id: 'bridal-packages',
@@ -81,8 +84,8 @@ const MAKEUP_SUBCATEGORIES = [
     image: '/images/makeup/classic_bridal.webp',
     icon: '💎',
     color: 'from-rose-500 to-pink-600',
-    targetCategory: 'Bridal Packages'
-  }
+    targetCategory: 'Bridal Packages',
+  },
 ] as const;
 
 export default function ClientMakeupPage({
@@ -94,10 +97,13 @@ export default function ClientMakeupPage({
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [showServiceDetail, setShowServiceDetail] = useState(false);
-  const [showBeautyQuiz, setShowBeautyQuiz] = useState(false);
-  const [showSkinAnalysis, setShowSkinAnalysis] = useState(false);
   const [bookingStep, setBookingStep] = useState<'browsing' | 'booking'>('browsing');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+
+  /* NEW: Makeup discovery tools */
+  const [showMakeupLookStudio, setShowMakeupLookStudio] = useState(false);
+  const [showMakeupStyleQuiz, setShowMakeupStyleQuiz] = useState(false);
+  const [showMakeupAnalysis, setShowMakeupAnalysis] = useState(false);
 
   const scrollRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const trendingScrollRef = useRef<HTMLDivElement>(null);
@@ -130,6 +136,32 @@ export default function ClientMakeupPage({
     const scrollAmount = isMobile ? 220 : 320;
     el.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: 'smooth' });
   };
+
+  /* ── Handlers for the discovery-tool "Book" buttons ──────────────────── */
+
+  const handleBookFromStudio = useCallback(
+    (service: Service) => {
+      addToCart(service);
+      setShowMakeupLookStudio(false);
+    },
+    [addToCart],
+  );
+
+  const handleBookFromQuiz = useCallback(
+    (service: Service) => {
+      addToCart(service);
+      setShowMakeupStyleQuiz(false);
+    },
+    [addToCart],
+  );
+
+  const handleBookFromAnalysis = useCallback(
+    (service: Service) => {
+      addToCart(service);
+      setShowMakeupAnalysis(false);
+    },
+    [addToCart],
+  );
 
   if (bookingStep === 'booking') {
     return <BookingFlow onBack={() => setBookingStep('browsing')} />;
@@ -192,8 +224,125 @@ export default function ClientMakeupPage({
                 <ArrowRight className="w-4 h-4 text-rose-600 mt-1.5 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-pink-100 shadow-sm">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-4 h-4 text-pink-600" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-gray-700 text-sm truncate">Visit Us</p>
+                    <p className="text-xs text-gray-500 truncate">
+                      Near Bhootnath Metro Station, Patna
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Kritika+Ladies+Beauty+Parlour+Patna"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pink-600 text-sm font-medium hover:underline whitespace-nowrap ml-2"
+                  aria-label="Get directions to Kritika Ladies Beauty Parlour"
+                >
+                  Directions →
+                </a>
+              </div>
+
+              <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-pink-100 shadow-sm">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-4 h-4 text-pink-600" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-gray-700 text-sm truncate">Call Us</p>
+                    <a
+                      href="tel:+919650461390"
+                      className="text-xs text-gray-500 hover:text-pink-600"
+                    >
+                      +91-9650461390
+                    </a>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end text-right">
+                  <p className="text-xs text-gray-500">Mon–Sun: 9AM–9PM</p>
+                  {/* <p className="text-xs text-gray-500">Sat–Sun: 9AM–9PM</p> */}
+                </div>
+              </div>
+            </div>
           </section>
         )}
+
+        {/* ── DISCOVERY TOOLS (3-card layout, matches nails/hair/skin) ──────── */}
+        <section className="mb-8" aria-labelledby="makeup-look-heading">
+          <div className="mb-4 text-center">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-3 py-1 text-xs font-bold text-rose-600 shadow-sm">
+              ✨ Personalised Makeup Styling
+            </div>
+            <h2 id="makeup-look-heading" className="text-xl font-bold text-gray-900">
+              Find Your Perfect Makeup Look
+            </h2>
+            <p className="mx-auto mt-1 max-w-xl text-xs leading-relaxed text-gray-500">
+              Pick your occasion, take the quiz, or upload a selfie. We&apos;ll match you with real services from our catalogue.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {/* OCCASION WHEEL */}
+            <button
+              type="button"
+              onClick={() => setShowMakeupLookStudio(true)}
+              className="group rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 via-white to-pink-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-lg active:scale-[0.98]"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 via-pink-500 to-purple-400 text-2xl shadow-md transition-transform group-hover:scale-110">
+                💄
+              </div>
+              <h3 className="text-sm font-bold text-rose-800">Occasion Wheel</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                Start with the event and build your complete makeup look.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-600">
+                Explore Occasions <ArrowRight className="h-3 w-3" />
+              </span>
+            </button>
+
+            {/* STYLE QUIZ */}
+            <button
+              type="button"
+              onClick={() => setShowMakeupStyleQuiz(true)}
+              className="group rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 via-white to-rose-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-lg active:scale-[0.98]"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-rose-500 text-2xl shadow-md transition-transform group-hover:scale-110">
+                💋
+              </div>
+              <h3 className="text-sm font-bold text-pink-800">Makeup Style Quiz</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                5 quick questions — get a look matched to your event and vibe.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-pink-200 bg-white px-3 py-1.5 text-xs font-semibold text-pink-600">
+                Start Quiz <ArrowRight className="h-3 w-3" />
+              </span>
+            </button>
+
+            {/* AI ANALYSIS */}
+            <button
+              type="button"
+              onClick={() => setShowMakeupAnalysis(true)}
+              className="group rounded-2xl border-2 border-fuchsia-200 bg-gradient-to-br from-fuchsia-50 via-white to-purple-50 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-fuchsia-300 hover:shadow-lg active:scale-[0.98]"
+            >
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 text-2xl shadow-md transition-transform group-hover:scale-110">
+                ✨
+              </div>
+              <h3 className="text-sm font-bold text-fuchsia-800">AI Makeup Analysis</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                Upload a selfie for real AI-powered skin tone &amp; look analysis.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full border border-fuchsia-200 bg-white px-3 py-1.5 text-xs font-semibold text-fuchsia-600">
+                Analyse My Look <ArrowRight className="h-3 w-3" />
+              </span>
+            </button>
+          </div>
+        </section>
 
         {/* ── HORIZONTAL SECTIONS FOR EACH SUBCATEGORY ──────────────────────── */}
         <div id="makeup-services-start">
@@ -251,30 +400,7 @@ export default function ClientMakeupPage({
           })}
         </div>
 
-        {/* ── DISCOVERY TOOLS ─────────────────────────────────────────────── */}
-        <section className="mb-8" aria-label="Makeup consultation tools">
-          <h2 className="text-lg font-bold text-gray-800 mb-3 text-center">💄 Find Your Perfect Look</h2>
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              onClick={() => setShowBeautyQuiz(true)}
-              className="bg-gradient-to-br from-rose-50 to-pink-100 p-4 rounded-xl hover:shadow-lg transition-all flex flex-col items-center text-center border-2 border-rose-200 active:scale-[0.98]"
-            >
-              <span className="text-3xl mb-2" role="img" aria-label="Quiz">💋</span>
-              <h3 className="font-bold text-rose-800 text-sm">Makeup Style Quiz</h3>
-              <p className="text-xs text-gray-600 mt-1">Find your bridal/party look!</p>
-              <span className="mt-3 bg-white text-rose-600 font-semibold py-1.5 px-3 rounded-full text-xs border border-rose-300">Start Quiz</span>
-            </button>
-            <button
-              onClick={() => setShowSkinAnalysis(true)}
-              className="bg-gradient-to-br from-pink-50 to-rose-100 p-4 rounded-xl hover:shadow-lg transition-all flex flex-col items-center text-center border-2 border-pink-200 active:scale-[0.98]"
-            >
-              <span className="text-3xl mb-2" role="img" aria-label="Try-on">🎨</span>
-              <h3 className="font-bold text-rose-800 text-sm">Virtual Try‑On</h3>
-              <p className="text-xs text-gray-600 mt-1">Preview makeup styles</p>
-              <span className="mt-3 bg-white text-rose-600 font-semibold py-1.5 px-3 rounded-full text-xs border border-rose-300">Try Now</span>
-            </button>
-          </div>
-        </section>
+        
 
         {/* ── WHY CHOOSE US ─────────────────────────────────────────────────── */}
         <section className="bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-2xl p-6 mb-6 border border-rose-200">
@@ -311,10 +437,11 @@ export default function ClientMakeupPage({
           </div>
 
           <div className="mt-6 text-center">
-            <div className="inline-flex items-center gap-2 bg-white text-rose-600 font-bold text-sm px-4 py-2 rounded-full border border-rose-200 shadow-sm">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <span>Open Now</span>
-              <span className="text-gray-600 font-normal">9:00 AM – 8:00 PM</span>
+            <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-white text-green-600 font-bold text-sm px-4 py-2 rounded-full border border-green-200 shadow-sm">
+              <span>Open Hours</span>
+              <span className="text-gray-600 font-normal">
+                All Day 9:00 AM – 9:00 PM
+              </span>
             </div>
           </div>
         </section>
@@ -348,19 +475,42 @@ export default function ClientMakeupPage({
         </section>
       </main>
 
-      {/* Modals */}
+      {/* ── MODALS ───────────────────────────────────────────────────────────── */}
+
       {selectedService && showServiceDetail && (
         <ServiceDetailModal
           service={selectedService}
           isOpen={showServiceDetail}
           onClose={() => setShowServiceDetail(false)}
-          onAddToCart={s => addToCart(s)}
+          onAddToCart={(service: Service) => addToCart(service)}
           activeFaq={activeFaq}
           setActiveFaq={setActiveFaq}
         />
       )}
-      {showBeautyQuiz && <BeautyQuiz onClose={() => setShowBeautyQuiz(false)} />}
-      {showSkinAnalysis && <SkinAnalysis onClose={() => setShowSkinAnalysis(false)} />}
+
+      {showMakeupLookStudio && (
+        <MakeupLookStudio
+          services={allServices}
+          onClose={() => setShowMakeupLookStudio(false)}
+          onBookService={handleBookFromStudio}
+        />
+      )}
+
+      {showMakeupStyleQuiz && (
+        <MakeupStyleQuiz
+          services={allServices}
+          onClose={() => setShowMakeupStyleQuiz(false)}
+          onBookService={handleBookFromQuiz}
+        />
+      )}
+
+      {showMakeupAnalysis && (
+        <MakeupAnalysis
+          services={allServices}
+          onClose={() => setShowMakeupAnalysis(false)}
+          onBookService={handleBookFromAnalysis}
+        />
+      )}
     </div>
   );
 }

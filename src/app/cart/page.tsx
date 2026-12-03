@@ -83,7 +83,7 @@ const CartScreen: React.FC = () => {
                       <p className="mt-1 text-sm text-gray-500">
                         {item.category && `${item.category} • `}{item.duration || item.duration_minutes} mins
                       </p>
-                      {item.originalPrice && item.originalPrice > item.price && (
+                      {item.originalPrice && item.originalPrice > (item.price ?? 0) && (
                         <p className="mt-1 text-sm text-gray-500 line-through">
                           ₹{(item.originalPrice * item.quantity).toFixed(0)}
                         </p>
@@ -160,7 +160,7 @@ const CartScreen: React.FC = () => {
           <div className="mt-6 flex justify-center text-sm text-center text-gray-500">
             <p>
               or{' '}
-              <Link href="/services" className="text-pink-600 font-medium hover:text-pink-500">
+              <Link href="/" className="text-pink-600 font-medium hover:text-pink-500">
                 Continue Shopping<span aria-hidden="true"> &rarr;</span>
               </Link>
             </p>

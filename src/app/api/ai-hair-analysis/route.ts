@@ -1,20 +1,17 @@
+// src/app/api/ai-hair-analysis/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { checkAIRateLimit } from '@/lib/ai-rate-limit';
-
+import {
+  getIds,
+  getValidId,
+  isValidString,
+  parseImageUpload,
+  pickValidId,
+  runGeminiAnalysis,
+} from '@/lib/gemini-analysis';
 import hairLookConfig from '../../../../public/hair_look_config.json';
 
 export const runtime = 'nodejs';
-
-const MAX_FILE_SIZE =
-  hairLookConfig.aiAnalysis.maxFileSizeMB * 1024 * 1024;
-
-const ALLOWED_TYPES = hairLookConfig.aiAnalysis.acceptedTypes;
-
-const MODEL_CANDIDATES = [
-  process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-  'gemini-2.0-flash',
-  'gemini-2.0-flash-lite',
-].filter(Boolean) as string[];
 
 type HairLookPreferences = {
   colourId: string;
@@ -28,7 +25,7 @@ type HairLookPreferences = {
 };
 
 type AIAnalysisResult = {
-  preferences: Partial<HairLookPreferences>;
+  preferences: HairLookPreferences;   // now ALWAYS complete
   analysis: {
     hairLength?: string;
     hairTexture?: string;
@@ -40,18 +37,23 @@ type AIAnalysisResult = {
   };
 };
 
-function isValidString(value: unknown): value is string {
-  return typeof value === 'string' && value.length > 0;
-}
+/* -------------------------------------------------------------------------- */
+/* Defaults used to fill missing preference fields.                           */
+/* These MUST exist as valid IDs inside hair_look_config.json.                */
+/* pickValidId() validates them at runtime, so a config rename will silently  */
+/* fall back to the first available ID instead of breaking.                   */
+/* -------------------------------------------------------------------------- */
 
-function getValidId(value: unknown, validIds: readonly string[]): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  return validIds.includes(value) ? value : undefined;
-}
-
-function getIds(collection: readonly { id: string }[]): string[] {
-  return collection.map(item => item.id);
-}
+const PREFERENCE_DEFAULTS: HairLookPreferences = {
+  colourId: 'chocolate-brown',
+  occasionId: 'everyday',
+  outfitId: 'casual',
+  vibeId: 'classic',
+  lengthId: 'medium',
+  finishId: 'natural',
+  shapeId: 'layers',
+  harmonyId: 'global',
+};
 
 function cleanPreferences(raw: Record<string, unknown>): Partial<HairLookPreferences> {
   const preferences: Partial<HairLookPreferences> = {};
@@ -77,39 +79,199 @@ function cleanPreferences(raw: Record<string, unknown>): Partial<HairLookPrefere
   return preferences;
 }
 
+/**
+ * FIX: guarantees that EVERY preference field is present. Missing fields
+ * are filled with validated defaults, so the frontend's type guard always
+ * passes and `getRecommendedServices` runs.
+ */
+function ensureCompletePreferences(
+  partial: Partial<HairLookPreferences>,
+): HairLookPreferences {
+  return {
+    colourId:
+      partial.colourId ??
+      pickValidId(PREFERENCE_DEFAULTS.colourId, hairLookConfig.colours),
+    occasionId:
+      partial.occasionId ??
+      pickValidId(PREFERENCE_DEFAULTS.occasionId, hairLookConfig.occasions),
+    outfitId:
+      partial.outfitId ??
+      pickValidId(PREFERENCE_DEFAULTS.outfitId, hairLookConfig.outfits),
+    vibeId:
+      partial.vibeId ??
+      pickValidId(PREFERENCE_DEFAULTS.vibeId, hairLookConfig.vibes),
+    lengthId:
+      partial.lengthId ??
+      pickValidId(PREFERENCE_DEFAULTS.lengthId, hairLookConfig.lengths),
+    finishId:
+      partial.finishId ??
+      pickValidId(PREFERENCE_DEFAULTS.finishId, hairLookConfig.finishes),
+    shapeId:
+      partial.shapeId ??
+      pickValidId(PREFERENCE_DEFAULTS.shapeId, hairLookConfig.shapes),
+    harmonyId:
+      partial.harmonyId ??
+      pickValidId(PREFERENCE_DEFAULTS.harmonyId, hairLookConfig.harmonies),
+  };
+}
+
+/**
+ * Derive suggestedColours + suggestedStyles from preferences when the AI
+ * returns empty arrays.
+ */
+function buildSuggestionsFromPreferences(
+  preferences: HairLookPreferences,
+): { suggestedColours: string[]; suggestedStyles: string[] } {
+  const colours: string[] = [];
+  const styles: string[] = [];
+
+  const primary = hairLookConfig.colours.find(c => c.id === preferences.colourId);
+  if (primary) {
+    colours.push(primary.name);
+
+    const familyMap = hairLookConfig.colourHarmonyFamilies as Record<string, string[]>;
+    const relatedFamilies = familyMap[primary.family] || [];
+    for (const fam of relatedFamilies) {
+      if (colours.length >= 3) break;
+      const alt = hairLookConfig.colours.find(
+        c => c.family === fam && c.id !== primary.id && !colours.includes(c.name),
+      );
+      if (alt) colours.push(alt.name);
+    }
+  }
+
+  if (colours.length === 0) {
+    colours.push('Chocolate Brown', 'Caramel', 'Honey Blonde');
+  }
+
+  const f = hairLookConfig.finishes.find(x => x.id === preferences.finishId);
+  if (f) styles.push(`${f.label} finish`);
+
+  const s = hairLookConfig.shapes.find(x => x.id === preferences.shapeId);
+  if (s) styles.push(`${s.label} cut`);
+
+  const v = hairLookConfig.vibes.find(x => x.id === preferences.vibeId);
+  if (v) styles.push(`${v.label} look`);
+
+  const h = hairLookConfig.harmonies.find(x => x.id === preferences.harmonyId);
+  if (h) styles.push(h.label);
+
+  if (styles.length === 0) {
+    styles.push('Layered Cut', 'Soft Waves', 'Glossy Finish');
+  }
+
+  return {
+    suggestedColours: colours.slice(0, 4),
+    suggestedStyles: styles.slice(0, 4),
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Prompt builder                                                             */
+/* -------------------------------------------------------------------------- */
+
 function buildAnalysisPrompt(): string {
-  const colours   = hairLookConfig.colours  .map(c => `${c.id}: ${c.name}`).join(', ');
-  const occasions = hairLookConfig.occasions.map(o => `${o.id}: ${o.label}`).join(', ');
-  const outfits   = hairLookConfig.outfits  .map(o => `${o.id}: ${o.label}`).join(', ');
-  const vibes     = hairLookConfig.vibes    .map(v => `${v.id}: ${v.label}`).join(', ');
-  const lengths   = hairLookConfig.lengths  .map(l => `${l.id}: ${l.label}`).join(', ');
-  const finishes  = hairLookConfig.finishes .map(f => `${f.id}: ${f.label}`).join(', ');
-  const shapes    = hairLookConfig.shapes   .map(s => `${s.id}: ${s.label}`).join(', ');
-  const harmonies = hairLookConfig.harmonies.map(h => `${h.id}: ${h.label}`).join(', ');
+  const colours = hairLookConfig.colours
+    .map(
+      (c: any) =>
+        `- ${c.id}: ${c.name} (family: ${c.family}; ` +
+        `keywords: ${(c.keywords || []).join(', ') || 'none'}; ` +
+        `note: ${c.description || ''})`,
+    )
+    .join('\n');
+
+  const occasions = hairLookConfig.occasions
+    .map((o: any) => `- ${o.id}: ${o.label} (keywords: ${(o.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
+
+  const outfits = hairLookConfig.outfits
+    .map((o: any) => `- ${o.id}: ${o.label} (keywords: ${(o.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
+
+  const vibes = hairLookConfig.vibes
+    .map((v: any) => `- ${v.id}: ${v.label} (keywords: ${(v.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
+
+  const lengths = hairLookConfig.lengths
+    .map((l: any) => `- ${l.id}: ${l.label} (keywords: ${(l.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
+
+  const finishes = hairLookConfig.finishes
+    .map((f: any) => `- ${f.id}: ${f.label} (keywords: ${(f.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
+
+  const shapes = hairLookConfig.shapes
+    .map((s: any) => `- ${s.id}: ${s.label} (keywords: ${(s.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
+
+  const harmonies = hairLookConfig.harmonies
+    .map((h: any) => `- ${h.id}: ${h.label} — ${h.description || ''}`)
+    .join('\n');
 
   return `
 You are a hair-style recommendation assistant for a beauty salon.
 
 Your task is STYLE DISCOVERY ONLY.
 
-Analyse the visible hair appearance in the uploaded photograph and suggest
-aesthetic hair styling preferences.
+Analyse the visible hair appearance in the uploaded photograph.
 
-Do NOT diagnose:
-- hair loss
-- scalp diseases
-- infections
-- medical conditions
-- nutritional deficiencies
-- skin conditions
-- health problems
-
+Do NOT diagnose hair loss, scalp diseases, or medical conditions.
 Do NOT make medical claims.
 
-If the photograph is unclear, make conservative style suggestions.
+====================================================================
+NON-HAIR PHOTO HANDLING
+====================================================================
+If the photograph does NOT clearly show hair, return:
 
-IMPORTANT:
-You MUST choose IDs only from the controlled lists below.
+{
+  "preferences": {},
+  "analysis": { "confidence": 0 }
+}
+
+and nothing else. Do not guess.
+
+====================================================================
+REQUIRED OUTPUT FIELDS (always populate)
+====================================================================
+
+The following fields are REQUIRED even when confidence is low, because
+they are SUGGESTIONS the user expects to see:
+
+  - "analysis.suggestedColours"  →  2–4 human-readable colour names
+  - "analysis.suggestedStyles"   →  2–4 human-readable style names
+
+These are DIFFERENT from "preferences":
+  - preferences describe what is CURRENTLY visible (be conservative)
+  - suggestedColours / suggestedStyles describe what COULD suit them
+    (be helpful — always offer 2+ items even if unsure)
+
+====================================================================
+HOW TO INFER EACH FIELD
+====================================================================
+
+Directly visible in the photo — infer with HIGH confidence:
+  - hairLength      (short / medium / long)
+  - hairTexture     (straight / wavy / curly / coily — visual only)
+  - currentStyle    (short positive description)
+  - finishId        (straight, glossy, curly, wavy, voluminous, natural)
+  - suggestedFinish (human-readable match)
+  - lengthId, shapeId (match the visible state)
+
+Reasonable style inference — infer with MEDIUM confidence:
+  - colourId        (a colour that suits visible skin and hair tone)
+  - vibeId          (based on the current style)
+
+If you can infer ANY of the following, include them; otherwise OMIT:
+  - occasionId
+  - outfitId
+  - harmonyId
+
+The server will fill any omitted field with a safe default — you do NOT
+need to invent values just to make the object complete.
+
+====================================================================
+CONTROLLED LISTS — CHOOSE IDs ONLY FROM THESE
+====================================================================
 
 COLOURS:
 ${colours}
@@ -135,9 +297,9 @@ ${shapes}
 COLOUR TECHNIQUES (harmonies):
 ${harmonies}
 
-Return ONLY valid JSON.
-
-The JSON must have this structure:
+====================================================================
+OUTPUT FORMAT (return ONLY valid JSON)
+====================================================================
 
 {
   "preferences": {
@@ -162,50 +324,22 @@ The JSON must have this structure:
 }
 
 Rules:
-1. Never invent an ID.
-2. If something cannot reasonably be inferred, omit that preference.
-3. confidence must be a number from 0 to 100.
-4. suggestedColours should contain human-readable colour names.
-5. suggestedStyles should contain human-readable style names.
-6. Keep currentStyle short and positive.
-7. Do not mention medical conditions.
-8. Do not recommend a salon service directly.
-9. The application will match the resulting preferences against its own service catalogue.
+1.  Never invent an ID — use the controlled lists above.
+2.  Omit any PREFERENCE you cannot infer (server fills defaults).
+3.  NEVER omit "suggestedColours" or "suggestedStyles".
+4.  confidence: 0–100. Use 0 only for non-hair photos.
+5.  suggestedColours: 2–4 human-readable colour names.
+6.  suggestedStyles: 2–4 human-readable style names.
+7.  currentStyle: short, positive, non-medical.
+8.  Do not mention medical conditions or treatments.
+9.  Do not recommend a specific service or price.
+10. Do not wrap output in markdown fences.
 `;
 }
 
-function extractJson(text: string): Record<string, unknown> {
-  const cleaned = text
-    .trim()
-    .replace(/^```json/i, '')
-    .replace(/^```/i, '')
-    .replace(/```$/i, '')
-    .trim();
-
-  try {
-    return JSON.parse(cleaned);
-  } catch {
-    const start = cleaned.indexOf('{');
-    const end = cleaned.lastIndexOf('}');
-    if (start >= 0 && end > start) {
-      return JSON.parse(cleaned.slice(start, end + 1));
-    }
-    throw new Error('AI returned invalid JSON.');
-  }
-}
-
-function extractResponseText(data: any): string {
-  const parts = data?.candidates?.[0]?.content?.parts;
-  if (Array.isArray(parts)) {
-    const text = parts
-      .map((p: any) => (typeof p?.text === 'string' ? p.text : ''))
-      .join('')
-      .trim();
-    if (text) return text;
-  }
-  if (typeof data?.text === 'string') return data.text;
-  return '';
-}
+/* -------------------------------------------------------------------------- */
+/* Cleaning                                                                   */
+/* -------------------------------------------------------------------------- */
 
 function cleanAnalysis(raw: Record<string, unknown>) {
   const result: {
@@ -241,153 +375,74 @@ function cleanAnalysis(raw: Record<string, unknown>) {
   return result;
 }
 
-async function callGemini(
-  model: string,
-  apiKey: string,
-  mimeType: string,
-  base64: string,
-): Promise<any> {
-  const url =
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-
-  const payload = {
-    contents: [
-      {
-        role: 'user',
-        parts: [
-          { text: buildAnalysisPrompt() },
-          { inline_data: { mime_type: mimeType, data: base64 } },
-        ],
-      },
-    ],
-    generationConfig: {
-      responseMimeType: 'application/json',
-      temperature: 0.4,
-      maxOutputTokens: 800,
-    },
-    safetySettings: [
-      { category: 'HARM_CATEGORY_HARASSMENT',        threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_HATE_SPEECH',       threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
-    ],
-  };
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
-    },
-    body: JSON.stringify(payload),
-  });
-
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const reason = data?.error?.message || response.statusText;
-    throw new Error(`Gemini ${model} ${response.status}: ${reason}`);
-  }
-
-  if (data?.promptFeedback?.blockReason) {
-    throw new Error(`Gemini blocked prompt: ${data.promptFeedback.blockReason}`);
-  }
-
-  return data;
-}
+/* -------------------------------------------------------------------------- */
+/* Route handler                                                              */
+/* -------------------------------------------------------------------------- */
 
 export async function POST(request: NextRequest) {
   try {
     const rateLimit = checkAIRateLimit(request);
     if (!rateLimit.allowed) return rateLimit.response!;
 
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
-
     const formData = await request.formData();
-    const image = formData.get('image');
+    const upload = await parseImageUpload(formData, hairLookConfig.aiAnalysis, 'Please upload a hair photo.');
+    if (!upload.ok) return upload.response;
 
-    if (!(image instanceof File)) {
-      return NextResponse.json(
-        { success: false, message: 'Please upload a hair photo.' },
-        { status: 400 },
-      );
-    }
-
-    if (!ALLOWED_TYPES.includes(image.type)) {
-      return NextResponse.json(
-        { success: false, message: 'Only JPG, PNG and WebP images are supported.' },
-        { status: 400 },
-      );
-    }
-
-    if (image.size > MAX_FILE_SIZE) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: `Image must be smaller than ${hairLookConfig.aiAnalysis.maxFileSizeMB} MB.`,
-        },
-        { status: 400 },
-      );
-    }
-
-    if (!apiKey) {
-      return NextResponse.json(
-        { success: false, message: 'AI Hair Analysis is temporarily unavailable. Please try again later.' },
-        { status: 503 },
-      );
-    }
-
-    const buffer = Buffer.from(await image.arrayBuffer());
-    const base64 = buffer.toString('base64');
-
-    let geminiData: any = null;
-    let lastError: unknown = null;
-
-    for (const model of MODEL_CANDIDATES) {
-      try {
-        geminiData = await callGemini(model, apiKey, image.type, base64);
-        if (process.env.NODE_ENV !== 'production') {
-          console.log(`[ai-hair-analysis] Gemini responded via ${model}`);
-        }
-        break;
-      } catch (err) {
-        lastError = err;
-        console.error(`[ai-hair-analysis] ${model} failed:`, err);
-      }
-    }
-
-    if (!geminiData) {
-      console.error('[ai-hair-analysis] All Gemini models failed.', lastError);
-      return NextResponse.json(
-        { success: false, message: 'We could not analyse this photo right now. Please try again later.' },
-        { status: 503 },
-      );
-    }
-
-    const outputText = extractResponseText(geminiData);
-
-    if (!outputText) {
-      console.error('[ai-hair-analysis] Empty response from Gemini:',
-        JSON.stringify(geminiData).slice(0, 500));
-      return NextResponse.json(
-        { success: false, message: 'The AI returned no usable analysis. Please try again later.' },
-        { status: 503 },
-      );
-    }
-
-    const parsed = extractJson(outputText);
+    const run = await runGeminiAnalysis({
+      tag: 'ai-hair-analysis',
+      label: 'Hair',
+      prompt: buildAnalysisPrompt(),
+      mimeType: upload.mimeType,
+      base64: upload.base64,
+    });
+    if (!run.ok) return run.response;
+    const parsed = run.parsed;
 
     const rawPreferences = parsed.preferences;
-    const preferences =
-      rawPreferences && typeof rawPreferences === 'object'
-        ? cleanPreferences(rawPreferences as Record<string, unknown>)
-        : {};
-
     const rawAnalysis = parsed.analysis;
+
     const analysis =
       rawAnalysis && typeof rawAnalysis === 'object'
         ? cleanAnalysis(rawAnalysis as Record<string, unknown>)
         : {};
+
+    const looksLikeNonHairPhoto =
+      analysis.confidence === 0 &&
+      !analysis.hairLength &&
+      !analysis.hairTexture &&
+      !analysis.currentStyle &&
+      (!analysis.suggestedColours || analysis.suggestedColours.length === 0) &&
+      (!analysis.suggestedStyles || analysis.suggestedStyles.length === 0);
+
+    if (looksLikeNonHairPhoto) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'We could not see your hair clearly in this photo. Please upload a well-lit photo showing your hair.',
+        },
+        { status: 422 },
+      );
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* FIX: always produce a COMPLETE preferences object                  */
+    /* ---------------------------------------------------------------- */
+
+    const partialPreferences =
+      rawPreferences && typeof rawPreferences === 'object'
+        ? cleanPreferences(rawPreferences as Record<string, unknown>)
+        : {};
+
+    const preferences = ensureCompletePreferences(partialPreferences);
+
+    // Fill missing suggestions from the (now complete) preferences so
+    // the UI always has content even when the AI returns empty arrays.
+    if (!analysis.suggestedColours?.length || !analysis.suggestedStyles?.length) {
+      const derived = buildSuggestionsFromPreferences(preferences);
+      if (!analysis.suggestedColours?.length) analysis.suggestedColours = derived.suggestedColours;
+      if (!analysis.suggestedStyles?.length) analysis.suggestedStyles = derived.suggestedStyles;
+    }
 
     const response: AIAnalysisResult = { preferences, analysis };
 

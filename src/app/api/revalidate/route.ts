@@ -1,5 +1,6 @@
-// app/api/revalidate/route.ts
-// Protected on-demand revalidation for the blog CMS.
+// src/app/api/revalidate/route.ts
+// Manual escape hatch: blog create/update/delete now revalidate themselves, so this is only
+// needed when you edit blog data directly in Supabase. Admin-only.
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/auth/admin';

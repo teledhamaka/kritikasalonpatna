@@ -42,13 +42,15 @@ export const BUSINESS = {
   contact: {
     phone: '+91-9650461390',
     whatsapp: '+919650461390',
-    email: 'info@kritikasalonpatna.com',
+    email: 'kritikasalonpatna@gmail.com',
   },
 
+  // Daily 09:00-21:00 (matches Footer, Google Business Profile note in the
+  // old seo/config.ts and the generated local content). CONFIRM with the owner.
   hours: {
     weekdays: {
       opens: '09:00',
-      closes: '20:00',
+      closes: '21:00',
     },
 
     weekends: {
@@ -59,6 +61,7 @@ export const BUSINESS = {
 
   social: {
     instagram: 'https://www.instagram.com/kritikasalonpatna/',
+    twitter: 'https://X.com/kritikasalonpat',
     facebook: 'https://www.facebook.com/KritikaSalonPatna/',
     youtube: 'https://www.youtube.com/@kritikasalon',
   },
@@ -173,11 +176,42 @@ export const DISPLAY_PHONE = '+91 96504 61390';
 /**
  * Business WhatsApp URL.
  */
-export const WHATSAPP_URL =
-  'https://wa.me/919650461390';
+export const WHATSAPP_URL = `https://wa.me/${BUSINESS.contact.whatsapp.replace(/\D/g, '')}`;
 
 /**
  * Business email URL.
  */
 export const EMAIL_URL =
   'mailto:info@kritikasalonpatna.com';
+
+/**
+ * Opening hours, one definition for every surface.
+ */
+export const DISPLAY_HOURS = '9:00 AM - 9:00 PM (Daily)';
+export const OPENING_HOURS_SCHEMA = 'Mo-Su 09:00-21:00';
+
+/**
+ * Click-to-call link (single place for the phone number).
+ */
+export const TEL_URL = `tel:${BUSINESS.contact.whatsapp}`;
+
+/**
+ * WhatsApp number in wa.me format (digits only).
+ */
+export const WHATSAPP_NUMBER = BUSINESS.contact.whatsapp.replace(/\D/g, '');
+
+/**
+ * Build a WhatsApp deep link with a pre-filled message.
+ */
+export function whatsappLink(message?: string): string {
+  return message
+    ? `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
+    : WHATSAPP_URL;
+}
+
+/**
+ * Social profiles that are safe to publish in JSON-LD `sameAs`.
+ * Only Instagram is linked from the live Footer today; add Facebook/YouTube
+ * here once the owner confirms the exact URLs.
+ */
+export const SAME_AS: string[] = [BUSINESS.social.instagram];

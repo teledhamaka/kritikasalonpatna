@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { absoluteUrl, BUSINESS } from '@/lib/site';
+import { calculateRatingStats } from '@/lib/business-stats';
 
 export interface CategoryPageConfig {
   slug: string;
@@ -11,18 +12,18 @@ export interface CategoryPageConfig {
   services: any[];
 }
 
+/**
+ * Same maths as the homepage/business stats (lib/business-stats.ts) - this used to be a second,
+ * slightly different implementation. Also accepts the rating_average / rating_count column names.
+ */
 export function calculateCategoryStats(services: any[]) {
-  let weighted = 0;
-  let reviews = 0;
-  let rated = 0;
-  let simple = 0;
-  for (const service of services) {
-    const rating = Number(service.rating ?? service.rating_average ?? 0);
-    const count = Number(service.reviewCount ?? service.rating_count ?? 0);
-    if (rating > 0) { rated++; simple += rating; weighted += rating * Math.max(0, count); reviews += Math.max(0, count); }
-  }
-  const average = reviews ? weighted / reviews : rated ? simple / rated : 0;
-  return { averageRating: Math.round(average * 10) / 10, totalReviews: reviews, totalRatedServices: rated };
+  return calculateRatingStats(
+    services.map(service => ({
+      ...service,
+      rating: service.rating ?? service.rating_average,
+      reviewCount: service.reviewCount ?? service.rating_count,
+    })),
+  );
 }
 
 export function buildCategoryMetadata(config: CategoryPageConfig): Metadata {

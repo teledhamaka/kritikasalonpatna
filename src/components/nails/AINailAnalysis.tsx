@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 
 import {
+  DEFAULT_NAIL_LOOK,
   getRecommendedServices,
   nailLookConfig,
   type NailLookPreferences,
@@ -34,9 +35,7 @@ interface AINailAnalysisProps {
 interface AnalysisResponse {
   success?: boolean;
   message?: string;
-
   preferences?: Partial<NailLookPreferences>;
-
   analysis?: {
     nailLength?: string;
     nailShape?: string;
@@ -46,7 +45,6 @@ interface AnalysisResponse {
     suggestedFinish?: string;
     confidence?: number;
   };
-
   recommendations?: string[];
 }
 
@@ -525,20 +523,24 @@ function AnalysisResult({
   const preferences =
     result.preferences;
 
+  /*
+   * FIX: always merge whatever the AI returned over DEFAULT_NAIL_LOOK
+   * before calling getRecommendedServices. This guarantees a complete
+   * NailLookPreferences object, so recommendations are ALWAYS produced
+   * whenever at least one service in the catalogue can be scored.
+   *
+   * No more `isCompletePreferences()` type-guard that silently returns [].
+   */
   const recommendations =
     useMemo(() => {
-      if (
-        !preferences ||
-        !isCompletePreferences(
-          preferences
-        )
-      ) {
-        return [];
-      }
+      const mergedPreferences: NailLookPreferences = {
+        ...DEFAULT_NAIL_LOOK,
+        ...(preferences ?? {}),
+      };
 
       return getRecommendedServices(
         services,
-        preferences as NailLookPreferences
+        mergedPreferences
       ).slice(
         0,
         nailLookConfig
@@ -862,21 +864,6 @@ function TagSection({
       </div>
 
     </div>
-  );
-}
-
-function isCompletePreferences(
-  preferences: Partial<NailLookPreferences>
-): preferences is NailLookPreferences {
-  return Boolean(
-    preferences.colourId &&
-    preferences.occasionId &&
-    preferences.outfitId &&
-    preferences.vibeId &&
-    preferences.lengthId &&
-    preferences.finishId &&
-    preferences.shapeId &&
-    preferences.harmonyId
   );
 }
 

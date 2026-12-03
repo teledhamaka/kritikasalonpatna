@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Save, Eye, Upload, Sparkles } from 'lucide-react';
-import { adminAuthHeaders, BLOG_ADMIN_SECRET_KEY, setBlogAdminSecret } from '@/lib/admin-client';
+import { adminAuthHeaders, getAdminSecret, setAdminSecret as persistAdminSecret } from '@/lib/auth/admin-client';
 
 export default function AdminBlogEditor() {
   const [formData, setFormData] = useState({
@@ -21,9 +21,7 @@ export default function AdminBlogEditor() {
   const [message, setMessage] = useState('');
   // The write API now requires ADMIN_API_SECRET (see src/lib/auth/admin.ts).
   // Kept in sessionStorage only — never sent anywhere except our own API.
-  const [adminSecret, setAdminSecret] = useState(
-    () => (typeof window !== 'undefined' && sessionStorage.getItem(BLOG_ADMIN_SECRET_KEY)) || ''
-  );
+  const [adminSecret, setAdminSecret] = useState(() => getAdminSecret());
 
   const categories = [
     { id: 'hair-care', name: 'Hair Care' },
@@ -90,7 +88,7 @@ export default function AdminBlogEditor() {
               value={adminSecret}
               onChange={(e) => {
                 setAdminSecret(e.target.value);
-                setBlogAdminSecret(e.target.value);
+                persistAdminSecret(e.target.value);
               }}
               placeholder="Paste ADMIN_API_SECRET"
               className="w-full max-w-sm px-3 py-2 border border-gray-300 rounded-lg text-sm"

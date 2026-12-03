@@ -1,23 +1,25 @@
-// ==========================================
-// FILE: app/signup/page.tsx (Server Component)
-// ==========================================
+// app/signup/page.tsx (Server Component)
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import SignupClient from './SignupClient';
 import { Loader } from 'lucide-react';
+import SignupClient from './SignupClient';
+import { SITE_URL } from '@/lib/site';
 
-// Loading fallback
+export const metadata: Metadata = {
+  title: 'Create Account | Kritika Ladies Beauty Parlour, Patna',
+  description: 'Join Kritika Ladies Beauty Parlour for easy booking, birthday offers and loyalty rewards.',
+  alternates: { canonical: `${SITE_URL}/signup` },
+  robots: { index: false, follow: true },
+};
+
 function SignupLoading() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 flex items-center justify-center">
-      <div className="text-center">
-        <Loader className="w-8 h-8 text-pink-500 animate-spin mx-auto mb-4" />
-        <p className="text-gray-600">Loading...</p>
-      </div>
+    <div className="min-h-screen bg-cream flex items-center justify-center">
+      <Loader className="w-8 h-8 text-rose-brand animate-spin" />
     </div>
   );
 }
 
-// Server Component - handles metadata and layout
 export default function SignupPage() {
   return (
     <Suspense fallback={<SignupLoading />}>
@@ -25,9 +27,3 @@ export default function SignupPage() {
     </Suspense>
   );
 }
-
-// Metadata for SEO
-export const metadata = {
-  title: 'Create Account - Kritika Salon',
-  description: 'Join our beauty community and start your personalized beauty journey',
-};

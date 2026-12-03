@@ -301,10 +301,10 @@ export default function AdvancedBlogSearch() {
       <div className="flex items-center justify-center gap-6 mt-4 text-xs text-gray-500">
         <span className="flex items-center gap-1">
           <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-          100+ articles
+          many articles
         </span>
         <span>•</span>
-        <span>Updated daily</span>
+        <span>Updated regularly</span>
         <span>•</span>
         <span>Expert verified</span>
       </div>

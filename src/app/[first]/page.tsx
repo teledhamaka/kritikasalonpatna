@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { permanentRedirect } from 'next/navigation';
 import { MapPin, Phone } from 'lucide-react';
 import { createServerClient } from '@/lib/supabase/server';
-import { SITE_URL } from '@/lib/site';
+import { DISPLAY_PHONE, SITE_URL, TEL_URL } from '@/lib/site';
 
 interface Props { params: Promise<{ first: string }> }
 
@@ -40,7 +40,7 @@ export default async function LocationHubPage({ params }: Props) {
         <div className="flex items-center gap-2 text-pink-600 text-sm font-semibold"><MapPin className="w-4 h-4" /> {location.landmark || location.name}, Patna</div>
         <h1 className="text-3xl font-bold text-gray-900 mt-2">Beauty Services Near {location.name}, Patna</h1>
         <p className="text-gray-600 mt-3 max-w-3xl">{location.description || `Explore available hair, nail, skin, makeup and beauty services at Kritika Ladies Beauty Parlour for customers around ${location.name}.`}</p>
-        <a href="tel:+919650461390" className="inline-flex items-center gap-2 mt-5 bg-pink-600 text-white px-5 py-2.5 rounded-full font-semibold"><Phone className="w-4 h-4" /> Call +91 96504 61390</a>
+        <a href={TEL_URL} className="inline-flex items-center gap-2 mt-5 bg-pink-600 text-white px-5 py-2.5 rounded-full font-semibold"><Phone className="w-4 h-4" /> Call {DISPLAY_PHONE}</a>
       </header>
       <section>
         <h2 className="text-xl font-bold text-gray-900 mb-4">Available Services in {location.name}</h2>

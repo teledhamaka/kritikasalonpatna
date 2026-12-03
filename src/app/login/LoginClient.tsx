@@ -1,42 +1,30 @@
 'use client';
 
-// ============================================================
-// FILE: app/login/LoginClient.tsx
-//
-// KEY CHANGES vs original:
-//   ✅ googleLoading from AuthContext → shows "Opening Google…"
-//      INSTANTLY when user taps (before redirect happens)
-//   ✅ Inline error toasts — no more ?error= in URL redirect
-//      → user stays on screen, sees friendly message
-//   ✅ msg param (not error) → human-readable source strings
-//      'cancelled' | 'google_failed' | 'link_expired'
-//   ✅ Google button shows animated state immediately on tap
-//   ✅ "Remember me" not shown — Supabase persists by default
-//   ✅ No email-first flow — Google is primary CTA (matches India mobile UX)
-//   ✅ Disabled state on email form while Google redirect is in flight
-// ============================================================
+// app/login/LoginClient.tsx — Google-first sign in + email/password.
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Mail, Lock, ArrowLeft, X, Sparkles } from 'lucide-react';
-import { FcGoogle } from 'react-icons/fc';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/ui/Toast';
+import { safeRedirectPath } from '@/lib/auth/redirect';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 
 // Human-readable messages for msg= params set by callback route
 const MSG_MAP: Record<string, string> = {
   cancelled:    'Google sign-in was cancelled. Tap to try again 💕',
   google_failed:'Google sign-in failed. Try again or use email.',
   link_expired: 'That link has expired. Please request a new one.',
+  auth_failed:  'We couldn\'t sign you in. Please try again.',
 };
 
 export default function LoginClient() {
   const router        = useRouter();
   const searchParams  = useSearchParams();
   const {
-    signIn, signInWithGoogle,
+    signIn,
     isLoggedIn, isInitializing,
     loading, googleLoading,
   } = useAuth();
@@ -53,17 +41,19 @@ export default function LoginClient() {
     const msg = searchParams.get('msg');
     if (msg && MSG_MAP[msg]) {
       setError(MSG_MAP[msg]);
-      window.history.replaceState({}, '', '/login');
+      const url = new URL(window.location.href);
+      url.searchParams.delete('msg');          // keep ?redirect= intact
+      window.history.replaceState({}, '', url.pathname + url.search);
     }
   }, [searchParams]);
 
+  // Validated once; used for both email and Google flows (prevents open redirect)
+  const redirectTo = safeRedirectPath(searchParams.get('redirect'));
+
   // Redirect once session is confirmed
   useEffect(() => {
-    if (!isInitializing && isLoggedIn) {
-      const redirect = searchParams.get('redirect') ?? '/';
-      router.replace(redirect);
-    }
-  }, [isLoggedIn, isInitializing, router, searchParams]);
+    if (!isInitializing && isLoggedIn) router.replace(redirectTo);
+  }, [isLoggedIn, isInitializing, router, redirectTo]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,15 +67,6 @@ export default function LoginClient() {
     } finally {
       setFormLoading(false);
     }
-  };
-
-  const handleGoogle = async () => {
-    setError('');
-    const { error: googleErr } = await signInWithGoogle();
-    // If signInWithGoogle returns an error (rare — usually means
-    // popup blocked or network fail), show inline — don't redirect
-    if (googleErr) setError(googleErr);
-    // Otherwise: googleLoading stays true, page redirects to Google
   };
 
   // Show nothing while restoring session — avoids flash of login form
@@ -139,38 +120,7 @@ export default function LoginClient() {
                 Always shown first. India mobile users expect Google
                 to be the first and easiest option.
                 Shows animated state instantly on tap. ──────────── */}
-            <button
-              onClick={handleGoogle}
-              disabled={isRedirecting || formLoading}
-              className="relative w-full flex items-center justify-center gap-3 py-3.5
-                rounded-xl bg-cream border border-[rgba(184,102,122,0.2)]
-                text-[13px] text-plum font-medium
-                hover:border-rose-brand hover:bg-blush
-                active:scale-[0.99] transition-all duration-200
-                disabled:opacity-60 overflow-hidden"
-            >
-              {/* Shimmer overlay while redirecting */}
-              {isRedirecting && (
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r
-                    from-transparent via-white/40 to-transparent"
-                  animate={{ x: ['-100%', '100%'] }}
-                  transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-                />
-              )}
-              {isRedirecting ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-plum/30 border-t-plum
-                    rounded-full animate-spin" />
-                  Opening Google…
-                </>
-              ) : (
-                <>
-                  <FcGoogle className="w-5 h-5 flex-shrink-0" />
-                  Continue with Google
-                </>
-              )}
-            </button>
+            <GoogleSignInButton text="continue_with" disabled={formLoading} onError={setError} />
 
             {/* Inline error — replaces ?error= redirect approach */}
             {error && (
@@ -289,10 +239,10 @@ export default function LoginClient() {
           <Sparkles className="w-6 h-6 text-rose-brand flex-shrink-0" />
           <div>
             <div className="text-[12px] font-medium text-plum">
-              Patna's most loved parlour 🌸
+              Kritika Ladies Beauty Parlour 🌸
             </div>
             <div className="text-[11px] text-plum-light">
-              Trusted by 2,000+ women · Est. 2018
+              Lakmé Academy trained · Bhootnath Road, Patna
             </div>
           </div>
         </motion.div>

@@ -1,7 +1,8 @@
-// scripts/generate-local-content-v2.ts
-// REPLACES: generate-local-content.ts
+// scripts/generate-local-content.ts
 // Changes: Rich HTML output with feminine styling, visual section breaks,
 //          styled Q&A cards, benefit pills, ingredient tags, decorative elements
+
+import { DISPLAY_PHONE } from '../lib/site'
 
 export interface ServiceJSON {
   id: string
@@ -48,7 +49,6 @@ export interface LocationProfile {
   proximity: string
   localTrait: string
   priceMultiplier: number
-  reviewNames: string[]
 }
 
 // ─── Category config — icon + colour + emotional angle ───────────────────────
@@ -163,9 +163,9 @@ function bookingBlock(
   <div style="display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:16px;">
     ${processingTime ? `<p style="margin:0;font-size:12px;color:#4b5563;">⏱ ${processingTime}</p>` : '<p style="margin:0;font-size:12px;color:#4b5563;">⏱ Same-day bookings available</p>'}
     ${cancellationPolicy ? `<p style="margin:0;font-size:12px;color:#4b5563;">📋 ${cancellationPolicy}</p>` : ''}
-    <p style="margin:0;font-size:12px;color:#4b5563;">📞 Call or WhatsApp: +91 9650461390</p>
+    <p style="margin:0;font-size:12px;color:#4b5563;">📞 Call or WhatsApp: ${DISPLAY_PHONE}</p>
   </div>
-  <p style="margin:0;font-size:11px;color:#9ca3af;">Available at ${locationName}, Patna · All branches open Mon–Sun 9AM–8PM</p>
+  <p style="margin:0;font-size:11px;color:#9ca3af;">Available at Bhootnath Road, Patna · Open Hours All Day 9AM–9PM</p>
 </div>`
 }
 
@@ -354,7 +354,7 @@ export function generateMetaTitle(service: ServiceJSON, loc: LocationProfile): s
 export function generateMetaDescription(service: ServiceJSON, loc: LocationProfile): string {
   const t = service.title.split('|')[0].trim()
   const p = Math.round(service.price * loc.priceMultiplier)
-  return `${t} at Kritika Ladies Parlour, ${loc.name} Patna. ${loc.proximity}. ${service.shortDescription?.slice(0, 80)}. From ₹${p}. Lakme certified. Call +91 9650461390.`
+  return `${t} at Kritika Ladies Parlour, ${loc.name} Patna. ${loc.proximity}. ${service.shortDescription?.slice(0, 80)}. From ₹${p}. Lakme certified. Call ${DISPLAY_PHONE}.`
 }
 
 export function generateLocalHighlights(service: ServiceJSON, loc: LocationProfile): string[] {
@@ -367,55 +367,6 @@ export function generateLocalHighlights(service: ServiceJSON, loc: LocationProfi
     highlights.push(`${service.discountPercentage}% OFF — save ₹${(service.originalPrice || 0) - Math.round(service.price * loc.priceMultiplier)}`)
   highlights.push('Lakme Academy Delhi certified cosmetologist')
   return highlights.slice(0, 5)
-}
-
-export function generateLocalReviews(
-  service: ServiceJSON,
-  loc: LocationProfile
-): Array<{ customer_name: string; rating: number; review_text: string }> {
-  const t = service.title.split('|')[0].trim()
-  const cat = service.categorySlug?.toLowerCase() || ''
-  const l0 = loc.landmarks[0]
-
-  const TEMPLATES: Record<string, string[]> = {
-    bridal: [
-      `Got my ${t} done here before my wedding. My look lasted the entire function without any touch-up needed. Highly recommended for every Patna bride!`,
-      `Best bridal experience in Patna. The artist understood my vision perfectly. Guests were complimenting me all evening — I felt like a queen.`,
-      `Came specifically from near ${l0}. Professional team, premium products, stunning result. Will recommend to every bride I know.`,
-    ],
-    hair: [
-      `My hair stays smooth even in Patna's humidity after the ${t}. Worth every rupee — results lasted over 3 months!`,
-      `Finally found a salon in ${loc.name} that truly understands hair care. The ${t} completely transformed my damaged hair.`,
-      `Quick, professional, excellent results. Hair looks healthier than ever. Convenient location near ${l0}.`,
-    ],
-    skin: [
-      `Skin was visibly brighter after just one ${t} session. You can really feel the Lakme-certified difference in technique.`,
-      `Patna's heat was ruining my skin. After regular sessions here, my complexion has completely improved. So grateful!`,
-      `Convenient, affordable, and genuinely effective. My skin has never looked this clear and healthy. Highly recommend!`,
-    ],
-    nails: [
-      `My nails lasted 3 weeks without a single chip! The ${t} quality here is the best in ${loc.name}. Definitely returning!`,
-      `Beautiful work, hygienic tools, great attention to detail. My nails looked gorgeous for the entire wedding function.`,
-      `Fast, premium service that fits my busy schedule. Expert technique and lovely finish — exactly what I was looking for.`,
-    ],
-    party: [
-      `Got ready in ${service.durationText} and felt absolutely stunning all night. Quick, professional, and beautiful work!`,
-      `Perfect for last-minute party prep. The team is fast and the results are genuinely impressive. My new go-to!`,
-      `Everyone at the party kept asking where I got my look done. Results were fresh and natural — loved it completely.`,
-    ],
-    default: [
-      `Excellent ${t} service in ${loc.name}. Professional team, premium products, beautiful results. Will definitely return!`,
-      `Best salon near ${l0}. The ${t} was exactly what I needed. Highly recommended to all my friends and family!`,
-      `Convenient, affordable, and high quality. The Lakme certified expert really knows her craft. Very satisfied!`,
-    ],
-  }
-
-  const texts = TEMPLATES[cat] || TEMPLATES['default']
-  return texts.slice(0, 3).map((text, i) => ({
-    customer_name: loc.reviewNames[i] || loc.reviewNames[0],
-    rating: service.rating ? (i === 2 ? Math.max(4, Math.floor(service.rating)) : 5) : 5,
-    review_text: text,
-  }))
 }
 
 export function generateGenericDescription(service: ServiceJSON): string {

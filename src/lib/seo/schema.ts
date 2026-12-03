@@ -1,7 +1,50 @@
-import { Service } from '@/types/service';
-import { SITE_URL, absoluteUrl, BUSINESS_NAME } from '@/lib/site';
+// src/lib/seo/schema.ts
+// JSON-LD builders. All business facts come from src/lib/site.ts.
+// No AggregateRating / Review markup until verified review data exists.
 
-/** Generate conservative Schema.org Service markup using only supplied facts. */
+import { Service } from '@/types/service';
+import {
+  BUSINESS,
+  GOOGLE_MAPS_URL,
+  LOGO_URL,
+  ORGANIZATION_ID,
+  SAME_AS,
+  SITE_URL,
+  WEBSITE_ID,
+  absoluteUrl,
+} from '@/lib/site';
+import { SERVICE_AREAS } from '@/lib/seo/config';
+
+const ALL_DAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+
+function postalAddress() {
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: `${BUSINESS.address.streetAddress}, ${BUSINESS.address.locality}`,
+    addressLocality: BUSINESS.address.city,
+    addressRegion: BUSINESS.address.state,
+    postalCode: BUSINESS.address.postalCode,
+    addressCountry: BUSINESS.address.country,
+  };
+}
+
+function slugifyCategory(category?: string | null): string {
+  return String(category || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** Conservative Schema.org Service markup using only supplied facts. */
 export function generateServiceSchema(service: Service) {
   return {
     '@context': 'https://schema.org',
@@ -10,16 +53,9 @@ export function generateServiceSchema(service: Service) {
     description: service.description,
     provider: {
       '@type': 'BeautySalon',
-      name: BUSINESS_NAME,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Bhootnath Road, BH Colony',
-        addressLocality: 'Patna',
-        addressRegion: 'Bihar',
-        postalCode: '800026',
-        addressCountry: 'IN',
-      },
-      telephone: '+91-9650461390',
+      name: BUSINESS.name,
+      address: postalAddress(),
+      telephone: BUSINESS.contact.phone,
       url: SITE_URL,
     },
     offers: {
@@ -27,7 +63,7 @@ export function generateServiceSchema(service: Service) {
       price: service.price,
       priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
-      url: absoluteUrl(`/${String(service.category || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}/${service.slug}`),
+      url: absoluteUrl(`/${slugifyCategory(service.category)}/${service.slug}`),
     },
     duration:
       typeof service.duration === 'number' && service.duration > 0
@@ -51,45 +87,63 @@ export function generateBreadcrumbSchema(
   };
 }
 
-/** LocalBusiness schema intentionally omits AggregateRating until verified review data is available. */
 export function generateLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'BeautySalon',
-    '@id': `${SITE_URL}/#organization`,
-    name: BUSINESS_NAME,
-    image: absoluteUrl('/logo.png'),
-    description:
-      'Ladies beauty parlour in Bhootnath Road, Patna offering hair, skin, nail, makeup and bridal beauty services.',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Bhootnath Road, BH Colony',
-      addressLocality: 'Patna',
-      addressRegion: 'Bihar',
-      postalCode: '800026',
-      addressCountry: 'IN',
-    },
+    '@id': ORGANIZATION_ID,
+    name: BUSINESS.name,
+    image: LOGO_URL,
+    logo: LOGO_URL,
+    description: BUSINESS.description,
+    url: SITE_URL,
+    telephone: BUSINESS.contact.phone,
+    email: BUSINESS.contact.email,
+    address: postalAddress(),
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 25.5873981,
-      longitude: 85.1757259,
+      latitude: BUSINESS.geo.latitude,
+      longitude: BUSINESS.geo.longitude,
     },
-    url: SITE_URL,
-    telephone: '+91-9650461390',
+    hasMap: GOOGLE_MAPS_URL,
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '20:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Saturday', 'Sunday'],
-        opens: '09:00',
-        closes: '21:00',
+        dayOfWeek: ALL_DAYS,
+        opens: BUSINESS.hours.weekdays.opens,
+        closes: BUSINESS.hours.weekdays.closes,
       },
     ],
+    areaServed: SERVICE_AREAS.map((name) => ({ '@type': 'Place', name })),
     priceRange: '₹₹',
+    sameAs: SAME_AS,
+  };
+}
+
+export function generateWebsiteSchema() {
+  // No SearchAction: the blog search is an API-backed widget, not a
+  // crawlable ?search= URL.
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: SITE_URL,
+    name: BUSINESS.name,
+    inLanguage: 'en-IN',
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+export function generateFAQSchema(
+  faqs: Array<{ question: string; answer: string }>,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
   };
 }

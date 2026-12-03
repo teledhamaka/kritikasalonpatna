@@ -6,8 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Calendar, Clock, User, Star, MoreVertical, X, Download, Share2,
   CheckCircle, XCircle, AlertCircle, Search, Loader } from 'lucide-react';
 import Image from 'next/image';
-import { useAuth } from '../../context/AuthContext';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '@/lib/supabase/client';
+import { useRequireAuth } from '@/hooks/useRequireAuth';
 
 interface Service {
   id: string;
@@ -52,9 +52,10 @@ type FilterType = 'all' | 'upcoming' | 'completed' | 'cancelled';
 
 export default function AppointmentsPage() {
   const router = useRouter();
-  const auth = useAuth();
-  const user = (auth as any).user;
-  const isLoggedIn = (auth as any).isLoggedIn;
+  // AuthContext exposes `profile` (there is no `user`): previously `user` was always
+  // undefined, so appointments never loaded.
+  const { profile, isLoggedIn } = useRequireAuth();
+  const userId = profile?.id;
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterType>('all');
@@ -66,14 +67,14 @@ export default function AppointmentsPage() {
   const [cancelling, setCancelling] = useState(false);
 
   const fetchAppointments = useCallback(async () => {
-    if (!user) return;
+    if (!userId) return;
 
     setLoading(true);
     try {
       let query = supabase
         .from('appointments')
         .select(`*, stylist:stylists(full_name, profile_image_url, rating, phone)`)
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .order('appointment_date', { ascending: false })
         .order('start_time', { ascending: false });
 
@@ -110,7 +111,7 @@ export default function AppointmentsPage() {
             .from('reviews')
             .select('id, rating, review_text')
             .eq('appointment_id', apt.id)
-            .single();
+            .maybeSingle();
 
           return {
             ...apt,
@@ -126,15 +127,11 @@ export default function AppointmentsPage() {
     } finally {
       setLoading(false);
     }
-  }, [user, filter]);
+  }, [userId, filter]);
 
   useEffect(() => {
-    if (!isLoggedIn) {
-      router.push('/login');
-    } else {
-      fetchAppointments();
-    }
-  }, [isLoggedIn, fetchAppointments, router]);
+    if (isLoggedIn) fetchAppointments();
+  }, [isLoggedIn, fetchAppointments]);
 
   const handleCancelAppointment = async () => {
     if (!selectedAppointment || !cancelReason.trim()) return;

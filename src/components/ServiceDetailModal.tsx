@@ -1,90 +1,134 @@
-// app/components/ServiceDetailModal.tsx
-// Changes vs previous:
-// 1. Lakme Academy trust badge replaces generic "Certified Experts" tile
-// 2. No other structural changes — dedup work was done in previous version
-
+// app/components/ServiceDetailModal.tsx — AUDIT-SYNCED
 "use client";
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from "framer-motion";
 import {
   X, Check, Clock, ChevronDown, ChevronUp, Star, Heart,
-  Calendar, MapPin, Phone, Award, Sparkles, AlertCircle,
-  Shield, Globe, Users, Clock4, Award as AwardIcon,
-} from 'lucide-react';
-import { Service } from '../types/service';
-import { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
-import seoData from '../../public/seo.json';
-import BeautyEngagement from './BeautyEngagement';
-import { absoluteUrl } from '@/lib/site';
-import { trackBooking, trackContact, trackServiceView } from '@/lib/analytics';
+  Calendar, MapPin, Phone, Sparkles, AlertCircle,
+  Shield, Users, Clock4, Award as AwardIcon,
+} from "lucide-react";
+import { Service } from "../types/service";
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import seoData from "../../public/seo.json";
+import BeautyEngagement from "./BeautyEngagement";
+import { absoluteUrl } from "@/lib/site";
+import { trackBooking, trackContact, trackServiceView } from "@/lib/analytics";
 
 interface ServiceDetailModalProps {
-  service:      Service | null;
-  isOpen:       boolean;
-  onClose:      () => void;
-  onAddToCart:  (service: Service) => void;
-  activeFaq:    number | null;
+  service: Service | null;
+  isOpen: boolean;
+  onClose: () => void;
+  onAddToCart: (service: Service) => void;
+  activeFaq: number | null;
   setActiveFaq: (index: number | null) => void;
 }
 
 const ServiceDetailModal = ({
   service, isOpen, onClose, onAddToCart, activeFaq, setActiveFaq,
 }: ServiceDetailModalProps) => {
-  const [isFavorite,    setIsFavorite]   = useState(false);
-  const [activeTab,     setActiveTab]    = useState<'overview' | 'benefits' | 'faqs' | 'location'>('overview');
-  const [imageLoading,  setImageLoading] = useState(true);
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [activeTab, setActiveTab] = useState<"overview" | "benefits" | "faqs" | "location">("overview");
+  const [imageLoading, setImageLoading] = useState(true);
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
-      trackServiceView({ id: service?.id || '', title: service?.title || '', category: service?.category, price: service?.price });
+      trackServiceView({
+        id: service?.id || "",
+        title: service?.title || "",
+        category: service?.category,
+        price: service?.price ?? 0,
+      });
     }
-    if (!isOpen) { document.body.style.overflow = 'unset'; return; }
-    document.body.style.overflow = 'hidden';
+    if (!isOpen) {
+      document.body.style.overflow = "unset";
+      return;
+    }
+    document.body.style.overflow = "hidden";
     const focusable = modalRef.current?.querySelectorAll<HTMLElement>(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
     );
     focusable?.[0]?.focus();
-    return () => { document.body.style.overflow = 'unset'; };
+    return () => {
+      document.body.style.overflow = "unset";
+    };
   }, [isOpen]);
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape' && isOpen) onClose(); };
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen) onClose();
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
   }, [isOpen, onClose]);
 
   if (!service) return null;
 
-  const discountPct = service.originalPrice && service.originalPrice > service.price
-    ? Math.round(((service.originalPrice - service.price) / service.originalPrice) * 100)
-    : 0;
-  const savings = service.originalPrice && service.originalPrice > service.price
-    ? service.originalPrice - service.price
-    : 0;
+  // ── Null-safe formatters ────────────────────────────────────────────────
+  const hasPrice = service.price != null && service.price > 0;
+  const priceLabel = hasPrice
+    ? `₹${service.price}`
+    : service.price === 0
+      ? "Free"
+      : service.priceNote ?? "Price on request";
 
-  const toggleFavorite = (e: React.MouseEvent) => { e.stopPropagation(); setIsFavorite(f => !f); };
+  const discountPct =
+    service.originalPrice != null &&
+    service.price != null &&
+    service.originalPrice > service.price
+      ? Math.round(((service.originalPrice - service.price) / service.originalPrice) * 100)
+      : 0;
+
+  const savings =
+    service.originalPrice != null &&
+    service.price != null &&
+    service.originalPrice > service.price
+      ? service.originalPrice - service.price
+      : 0;
+
+  const durationLabel =
+    service.durationText ??
+    (service.duration != null ? `${service.duration} min` : "Confirm at booking");
+
+  const durationDT = service.duration != null ? `PT${service.duration}M` : undefined;
+
+  const comboBreakdown = (service as any).services as
+    | { id: string; title: string; price: number }[]
+    | undefined;
+
+  const toggleFavorite = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsFavorite((f) => !f);
+  };
 
   const handleAddToCart = (svc: Service) => {
-    trackBooking('start', {
+    trackBooking("start", {
       service_id: svc.id,
       service_name: svc.title,
       service_category: svc.category ?? undefined,
-      value: svc.price,
-      currency: 'INR',
+      value: svc.price ?? 0,
+      currency: "INR",
     });
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('event', 'add_to_cart', {
-        currency: 'INR',
-        value: svc.price,
-        items: [{ item_name: svc.title, item_id: svc.id, price: svc.price, item_category: svc.category }],
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "add_to_cart", {
+        currency: "INR",
+        value: svc.price ?? 0,
+        items: [
+          {
+            item_name: svc.title,
+            item_id: svc.id,
+            price: svc.price ?? 0,
+            item_category: svc.category,
+          },
+        ],
       });
     }
     onAddToCart(svc);
   };
 
-  const altText = `${service.title} — ${service.category} at ${seoData.business.name}, ${seoData.business.address.locality} Patna`;
+  const altText = `${service.title} — ${service.category} at ${seoData.business.name}, ${seoData.business.address.street} Patna`;
+  const streetLabel = seoData.business.address.street || "Bhootnath Road";
 
   return (
     <AnimatePresence>
@@ -95,7 +139,8 @@ const ServiceDetailModal = ({
           exit={{ opacity: 0 }}
           className="fixed inset-0 bg-black/70 backdrop-blur-md z-[100] flex items-center justify-center p-2 md:p-4"
           onClick={onClose}
-          role="dialog" aria-modal="true"
+          role="dialog"
+          aria-modal="true"
           aria-labelledby="service-modal-title"
           aria-describedby="service-modal-description"
         >
@@ -105,24 +150,32 @@ const ServiceDetailModal = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.93, opacity: 0, y: 16 }}
             className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-hidden shadow-2xl flex flex-col"
-            onClick={e => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
           >
-
             {/* ── STICKY HEADER ── */}
             <div className="sticky top-0 z-50 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-b border-gray-100 rounded-t-3xl flex-shrink-0">
-              <span id="service-modal-title" className="text-sm font-semibold text-gray-700 truncate max-w-[65%]">
+              <span
+                id="service-modal-title"
+                className="text-sm font-semibold text-gray-700 truncate max-w-[65%]"
+              >
                 {service.title}
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={toggleFavorite}
                   className={`p-2.5 rounded-xl transition-all focus:ring-2 focus:ring-pink-300 ${
-                    isFavorite ? 'bg-rose-500 text-white shadow-md' : 'bg-gray-100 text-gray-500 hover:bg-rose-100 hover:text-rose-500'
+                    isFavorite
+                      ? "bg-rose-500 text-white shadow-md"
+                      : "bg-gray-100 text-gray-500 hover:bg-rose-100 hover:text-rose-500"
                   }`}
-                  aria-label={isFavorite ? `Remove ${service.title} from favorites` : `Save ${service.title} to favorites`}
+                  aria-label={
+                    isFavorite
+                      ? `Remove ${service.title} from favorites`
+                      : `Save ${service.title} to favorites`
+                  }
                   aria-pressed={isFavorite}
                 >
-                  <Heart className="w-5 h-5" fill={isFavorite ? 'currentColor' : 'none'} />
+                  <Heart className="w-5 h-5" fill={isFavorite ? "currentColor" : "none"} />
                 </button>
                 <button
                   onClick={onClose}
@@ -136,10 +189,9 @@ const ServiceDetailModal = ({
 
             {/* ── SCROLLABLE CONTENT ── */}
             <div className="overflow-y-auto flex-1">
-
               <div className="sr-only" aria-hidden="true">
                 <h1 id="service-modal-description">
-                  {service.title} at {seoData.business.name}, {seoData.business.address.locality} Patna
+                  {service.title} at {seoData.business.name}, {streetLabel} Patna
                 </h1>
                 <p>{service.description}</p>
               </div>
@@ -147,11 +199,14 @@ const ServiceDetailModal = ({
               {/* IMAGE */}
               <div className="relative h-[200px] md:h-[260px] w-full overflow-hidden">
                 <Image
-                  src={service.image || '/all-services.webp'}
+                  src={service.image || "/all-services.webp"}
                   alt={altText}
                   fill
-                  className={`object-cover transition-opacity duration-300 ${imageLoading ? 'opacity-0' : 'opacity-100'}`}
-                  priority quality={85}
+                  className={`object-cover transition-opacity duration-300 ${
+                    imageLoading ? "opacity-0" : "opacity-100"
+                  }`}
+                  priority
+                  quality={85}
                   sizes="(max-width: 768px) 100vw, 900px"
                   onLoad={() => setImageLoading(false)}
                 />
@@ -163,15 +218,19 @@ const ServiceDetailModal = ({
                   <span className="inline-block bg-white/90 backdrop-blur-sm text-rose-600 px-3 py-1 rounded-full text-xs font-semibold mb-2 shadow-sm">
                     {service.category}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-white text-xl md:text-2xl font-bold drop-shadow">₹{service.price}</span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-white text-xl md:text-2xl font-bold drop-shadow">
+                      {priceLabel}
+                    </span>
                     {discountPct > 0 && (
                       <span className="bg-rose-500 text-white px-2 py-0.5 rounded-full text-sm font-bold shadow">
                         {discountPct}% OFF
                       </span>
                     )}
-                    {service.originalPrice && service.originalPrice > service.price && (
-                      <span className="text-white/70 text-sm line-through">₹{service.originalPrice}</span>
+                    {savings > 0 && (
+                      <span className="text-white/70 text-sm line-through">
+                        ₹{service.originalPrice}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -179,27 +238,19 @@ const ServiceDetailModal = ({
 
               {/* MAIN CONTENT */}
               <div className="p-4 md:p-6 space-y-6">
-
                 {/* Badges */}
                 <div className="flex flex-wrap gap-2">
                   <div className="flex items-center bg-rose-50 text-rose-700 px-3 py-1.5 rounded-full text-sm">
                     <Clock className="w-4 h-4 mr-1" />
-                    <time dateTime={`PT${service.duration}M`}>{service.duration} min</time>
+                    {durationDT ? (
+                      <time dateTime={durationDT}>{durationLabel}</time>
+                    ) : (
+                      <span>{durationLabel}</span>
+                    )}
                   </div>
-                  {service.rating && service.reviewCount && service.reviewCount >= 5 && (
-                    <div className="flex items-center bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full text-sm">
-                      <Star className="w-4 h-4 mr-1 fill-current" />
-                      {service.rating} ({service.reviewCount})
-                    </div>
-                  )}
-                  {service.isTrending && (
-                    <div className="flex items-center bg-orange-50 text-orange-700 px-3 py-1.5 rounded-full text-sm">
-                      <Sparkles className="w-4 h-4 mr-1" /> Trending
-                    </div>
-                  )}
-                  {service.isBestSeller && (
+                  {(service as any).isHomepage && (
                     <div className="flex items-center bg-purple-50 text-purple-700 px-3 py-1.5 rounded-full text-sm">
-                      <AwardIcon className="w-4 h-4 mr-1" /> Bestseller
+                      <AwardIcon className="w-4 h-4 mr-1" /> Featured
                     </div>
                   )}
                   {(service as any).homeService && (
@@ -209,13 +260,12 @@ const ServiceDetailModal = ({
                   )}
                 </div>
 
-                {/* Deduplicated public engagement */}
+                {/* Public engagement */}
                 <BeautyEngagement
                   contentType="service"
                   contentId={service.slug || service.id}
                   title={service.title}
                   shareText={`Explore ${service.title} at ${seoData.business.name}, Patna.`}
-                  // Share the service's own page, not whichever category page the modal is open on.
                   url={service.url ? absoluteUrl(service.url) : undefined}
                 />
 
@@ -223,16 +273,21 @@ const ServiceDetailModal = ({
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-5 bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-2xl border border-pink-200">
                   <div>
                     <div className="flex items-baseline gap-3 flex-wrap">
-                      <span className="text-2xl font-bold text-rose-600">₹{service.price}</span>
+                      <span className="text-2xl font-bold text-rose-600">{priceLabel}</span>
                       {savings > 0 && (
                         <>
-                          <span className="text-gray-400 line-through text-base">₹{service.originalPrice}</span>
-                          <span className="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-sm font-bold">Save ₹{savings}</span>
+                          <span className="text-gray-400 line-through text-base">
+                            ₹{service.originalPrice}
+                          </span>
+                          <span className="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-sm font-bold">
+                            Save ₹{savings}
+                          </span>
                         </>
                       )}
                     </div>
-                    <p className="text-rose-500 font-semibold text-sm mt-1">All inclusive · No hidden charges</p>
-                    <p className="text-gray-500 text-xs mt-1">📍 {seoData.business.address.locality}, Patna · ⏱ {service.duration} min</p>
+                    <p className="text-gray-500 text-xs mt-1">
+                      📍 {streetLabel}, Patna · ⏱ {durationLabel}
+                    </p>
                   </div>
                   <div className="flex flex-col gap-2 w-full sm:w-auto">
                     <button
@@ -244,13 +299,18 @@ const ServiceDetailModal = ({
                       <Calendar className="w-4 h-4" /> Book Now
                     </button>
                     <div className="flex gap-3 justify-center">
-                      <a onClick={() => trackContact('phone', 'service_detail')} href={`tel:${seoData.business.contact.phone}`} className="flex items-center gap-1 text-gray-600 hover:text-rose-600 text-sm transition-colors">
+                      <a
+                        onClick={() => trackContact("phone", "service_detail")}
+                        href={`tel:${seoData.business.contact.phone}`}
+                        className="flex items-center gap-1 text-gray-600 hover:text-rose-600 text-sm transition-colors"
+                      >
                         <Phone className="w-3.5 h-3.5" /> Call
                       </a>
                       <a
-                        onClick={() => trackContact('whatsapp', 'service_detail')}
-                        href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, '')}`}
-                        target="_blank" rel="noopener noreferrer"
+                        onClick={() => trackContact("whatsapp", "service_detail")}
+                        href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-1 text-green-600 hover:text-green-700 text-sm transition-colors"
                       >
                         💬 WhatsApp
@@ -259,40 +319,42 @@ const ServiceDetailModal = ({
                   </div>
                 </div>
 
-                {/* Trust indicators — ✅ Lakme Academy replaces "Certified Experts" */}
+                {/* Trust indicators */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {[
                     {
-                      icon:   <Shield className="w-6 h-6 text-green-600" />,
-                      title:  'Trusted Salon',
-                      sub:    `5+ yrs in ${seoData.business.address.locality}`,
-                      bg:     'from-green-50 to-emerald-100',
-                      border: 'border-green-200',
+                      icon: <Shield className="w-6 h-6 text-green-600" />,
+                      title: "Trusted Salon",
+                      sub: `Serving ${streetLabel}`,
+                      bg: "from-green-50 to-emerald-100",
+                      border: "border-green-200",
                     },
                     {
-                      icon:   <Users className="w-6 h-6 text-blue-600" />,
-                      title:  'Service details',
-                      sub:    'Clear pricing & booking information',
-                      bg:     'from-blue-50 to-cyan-100',
-                      border: 'border-blue-200',
+                      icon: <Users className="w-6 h-6 text-blue-600" />,
+                      title: "Service details",
+                      sub: "Clear pricing & booking",
+                      bg: "from-blue-50 to-cyan-100",
+                      border: "border-blue-200",
                     },
                     {
-                      // ✅ Lakme Academy credential here
-                      icon:   <span className="text-2xl">🎓</span>,
-                      title:  'Lakme Academy',
-                      sub:    'Delhi Trained Cosmetologist',
-                      bg:     'from-amber-50 to-yellow-100',
-                      border: 'border-amber-200',
+                      icon: <Sparkles className="w-6 h-6 text-amber-600" />,
+                      title: "Trained Professionals",
+                      sub: "Experienced beauty team",
+                      bg: "from-amber-50 to-yellow-100",
+                      border: "border-amber-200",
                     },
                     {
-                      icon:   <Clock4 className="w-6 h-6 text-rose-600" />,
-                      title:  'Same Day Slots',
-                      sub:    'Available today',
-                      bg:     'from-rose-50 to-pink-100',
-                      border: 'border-rose-200',
+                      icon: <Clock4 className="w-6 h-6 text-rose-600" />,
+                      title: "Same Day Slots",
+                      sub: "Subject to availability",
+                      bg: "from-rose-50 to-pink-100",
+                      border: "border-rose-200",
                     },
                   ].map((t, i) => (
-                    <div key={i} className={`text-center p-3 bg-gradient-to-br ${t.bg} rounded-xl border ${t.border}`}>
+                    <div
+                      key={i}
+                      className={`text-center p-3 bg-gradient-to-br ${t.bg} rounded-xl border ${t.border}`}
+                    >
                       <div className="flex justify-center mb-1">{t.icon}</div>
                       <p className="text-xs font-bold text-gray-800">{t.title}</p>
                       <p className="text-[10px] text-gray-500 mt-0.5">{t.sub}</p>
@@ -302,29 +364,31 @@ const ServiceDetailModal = ({
 
                 {/* TABS */}
                 <nav className="flex flex-wrap gap-1 border-b border-gray-200" role="tablist">
-                  {(['overview', 'benefits', 'faqs', 'location'] as const).map(tab => (
+                  {(["overview", "benefits", "faqs", "location"] as const).map((tab) => (
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
                       className={`px-4 py-2.5 text-sm font-semibold transition-colors rounded-t-lg capitalize focus:outline-none focus:ring-2 focus:ring-rose-300 ${
                         activeTab === tab
-                          ? 'text-rose-600 border-b-2 border-rose-600 bg-rose-50'
-                          : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                          ? "text-rose-600 border-b-2 border-rose-600 bg-rose-50"
+                          : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
                       }`}
-                      role="tab" aria-selected={activeTab === tab}
+                      role="tab"
+                      aria-selected={activeTab === tab}
                     >
-                      {tab === 'faqs'     ? `FAQs (${service.faqs?.length || 0})`
-                       : tab === 'location' ? '📍 Location'
-                       : tab.charAt(0).toUpperCase() + tab.slice(1)}
+                      {tab === "faqs"
+                        ? `FAQs (${service.faqs?.length || 0})`
+                        : tab === "location"
+                          ? "📍 Location"
+                          : tab.charAt(0).toUpperCase() + tab.slice(1)}
                     </button>
                   ))}
                 </nav>
 
                 {/* TAB CONTENT */}
                 <div className="min-h-[300px]">
-
                   {/* OVERVIEW */}
-                  {activeTab === 'overview' && (
+                  {activeTab === "overview" && (
                     <div className="space-y-6">
                       <section>
                         <h2 className="text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
@@ -332,10 +396,42 @@ const ServiceDetailModal = ({
                           About This Service
                         </h2>
                         <p className="text-gray-600 leading-relaxed">{service.description}</p>
-                        {service.detailed_description && (
-                          <p className="text-gray-600 leading-relaxed mt-3">{service.detailed_description}</p>
+                        {(service as any).detailed_description && (
+                          <p className="text-gray-600 leading-relaxed mt-3">
+                            {(service as any).detailed_description}
+                          </p>
                         )}
                       </section>
+
+                      {comboBreakdown && comboBreakdown.length > 0 && (
+                        <section>
+                          <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <span className="w-3 h-3 bg-rose-500 rounded-full inline-block" />
+                            📦 Package Breakdown
+                          </h3>
+                          <ul className="space-y-2 bg-rose-50/40 rounded-xl p-4 border border-rose-100">
+                            {comboBreakdown.map((s) => (
+                              <li
+                                key={s.id}
+                                className="flex justify-between text-sm border-b border-rose-100 last:border-b-0 py-1.5"
+                              >
+                                <span className="text-gray-700">{s.title}</span>
+                                <span className="text-gray-500 font-semibold">
+                                  ₹{s.price}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="text-xs text-gray-500 mt-2">
+                            Standalone total: ₹
+                            {comboBreakdown.reduce(
+                              (sum, s) => sum + (s.price || 0),
+                              0
+                            )}
+                            {hasPrice && ` · Bundle: ₹${service.price}`}
+                          </p>
+                        </section>
+                      )}
 
                       {service.keyIngredients && service.keyIngredients.length > 0 && (
                         <section>
@@ -345,11 +441,16 @@ const ServiceDetailModal = ({
                           </h3>
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                             {service.keyIngredients.map((item, i) => (
-                              <div key={i} className="flex flex-col items-center bg-white p-3 rounded-xl shadow-sm border border-pink-100 text-center">
+                              <div
+                                key={i}
+                                className="flex flex-col items-center bg-white p-3 rounded-xl shadow-sm border border-pink-100 text-center"
+                              >
                                 <div className="w-10 h-10 bg-gradient-to-br from-rose-100 to-pink-100 rounded-xl flex items-center justify-center mb-2">
                                   <Check className="text-rose-500 w-5 h-5" />
                                 </div>
-                                <span className="text-xs font-semibold text-gray-800">{item}</span>
+                                <span className="text-xs font-semibold text-gray-800">
+                                  {item}
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -360,12 +461,16 @@ const ServiceDetailModal = ({
                         {service.whatsIncluded && service.whatsIncluded.length > 0 && (
                           <section className="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-2xl border border-green-200">
                             <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
-                              <Check className="w-4 h-4" /> What's Included
+                              <Check className="w-4 h-4" /> What&apos;s Included
                             </h4>
                             <ul className="space-y-2">
                               {service.whatsIncluded.map((item, i) => (
-                                <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                                  <Check className="text-green-500 mt-0.5 w-4 h-4 flex-shrink-0" />{item}
+                                <li
+                                  key={i}
+                                  className="flex items-start gap-2 text-sm text-gray-700"
+                                >
+                                  <Check className="text-green-500 mt-0.5 w-4 h-4 flex-shrink-0" />
+                                  {item}
                                 </li>
                               ))}
                             </ul>
@@ -378,8 +483,12 @@ const ServiceDetailModal = ({
                             </h4>
                             <ul className="space-y-2">
                               {service.whatsNotIncluded.map((item, i) => (
-                                <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                                  <X className="text-red-500 mt-0.5 w-4 h-4 flex-shrink-0" />{item}
+                                <li
+                                  key={i}
+                                  className="flex items-start gap-2 text-sm text-gray-700"
+                                >
+                                  <X className="text-red-500 mt-0.5 w-4 h-4 flex-shrink-0" />
+                                  {item}
                                 </li>
                               ))}
                             </ul>
@@ -390,17 +499,20 @@ const ServiceDetailModal = ({
                   )}
 
                   {/* BENEFITS */}
-                  {activeTab === 'benefits' && (
+                  {activeTab === "benefits" && (
                     <div className="space-y-6">
                       {service.benefits && service.benefits.length > 0 && (
                         <section>
                           <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
                             <span className="w-3 h-3 bg-rose-500 rounded-full inline-block" />
-                            ✨ Benefits You'll Experience
+                            ✨ Benefits You&apos;ll Experience
                           </h3>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {service.benefits.map((benefit, i) => (
-                              <div key={i} className="flex items-start bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-xl border border-pink-100">
+                              <div
+                                key={i}
+                                className="flex items-start bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-xl border border-pink-100"
+                              >
                                 <Check className="text-green-500 mt-0.5 mr-3 w-5 h-5 flex-shrink-0" />
                                 <p className="text-gray-700 text-sm">{benefit}</p>
                               </div>
@@ -411,10 +523,15 @@ const ServiceDetailModal = ({
 
                       {service.idealFor && service.idealFor.length > 0 && (
                         <section>
-                          <h3 className="text-lg font-bold text-gray-800 mb-3">👥 Perfect For</h3>
+                          <h3 className="text-lg font-bold text-gray-800 mb-3">
+                            👥 Perfect For
+                          </h3>
                           <div className="flex flex-wrap gap-2">
                             {service.idealFor.map((use, i) => (
-                              <span key={i} className="bg-gradient-to-r from-purple-100 to-pink-100 text-purple-800 px-4 py-2 rounded-xl text-sm font-semibold border border-purple-200">
+                              <span
+                                key={i}
+                                className="bg-gradient-to-r from-purple-100 to-pink-100 text-purple-800 px-4 py-2 rounded-xl text-sm font-semibold border border-purple-200"
+                              >
                                 {use}
                               </span>
                             ))}
@@ -441,14 +558,33 @@ const ServiceDetailModal = ({
                         )}
                       </div>
 
+                      {service.disclaimer && (
+                        <section className="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                          <p className="text-[11px] text-gray-500 leading-relaxed">
+                            {service.disclaimer}
+                          </p>
+                        </section>
+                      )}
+
                       {service.addOns && service.addOns.length > 0 && (
                         <section>
-                          <h3 className="text-lg font-bold text-gray-800 mb-3">➕ Available Add-ons</h3>
+                          <h3 className="text-lg font-bold text-gray-800 mb-3">
+                            ➕ Available Add-ons
+                          </h3>
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {service.addOns.map((addon, i) => (
-                              <div key={i} className="border-2 border-pink-200 rounded-xl p-4 hover:border-rose-400 hover:shadow-md transition-all cursor-pointer group">
-                                <h4 className="font-bold text-gray-800 text-sm mb-1 group-hover:text-rose-600">{addon.name}</h4>
-                                <p className="text-rose-600 font-bold">+ ₹{addon.price}</p>
+                              <div
+                                key={i}
+                                className="border-2 border-pink-200 rounded-xl p-4 hover:border-rose-400 hover:shadow-md transition-all cursor-pointer group"
+                              >
+                                <h4 className="font-bold text-gray-800 text-sm mb-1 group-hover:text-rose-600">
+                                  {addon.name}
+                                </h4>
+                                <p className="text-rose-600 font-bold">
+                                  {addon.price != null
+                                    ? `+ ₹${addon.price}`
+                                    : addon.priceNote ?? "Price on request"}
+                                </p>
                               </div>
                             ))}
                           </div>
@@ -458,7 +594,7 @@ const ServiceDetailModal = ({
                   )}
 
                   {/* FAQs */}
-                  {activeTab === 'faqs' && (
+                  {activeTab === "faqs" && (
                     <div>
                       {service.faqs && service.faqs.length > 0 ? (
                         <section>
@@ -466,35 +602,40 @@ const ServiceDetailModal = ({
                             <span className="w-3 h-3 bg-rose-500 rounded-full inline-block" />
                             ❓ Frequently Asked Questions
                           </h2>
-                          <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
+                          <div className="space-y-3">
                             {service.faqs.map((faq, i) => (
                               <div
                                 key={i}
                                 className="border-2 border-pink-100 rounded-xl overflow-hidden hover:border-rose-200 transition-colors"
-                                itemScope itemProp="mainEntity" itemType="https://schema.org/Question"
                               >
                                 <button
                                   className="w-full flex justify-between items-center p-4 text-left bg-white hover:bg-rose-50 transition-colors focus:outline-none focus:ring-2 focus:ring-rose-300"
-                                  onClick={() => setActiveFaq(activeFaq === i ? null : i)}
+                                  onClick={() =>
+                                    setActiveFaq(activeFaq === i ? null : i)
+                                  }
                                   aria-expanded={activeFaq === i}
                                   aria-controls={`faq-answer-${i}`}
                                 >
-                                  <span className="font-semibold text-rose-700 text-sm pr-4" itemProp="name">{faq.question}</span>
-                                  {activeFaq === i
-                                    ? <ChevronUp   className="text-rose-500 flex-shrink-0 w-4 h-4" />
-                                    : <ChevronDown className="text-rose-500 flex-shrink-0 w-4 h-4" />
-                                  }
+                                  <span className="font-semibold text-rose-700 text-sm pr-4">
+                                    {faq.question}
+                                  </span>
+                                  {activeFaq === i ? (
+                                    <ChevronUp className="text-rose-500 flex-shrink-0 w-4 h-4" />
+                                  ) : (
+                                    <ChevronDown className="text-rose-500 flex-shrink-0 w-4 h-4" />
+                                  )}
                                 </button>
                                 <AnimatePresence>
                                   {activeFaq === i && (
                                     <motion.div
                                       initial={{ opacity: 0, height: 0 }}
-                                      animate={{ opacity: 1, height: 'auto' }}
+                                      animate={{ opacity: 1, height: "auto" }}
                                       exit={{ opacity: 0, height: 0 }}
                                       id={`faq-answer-${i}`}
-                                      itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer"
                                     >
-                                      <p className="p-4 bg-rose-50 text-gray-700 text-sm" itemProp="text">{faq.answer}</p>
+                                      <p className="p-4 bg-rose-50 text-gray-700 text-sm">
+                                        {faq.answer}
+                                      </p>
                                     </motion.div>
                                   )}
                                 </AnimatePresence>
@@ -506,15 +647,16 @@ const ServiceDetailModal = ({
                         <div className="text-center py-10 bg-gray-50 rounded-2xl">
                           <p className="text-gray-500">No FAQs for this service yet.</p>
                           <p className="text-sm text-gray-400 mt-1">
-                            Call {seoData.business.contact.phone} for questions about {service.title}.
+                            Call {seoData.business.contact.phone} for questions about{" "}
+                            {service.title}.
                           </p>
                         </div>
                       )}
                     </div>
                   )}
 
-                  {/* LOCATION — single source of truth */}
-                  {activeTab === 'location' && (
+                  {/* LOCATION */}
+                  {activeTab === "location" && (
                     <div className="space-y-5">
                       <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
                         <span className="w-3 h-3 bg-rose-500 rounded-full inline-block" />
@@ -527,19 +669,22 @@ const ServiceDetailModal = ({
                             <MapPin className="w-4 h-4" /> Address
                           </h3>
                           <address className="not-italic text-gray-700 text-sm leading-relaxed mb-4">
-                            <strong>{seoData.business.name}</strong><br />
-                            {seoData.business.address.street}<br />
-                            {seoData.business.address.locality}<br />
-                            Patna, {seoData.business.address.state} – {seoData.business.address.pincode}
+                            <strong>{seoData.business.name}</strong>
+                            <br />
+                            {seoData.business.address.street}
+                            <br />
+                            {seoData.business.address.city},{" "}
+                            {seoData.business.address.state} –{" "}
+                            {seoData.business.address.pincode}
                           </address>
                           <a
                             href={seoData.localSEOOptimization.localCitations.googleMaps}
-                            target="_blank" rel="noopener noreferrer"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors"
                           >
                             <MapPin className="w-4 h-4" /> Get Directions
                           </a>
-                          <p className="text-xs text-gray-500 mt-3">Parking available · Wheelchair accessible</p>
                         </div>
 
                         <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-2xl border border-green-200 space-y-4">
@@ -548,26 +693,38 @@ const ServiceDetailModal = ({
                               <Clock className="w-4 h-4" /> Working Hours
                             </h3>
                             <div className="space-y-1 text-sm text-gray-700">
-                              <p><strong>Mon–Fri:</strong> {seoData.business.workingHours.weekdays}</p>
-                              <p><strong>Sat–Sun:</strong> {seoData.business.workingHours.weekends}</p>
-                              <p className="text-green-600 text-xs font-medium">Extended hours available by appointment</p>
+                              <p>
+                                <strong>Mon–Fri:</strong>{" "}
+                                {seoData.business.workingHours.weekdays}
+                              </p>
+                              <p>
+                                <strong>Sat–Sun:</strong>{" "}
+                                {seoData.business.workingHours.weekends}
+                              </p>
                             </div>
                           </div>
                           <div className="pt-3 border-t border-green-200">
                             <h3 className="font-bold text-gray-800 mb-2 flex items-center gap-2">
                               <Phone className="w-4 h-4 text-rose-600" /> Contact
                             </h3>
-                            <a href={`tel:${seoData.business.contact.phone}`} className="block text-rose-600 font-bold text-base hover:text-rose-700">
+                            <a
+                              href={`tel:${seoData.business.contact.phone}`}
+                              className="block text-rose-600 font-bold text-base hover:text-rose-700"
+                            >
                               📞 {seoData.business.contact.phone}
                             </a>
                             <a
-                              href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, '')}`}
-                              target="_blank" rel="noopener noreferrer"
+                              href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, "")}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="block text-green-600 text-sm mt-1 hover:text-green-700"
                             >
                               💬 WhatsApp Booking
                             </a>
-                            <a href={`mailto:${seoData.business.contact.email}`} className="block text-gray-600 text-sm mt-1 hover:text-rose-600">
+                            <a
+                              href={`mailto:${seoData.business.contact.email}`}
+                              className="block text-gray-600 text-sm mt-1 hover:text-rose-600"
+                            >
                               ✉️ {seoData.business.contact.email}
                             </a>
                           </div>
@@ -576,11 +733,17 @@ const ServiceDetailModal = ({
 
                       {service.nearbyLandmarks && service.nearbyLandmarks.length > 0 && (
                         <div className="bg-gray-50 p-4 rounded-2xl">
-                          <h4 className="font-bold text-gray-800 mb-3 text-sm">Nearby Landmarks</h4>
+                          <h4 className="font-bold text-gray-800 mb-3 text-sm">
+                            Nearby Landmarks
+                          </h4>
                           <ul className="space-y-1.5">
                             {service.nearbyLandmarks.map((lm, i) => (
-                              <li key={i} className="flex items-center gap-2 text-sm text-gray-700">
-                                <span className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />{lm}
+                              <li
+                                key={i}
+                                className="flex items-center gap-2 text-sm text-gray-700"
+                              >
+                                <span className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />
+                                {lm}
                               </li>
                             ))}
                           </ul>
@@ -594,20 +757,28 @@ const ServiceDetailModal = ({
                 <div className="bg-gradient-to-r from-rose-500 via-pink-600 to-purple-600 rounded-2xl p-6 md:p-8 text-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-black/10" />
                   <div className="relative z-10">
-                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2">You deserve to feel beautiful ✨</h3>
+                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+                      Ready to book this service?
+                    </h3>
                     <p className="text-pink-100 text-sm mb-6">
-                      Explore this {service.category || 'beauty'} service at Kritika Ladies Beauty Parlour, Patna.
+                      {service.category || "Beauty"} service at{" "}
+                      {seoData.business.name}, Patna.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                       <button
-                        onClick={() => { handleAddToCart(service); onClose(); }}
+                        onClick={() => {
+                          handleAddToCart(service);
+                          onClose();
+                        }}
                         className="flex-1 bg-white text-rose-600 py-3 px-6 rounded-xl font-bold hover:scale-[1.02] transition-transform shadow-xl focus:ring-2 focus:ring-white"
                         data-gtm="modal-cta-book"
                       >
                         Book My Appointment →
                       </button>
                       <a
-                        onClick={() => trackContact('phone', 'service_final_cta')}
+                        onClick={() =>
+                          trackContact("phone", "service_final_cta")
+                        }
                         href={`tel:${seoData.business.contact.phone}`}
                         className="flex-1 bg-black/70 text-white py-3 px-6 rounded-xl font-bold hover:scale-[1.02] transition-transform border-2 border-white/30 shadow-xl flex items-center justify-center gap-2"
                       >
@@ -616,30 +787,27 @@ const ServiceDetailModal = ({
                     </div>
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                       <a
-                        onClick={() => trackContact('whatsapp', 'service_detail')}
-                        href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, '')}`}
-                        target="_blank" rel="noopener noreferrer"
+                        onClick={() =>
+                          trackContact("whatsapp", "service_detail")
+                        }
+                        href={`https://wa.me/${seoData.business.contact.whatsapp.replace(/[^0-9]/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-white/90 hover:text-white text-sm bg-green-600/30 px-3 py-1.5 rounded-xl"
                       >
                         💬 WhatsApp
                       </a>
                       <a
                         href={seoData.localSEOOptimization.localCitations.googleMaps}
-                        target="_blank" rel="noopener noreferrer"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-white/90 hover:text-white text-sm bg-blue-600/30 px-3 py-1.5 rounded-xl"
                       >
                         <MapPin className="w-3.5 h-3.5" /> Directions
                       </a>
-                      <a
-                        href={`mailto:${seoData.business.contact.email}`}
-                        className="flex items-center gap-1.5 text-white/90 hover:text-white text-sm bg-purple-600/30 px-3 py-1.5 rounded-xl"
-                      >
-                        ✉️ Email
-                      </a>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
           </motion.div>

@@ -1,60 +1,74 @@
+// src/components/blog/ViewCounter.tsx
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Eye } from 'lucide-react';
 
-export default function ViewCounter({ slug, detailed = false }: {
+interface ViewCounterProps {
   slug: string;
-  detailed?: boolean
-}) {
-  const [views, setViews] = useState<number | null>(null);
+  /** Server-rendered value; prevents a flash of "0" before the POST resolves. */
+  initialViews?: number;
+  /** When true, shows "1,234 views" instead of "1,234". */
+  detailed?: boolean;
+  /** Article page only. Fires one deduplicated POST on mount. */
+  increment?: boolean;
+  /** Text color / sizing for the wrapper. Defaults to blue. */
+  className?: string;
+  /** Override the icon size if a caller needs a different scale. */
+  iconSize?: number;
+}
+
+export default function ViewCounter({
+  slug,
+  initialViews = 0,
+  detailed = false,
+  increment = false,
+  className = 'text-blue-500',
+  iconSize,
+}: ViewCounterProps) {
+  const [views, setViews] = useState<number>(
+    Number.isFinite(initialViews) && initialViews >= 0 ? initialViews : 0
+  );
 
   useEffect(() => {
-    const fetchViews = async () => {
-      try {
-        const response = await fetch(`/api/views/${slug}`);
-        const data = await response.json();
-        setViews(data.views);
-      } catch (error) {
-        console.error('Error fetching views:', error);
-      }
-    };
+    if (!increment) return;
 
-    fetchViews();
-  }, [slug]);
+    let cancelled = false;
 
-  // Increment view count on initial load
-  useEffect(() => {
-    const incrementViews = async () => {
+    (async () => {
       try {
-        await fetch(`/api/views/${slug}`, {
+        const res = await fetch(`/api/views/${encodeURIComponent(slug)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
         });
-      } catch (error) {
-        console.error('Error incrementing views:', error);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && typeof data?.views === 'number') {
+          setViews(data.views);
+        }
+      } catch {
+        // View counting is non-critical; keep the initial value.
       }
+    })();
+
+    return () => {
+      cancelled = true;
     };
+  }, [slug, increment]);
 
-    incrementViews();
-  }, [slug]);
-
-  if (views === null) return null;
+  const size = iconSize ?? (detailed ? 16 : 14);
 
   return (
-    <div className={`flex items-center ${detailed ? 'text-sm' : ''}`}>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className={`${detailed ? 'h-4 w-4 mr-1' : 'h-5 w-5 mr-1'}`}
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-      </svg>
+    <span
+      className={`inline-flex items-center gap-1 ${className}`}
+      aria-label={`${views.toLocaleString('en-IN')} views`}
+    >
+      <Eye size={size} aria-hidden="true" />
       <span>
-        {views} {detailed ? 'views' : ''}
+        {views.toLocaleString('en-IN')}
+        {detailed ? ' views' : ''}
       </span>
-    </div>
+    </span>
   );
 }

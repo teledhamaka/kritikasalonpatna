@@ -11,6 +11,7 @@
 //     tabs or another Supabase project open
 // ============================================================
 import { createBrowserClient } from '@supabase/ssr';
+import { AUTH_COOKIE_NAME } from './config';
 
 export function createClient() {
   return createBrowserClient(
@@ -21,9 +22,11 @@ export function createClient() {
         persistSession:    true,   // keep session across browser restarts
         autoRefreshToken:  true,   // silently refresh before expiry
         detectSessionInUrl: true,  // parse token from URL hash after redirect
-        storageKey: 'kritika-salon-auth', // namespaced localStorage key
+        storageKey: AUTH_COOKIE_NAME, // namespaced key (same name the server reads)
         flowType: 'pkce',          // PKCE is more secure + works in Safari
       },
+      // Same cookie name as lib/supabase/server.ts so API routes can read the session.
+      cookieOptions: { name: AUTH_COOKIE_NAME },
     }
   );
 }

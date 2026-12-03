@@ -6,7 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Gift, TrendingUp, Copy, Share2, Check, Loader, Award, Users, Clock,
   Instagram, Twitter, MessageCircle, Mail, X, ExternalLink } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '@/lib/supabase/client';
+import { useRequireAuth } from '@/hooks/useRequireAuth';
+import { SITE_URL } from '@/lib/site';
 
 interface LoyaltyTier {
   id: string;
@@ -106,13 +108,11 @@ export default function LoyaltyPage() {
     }
   ];
 
+  useRequireAuth();
+
   useEffect(() => {
-    if (!isLoggedIn) {
-      router.push('/login');
-      return
-    } else {
-      fetchLoyaltyData();
-    }
+    if (isLoggedIn) fetchLoyaltyData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoggedIn]);
 
   const fetchLoyaltyData = async () => {
@@ -206,8 +206,8 @@ export default function LoyaltyPage() {
   };
 
   const handleShareReferral = async (platform: string) => {
-    const shareUrl = `${window.location.origin}/signup?ref=${userReferralCode}`;
-    const shareText = `Join SALONIC with my referral code ${userReferralCode} and get 200 bonus points on your first booking! 💄✨`;
+    const shareUrl = `${SITE_URL}/signup?ref=${userReferralCode}`;
+    const shareText = `Join Kritika Salon with my referral code ${userReferralCode} and get 200 bonus points on your first booking! 💄✨`;
 
     switch (platform) {
       case 'whatsapp':
@@ -221,7 +221,7 @@ export default function LoyaltyPage() {
         window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`, '_blank');
         break;
       case 'email':
-        window.location.href = `mailto:?subject=${encodeURIComponent('Join SALONIC')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
+        window.location.href = `mailto:?subject=${encodeURIComponent('Join Kritika Salon')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
         break;
       default:
         navigator.clipboard.writeText(shareUrl);
@@ -230,48 +230,22 @@ export default function LoyaltyPage() {
     }
   };
 
+  // Redemption is validated and applied server-side (rpc redeem_reward, see
+  // supabase/auth-hardening.sql). The browser can no longer edit points directly.
   const handleRedeemReward = async (reward: Reward) => {
     if (!profile || profile.loyalty_points < reward.points_required) return;
 
     setRedeeming(reward.id);
     try {
-      const { error } = await supabase
-        .from('reward_redemptions')
-        .insert({
-          user_id: profile.id,
-          reward_type: 'discount',
-          reward_name: reward.name,
-          points_redeemed: reward.points_required,
-          discount_amount: reward.discount_amount,
-          status: 'active',
-          expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30 days
-        });
-
-      if (!error) {
-        // Update user points
-        await supabase
-          .from('profiles')
-          .update({ 
-            loyalty_points: profile.loyalty_points - reward.points_required,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', profile.id);
-
-        // Create transaction
-        await supabase
-          .from('loyalty_transactions')
-          .insert({
-            user_id: profile.id,
-            transaction_type: 'redeemed',
-            points: -reward.points_required,
-            description: `Redeemed: ${reward.name}`,
-            related_amount: reward.discount_amount
-          });
-
-        await refreshProfile();
-        await fetchLoyaltyData();
-        alert(`Successfully redeemed ${reward.name}! Check your rewards in the cart.`);
+      const { data, error } = await supabase.rpc('redeem_reward', { p_reward_id: reward.id });
+      if (error || !data?.ok) {
+        const reason = data?.error === 'insufficient_points' ? 'Not enough points for this reward.' : 'Failed to redeem reward. Please try again.';
+        alert(reason);
+        return;
       }
+      await refreshProfile();
+      await fetchLoyaltyData();
+      alert(`Successfully redeemed ${reward.name}! Check your rewards in the cart.`);
     } catch (error) {
       console.error('Error redeeming reward:', error);
       alert('Failed to redeem reward. Please try again.');

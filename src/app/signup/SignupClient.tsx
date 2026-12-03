@@ -1,35 +1,7 @@
 'use client';
 
-// ============================================================
-// FILE: app/signup/SignupClient.tsx
-//
-// PHILOSOPHY CHANGE (most important):
-//   OLD: 2-step form collecting name + email + password +
-//        mobile + DOB + marital status + anniversary
-//   NEW: Single step — name + email + password. DONE.
-//
-//   Everything else is collected PROGRESSIVELY:
-//     • Phone     → during first booking ("for reminders")
-//     • DOB       → after first login ("unlock birthday offers")
-//     • Anniversary → during bridal promotions
-//
-//   WHY THIS CONVERTS BETTER FOR SALON AUDIENCE:
-//   Instagram-generation users abandon long forms instantly.
-//   A 2-step form on mobile with 7+ fields will lose 60-80%
-//   of signups. Google-first is even better (zero fields).
-//   The minimal email form is only for users who actively
-//   choose NOT to use Google.
-//
-// KEY CHANGES vs original:
-//   ✅ Single step only (no step 2 upfront)
-//   ✅ Google is primary CTA with instant loading state
-//   ✅ Password: min 6 chars, no complexity enforcement
-//      (we are a salon, not a bank)
-//   ✅ DOB and marital status REMOVED from signup
-//      (collected via progressive profiling hooks after booking)
-//   ✅ Inline errors (no redirect)
-//   ✅ After signup: welcome toast → automatic redirect (no verify wall)
-// ============================================================
+// app/signup/SignupClient.tsx — one-step signup (name, email, password) or Google.
+// Phone / birthday are collected later (profile & first booking).
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -38,13 +10,15 @@ import { motion } from 'framer-motion';
 import {
   Eye, EyeOff, Mail, Lock, User as UserIcon, X, ArrowLeft,
 } from 'lucide-react';
-import { FcGoogle } from 'react-icons/fc';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/ui/Toast';
+import { safeRedirectPath } from '@/lib/auth/redirect';
+import { MIN_PASSWORD_LENGTH } from '@/lib/profile-validation';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 
 // Simple password strength — 3 levels, no complexity gatekeeping
 function pwStrength(pw: string): 0 | 1 | 2 | 3 {
-  if (pw.length < 6) return 0;
+  if (pw.length < MIN_PASSWORD_LENGTH) return 0;
   let s = 0;
   if (pw.length >= 8)       s++;
   if (/[A-Z]/.test(pw))     s++;
@@ -59,7 +33,7 @@ const STRENGTH_TEXT  = ['text-[#9B2335]', 'text-gold-deep', 'text-rose-brand', '
 export default function SignupClient() {
   const router        = useRouter();
   const searchParams  = useSearchParams();
-  const { signUp, signInWithGoogle, isLoggedIn, isInitializing,
+  const { signUp, isLoggedIn, isInitializing,
           loading, googleLoading } = useAuth();
   const { success } = useToast();
 
@@ -68,61 +42,45 @@ export default function SignupClient() {
   const [password,     setPassword]     = useState('');
   const [showPw,       setShowPw]       = useState(false);
   const [error,        setError]        = useState('');
+  const [verifyEmail,  setVerifyEmail]  = useState<string | null>(null);
 
   const strength = pwStrength(password);
 
-  const getRedirect = () => {
-    const value = searchParams.get('redirect');
-    return value && value.startsWith('/') && !value.startsWith('//') ? value : '/';
-  };
+  const redirectTo = safeRedirectPath(searchParams.get('redirect'));
+  const rawRef = searchParams.get('ref') ?? '';
+  const referralCode = /^[A-Za-z0-9_-]{4,32}$/.test(rawRef) ? rawRef : undefined;
 
   // Redirect if already logged in
   useEffect(() => {
-    if (!isInitializing && isLoggedIn) router.replace(getRedirect());
-  }, [isLoggedIn, isInitializing, router, searchParams]);
-
-  // Handle error from /auth/callback (Google failed)
-  useEffect(() => {
-    const msg = searchParams.get('msg');
-    if (msg === 'google_failed') {
-      setError('Google sign-up failed. Please try again or use email.');
-      window.history.replaceState({}, '', '/signup');
-    }
-  }, [searchParams]);
-
-  const handleGoogle = async () => {
-    setError('');
-    const { error: googleErr } = await signInWithGoogle(getRedirect());
-    if (googleErr) setError(googleErr);
-    // Otherwise redirect is in-flight — googleLoading handles UX
-  };
+    if (!isInitializing && isLoggedIn) router.replace(redirectTo);
+  }, [isLoggedIn, isInitializing, router, redirectTo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const name = firstName.trim();
     if (!name)                   return setError('Tell us your name 💕');
     if (!/\S+@\S+\.\S+/.test(email)) return setError('Enter a valid email address.');
-    if (password.length < 6)     return setError('Password must be at least 6 characters.');
+    if (password.length < MIN_PASSWORD_LENGTH) return setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
 
     setError('');
-    const { error: signupErr } = await signUp({
+    const { error: signupErr, needsVerification } = await signUp({
       email:     email.trim(),
       password,
       firstName: name,
+      referralCode,
+      next:      redirectTo,
     });
 
-    if (signupErr) {
-      if (signupErr.includes('already registered')) {
-        setError('This email is already registered. Try signing in 💕');
-      } else {
-        setError(signupErr);
-      }
+    if (signupErr) { setError(signupErr); return; }
+
+    if (needsVerification) {
+      // Email confirmation is on: no session yet, so don't pretend the user is logged in.
+      setVerifyEmail(email.trim());
       return;
     }
 
-    // onAuthStateChange fires → isLoggedIn becomes true → useEffect redirects
+    // Session exists → onAuthStateChange sets isLoggedIn → effect above redirects
     success('Welcome to Kritika Salon! 🌸');
-    router.replace(getRedirect());
   };
 
   if (isInitializing) {
@@ -130,6 +88,23 @@ export default function SignupClient() {
       <div className="min-h-screen bg-cream flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-rose-brand/30 border-t-rose-brand
           rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (verifyEmail) {
+    return (
+      <div className="min-h-screen bg-cream flex items-center justify-center p-4">
+        <div className="w-full max-w-sm bg-white rounded-3xl shadow-brand-lg border border-[rgba(184,102,122,0.1)] p-7 text-center">
+          <div className="text-4xl mb-3">📧</div>
+          <h1 className="font-serif text-2xl text-plum">Check your email</h1>
+          <p className="mt-2 text-sm text-plum-light">
+            We sent a confirmation link to <strong>{verifyEmail}</strong>. Open it to activate your account.
+          </p>
+          <Link href="/login" className="mt-5 inline-block text-sm text-rose-brand font-medium">
+            Back to sign in
+          </Link>
+        </div>
       </div>
     );
   }
@@ -170,37 +145,7 @@ export default function SignupClient() {
           <div className="p-6 space-y-4">
 
             {/* ── Google CTA — PRIMARY ────────────────────────────── */}
-            <button
-              onClick={handleGoogle}
-              disabled={isRedirecting || loading}
-              className="relative w-full flex items-center justify-center gap-3 py-3.5
-                rounded-xl bg-cream border border-[rgba(184,102,122,0.2)]
-                text-[13px] text-plum font-medium
-                hover:border-rose-brand hover:bg-blush
-                active:scale-[0.99] transition-all duration-200
-                disabled:opacity-60 overflow-hidden"
-            >
-              {isRedirecting && (
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r
-                    from-transparent via-white/40 to-transparent"
-                  animate={{ x: ['-100%', '100%'] }}
-                  transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-                />
-              )}
-              {isRedirecting ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-plum/30 border-t-plum
-                    rounded-full animate-spin" />
-                  Opening Google…
-                </>
-              ) : (
-                <>
-                  <FcGoogle className="w-5 h-5 flex-shrink-0" />
-                  Sign up with Google
-                </>
-              )}
-            </button>
+            <GoogleSignInButton text="signup_with" disabled={loading} onError={setError} />
 
             {/* Inline error */}
             {error && (
@@ -279,7 +224,7 @@ export default function SignupClient() {
                     onChange={e => { setPassword(e.target.value); setError(''); }}
                     disabled={isRedirecting}
                     required
-                    placeholder="Min 6 characters"
+                    placeholder={`Min ${MIN_PASSWORD_LENGTH} characters`}
                     autoComplete="new-password"
                     className="inp pl-10 pr-11"
                   />

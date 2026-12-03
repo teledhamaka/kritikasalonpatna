@@ -1,276 +1,157 @@
-// ==========================================
-// FILE: lib/auth/authService.ts
-// ==========================================
-import { supabase, supabaseAdmin } from '@/lib/supabase';
-import jwt from 'jsonwebtoken';
+// src/lib/auth/authService.ts
+//
+// Server-side auth for the /api/auth/* routes (used by the Flutter app and any
+// non-browser client). Supabase Auth is the ONLY identity system, exactly like the
+// web front end (context/AuthContext.tsx). There is no custom JWT any more:
+//   - browsers get Supabase's own cookie (same name as the browser client),
+//   - mobile clients get the Supabase session in the JSON body and send it back
+//     as `Authorization: Bearer <access_token>` (see lib/auth/api-session.ts).
+import 'server-only';
+import type { Session, User } from '@supabase/supabase-js';
+import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { siteUrl } from '@/lib/api-helpers';
+import { pickPublicProfile, profileSeedFromAuthUser } from '@/lib/profile-fields';
 
-const JWT_SECRET = process.env.JWT_SECRET!;
-const TOKEN_EXPIRY = '7d';
+export interface SessionPayload {
+  access_token: string;
+  refresh_token: string;
+  token_type: string;
+  expires_in: number;
+  expires_at: number | null;
+}
 
-export interface CustomAuthToken {
-  userId: string;
-  email: string;
-  exp: number;
+export function toSessionPayload(session: Session | null): SessionPayload | null {
+  if (!session) return null;
+  return {
+    access_token: session.access_token,
+    refresh_token: session.refresh_token,
+    token_type: session.token_type,
+    expires_in: session.expires_in,
+    expires_at: session.expires_at ?? null,
+  };
 }
 
 export class AuthService {
-  // Generate custom JWT token
-  static generateToken(userId: string, email: string): string {
-    return jwt.sign(
-      { userId, email },
-      JWT_SECRET,
-      { expiresIn: TOKEN_EXPIRY }
-    );
-  }
-
-  // Verify custom JWT token
-  static verifyToken(token: string): CustomAuthToken | null {
-    try {
-      return jwt.verify(token, JWT_SECRET) as CustomAuthToken;
-    } catch {
-      return null;
-    }
-  }
-
-  // --- Helper to safely get the admin client ---
-  private static getAdminClient() {
-    if (!supabaseAdmin) {
-      throw new Error('Supabase admin client not available. Check SERVICE_ROLE_KEY.');
-    }
-    return supabaseAdmin;
-  }
-
-  // Email/Password Login
+  /** Email + password. Uses the cookie-aware client so a browser caller is logged in too. */
   static async loginWithEmail(email: string, password: string) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
+    const supabase = await createServerClient();
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    if (!data.user) throw new Error('Login failed');
-
-    const token = this.generateToken(data.user.id, data.user.email!);
-
-    return {
-      user: data.user,
-      token,
-      session: data.session,
-    };
+    if (!data.user || !data.session) throw new Error('Login failed');
+    return { user: data.user, session: data.session };
   }
 
-  // Email/Password Signup
-  static async signupWithEmail(
-    email: string,
-    password: string,
-    userData: any
-  ) {
+  /**
+   * Native Google Sign-In (Flutter `google_sign_in` / web One Tap): exchange the Google
+   * ID token for a Supabase session. Replaces the old server-side OAuth code flow
+   * (/api/auth/google + /callback), which duplicated the web Google sign-in (components/auth/GoogleSignInButton).
+   */
+  static async loginWithGoogleIdToken(idToken: string, nonce?: string) {
+    const supabase = await createServerClient();
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'google',
+      token: idToken,
+      ...(nonce ? { nonce } : {}),
+    });
+    if (error) throw error;
+    if (!data.user || !data.session) throw new Error('Login failed');
+    return { user: data.user, session: data.session };
+  }
+
+  /**
+   * Sign-up. `metadata` becomes auth user_metadata; the profile row is seeded from it by
+   * the same function the browser uses (profileSeedFromAuthUser), so both paths agree.
+   */
+  static async signupWithEmail(email: string, password: string, metadata: Record<string, unknown>) {
+    const supabase = await createServerClient();
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { 
-        data: userData,
-        emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`
+      options: {
+        data: { ...metadata, signup_method: 'email' },
+        emailRedirectTo: `${siteUrl()}/auth/callback?next=/`,
       },
     });
-
     if (error) throw error;
     if (!data.user) throw new Error('Signup failed');
 
-    await this.createProfile(data.user.id, email, userData);
+    // Supabase hides "email already exists" by returning a user with no identities.
+    if (data.user.identities?.length === 0) throw new Error('User already registered');
 
-    const token = this.generateToken(data.user.id, data.user.email!);
-
-    return {
-      user: data.user,
-      token,
-      session: data.session,
-    };
+    await this.ensureProfile(data.user);
+    return { user: data.user, session: data.session, needsVerification: !data.session };
   }
 
-  // Google OAuth Login
-  static async loginWithGoogle(googleIdToken: string) {
-    try {
-      const { data, error } = await supabase.auth.signInWithIdToken({
-        provider: 'google',
-        token: googleIdToken,
-      });
-
-      if (error) throw error;
-      if (!data.user) throw new Error('Login failed');
-
-      const userId = data.user.id;
-      const email = data.user.email!;
-
-      // Use the safe admin client
-      const admin = this.getAdminClient();
-
-      const { data: existingProfile } = await admin
-        .from('profiles')
-        .select('id')
-        .eq('id', userId)
-        .single();
-
-      if (!existingProfile) {
-        const googleUser = await this.verifyGoogleToken(googleIdToken);
-        await this.createProfile(userId, email, {
-          full_name: googleUser?.name || data.user.user_metadata?.full_name,
-          first_name: googleUser?.given_name || data.user.user_metadata?.given_name,
-          last_name: googleUser?.family_name || data.user.user_metadata?.family_name,
-          profile_image_url: googleUser?.picture || data.user.user_metadata?.avatar_url,
-          signup_method: 'google',
-        });
-      }
-
-      const token = this.generateToken(userId, email);
-
-      return { userId, email, token };
-    } catch (error) {
-      console.error('Google login error:', error);
-      throw error;
-    }
+  /** Create the profiles row if it does not exist yet. Never overwrites an existing row. */
+  static async ensureProfile(user: User) {
+    const admin = createAdminClient();
+    const { error } = await admin
+      .from('profiles')
+      .upsert(profileSeedFromAuthUser(user), { onConflict: 'id', ignoreDuplicates: true });
+    if (error) throw error;
+    return this.getProfile(user.id);
   }
 
-  // Create user profile
-  static async createProfile(userId: string, email: string, userData: any) {
-    try {
-      const profileData = {
-        id: userId,
-        email,
-        full_name: userData.full_name || email.split('@')[0],
-        first_name: userData.first_name || userData.full_name?.split(' ')[0] || '',
-        last_name: userData.last_name || userData.full_name?.split(' ').slice(1).join(' ') || '',
-        phone: userData.phone || null,
-        birthday: userData.birthday || null,
-        anniversary_date: userData.anniversary_date || null,
-        marital_status: userData.marital_status || 'single',
-        profile_image_url: userData.profile_image_url || null,
-        signup_method: userData.signup_method || 'email',
-        loyalty_points: 0,
-        total_bookings: 0,
-        total_spent: 0,
-        login_count: 1,
-        membership_tier: 'Bronze',
-        is_premium: false,
-        wallet_balance: 0,
-        total_referrals: 0,
-        last_login_at: new Date().toISOString(),
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
-
-      const admin = this.getAdminClient();
-
-      const { error } = await admin
-        .from('profiles')
-        .upsert(profileData, { onConflict: 'id' });
-
-      if (error) {
-        console.error('Profile creation error:', error);
-        throw error;
-      }
-    } catch (error) {
-      console.error('Error in createProfile:', error);
-      throw error;
-    }
-  }
-
-  // Verify Google token
-  private static async verifyGoogleToken(idToken: string) {
-    try {
-      const response = await fetch(
-        `https://oauth2.googleapis.com/tokeninfo?id_token=${idToken}`
-      );
-      
-      if (!response.ok) {
-        throw new Error('Invalid Google token');
-      }
-
-      const data = await response.json();
-
-      if (data.error) {
-        throw new Error('Invalid Google token');
-      }
-
-      return {
-        email: data.email,
-        email_verified: data.email_verified === 'true' || data.email_verified === true,
-        name: data.name,
-        given_name: data.given_name,
-        family_name: data.family_name,
-        picture: data.picture,
-      };
-    } catch (error) {
-      console.error('Google token verification error:', error);
-      throw new Error('Failed to verify Google token');
-    }
-  }
-
-  // Get user profile
+  /** Public view of a profile (legacy credential columns can never leave the server). */
   static async getProfile(userId: string) {
-    const admin = this.getAdminClient();
+    const admin = createAdminClient();
+    const { data, error } = await admin.from('profiles').select('*').eq('id', userId).single();
+    if (error) throw error;
+    return pickPublicProfile(data);
+  }
+
+  static async updateProfile(userId: string, updates: Record<string, unknown>) {
+    const admin = createAdminClient();
     const { data, error } = await admin
       .from('profiles')
+      .update({ ...updates, updated_at: new Date().toISOString() })
+      .eq('id', userId)
       .select('*')
-      .eq('id', userId)
       .single();
-
     if (error) throw error;
-    return data;
+    return pickPublicProfile(data);
   }
 
-  // Update user profile
-  static async updateProfile(userId: string, updates: any) {
-    const admin = this.getAdminClient();
-    const { data, error } = await admin
-      .from('profiles')
-      .update({
-        ...updates,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', userId)
-      .select()
-      .single();
-
-    if (error) throw error;
-    return data;
-  }
-
-  // Update login stats
+  /** Best-effort, same bookkeeping the browser does after signIn. */
   static async updateLoginStats(userId: string) {
-    const admin = this.getAdminClient();
-
-    const { data: profile } = await admin
-      .from('profiles')
-      .select('login_count')
-      .eq('id', userId)
-      .single();
-
-    await admin
-      .from('profiles')
-      .update({
-        login_count: (profile?.login_count || 0) + 1,
-        last_login_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', userId);
+    try {
+      const admin = createAdminClient();
+      const { data } = await admin.from('profiles').select('login_count').eq('id', userId).maybeSingle();
+      if (!data) return;
+      await admin
+        .from('profiles')
+        .update({ login_count: (data.login_count ?? 0) + 1, last_login_at: new Date().toISOString() })
+        .eq('id', userId);
+    } catch (error) {
+      console.warn('Login stats not updated:', error);
+    }
   }
 
-  // Password reset
+  /**
+   * Sends the reset e-mail. The link lands on /auth/callback (which exchanges the code / token
+   * hash) and then /reset-password - the same path the web form uses.
+   * Uses the cookie-aware client so the PKCE verifier is stored for the same browser.
+   * Mobile apps should call supabase_flutter's resetPasswordForEmail directly (deep link).
+   */
   static async resetPassword(email: string) {
+    const supabase = await createServerClient();
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/reset-password`,
+      redirectTo: `${siteUrl()}/auth/callback?next=/reset-password`,
     });
-
     if (error) throw error;
   }
 
-  // Update password
-  static async updatePassword(newPassword: string) {
-    const { error } = await supabase.auth.updateUser({
-      password: newPassword,
-    });
-
-    if (error) throw error;
+  static async signOut(accessToken?: string | null) {
+    const supabase = await createServerClient();
+    await supabase.auth.signOut();
+    if (accessToken) {
+      // Bearer clients have no cookie; revoke their refresh token server-side.
+      try {
+        await createAdminClient().auth.admin.signOut(accessToken, 'local');
+      } catch {
+        /* token already invalid */
+      }
+    }
   }
 }

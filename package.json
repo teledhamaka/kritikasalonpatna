@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@google/genai": "^2.21.0",
+    "@mediapipe/tasks-vision": "^1.2.3",
     "@next/eslint-plugin-next": "^16.3.5",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.104.0",

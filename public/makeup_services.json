@@ -4,1326 +4,3015 @@
     "title": "Basic Party Makeup | Simple & Neat Look",
     "slug": "basic-party-makeup",
     "category": "Quick Makeup",
-    "categorySlug": "quick-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/party_basic.webp",
-    "description": "Simple and neat makeup with natural glow and light coverage. Perfect for college, small functions and quick ready looks near Bhootnath Road.",
-    "shortDescription": "Simple party makeup with natural glow and light coverage.",
+    "description": "Simple, neat makeup with a natural-looking glow and light coverage. Suitable for college, small functions and quick-ready looks near Bhootnath Road.",
+    "shortDescription": "Simple party makeup with a natural-looking glow and light coverage.",
     "price": 999,
     "originalPrice": 1500,
     "priceCurrency": "INR",
     "discountPercentage": 33,
     "isHomepage": true,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.6,
-    "reviewCount": 123,
-    "bookingCount": 150,
-    "keyIngredients": ["CC Cream", "Metallic Eyeshadow", "Tinted Lip Balm", "Liquid Highlighter"],
-    "benefits": ["Quick application for busy schedules", "Natural enhancement", "Easy removal", "Fresh look"],
+    "keyIngredients": [
+      "CC Cream",
+      "Metallic Eyeshadow",
+      "Tinted Lip Balm",
+      "Liquid Highlighter"
+    ],
+    "benefits": [
+      "Quick application for busy schedules",
+      "Natural enhancement",
+      "Easy removal",
+      "Fresh look"
+    ],
     "precautions": "Come with clean, moisturized face.",
     "aftercare": "Gentle foaming cleanser and light moisturizer.",
     "faqs": [
-      {"question": "Can I request bold lips instead of tinted?", "answer": "Yes, color customization available."},
-      {"question": "How long does this makeup take?", "answer": "30-45 minutes."},
-      {"question": "Is it easy to remove?", "answer": "Yes, lightweight formulas remove easily with regular cleanser."}
+      {
+        "question": "Can I request bold lips instead of tinted?",
+        "answer": "Lip colour can be customized based on the available shades."
+      },
+      {
+        "question": "How long does this makeup take?",
+        "answer": "Usually around 30–45 minutes; timing depends on the requested look."
+      },
+      {
+        "question": "Is it easy to remove?",
+        "answer": "Use a suitable makeup remover; removal may vary by product and application."
+      }
     ],
-    "seoKeywords": ["basic party makeup", "quick makeup", "simple party look", "casual makeup"],
-    "targetAudience": ["Casual party-goers", "College students", "Kitty party attendees"],
-    "idealFor": ["Birthday parties", "College events", "Kitty parties", "Casual gatherings"],
-    "whatsIncluded": ["CC cream application", "Metallic eyeshadow", "Tinted lip balm", "Liquid highlighter", "Basic grooming"],
-    "whatsNotIncluded": ["False lashes", "Contouring", "Airbrush", "Hair styling"],
+    "seoKeywords": [
+      "basic party makeup",
+      "quick makeup",
+      "simple party look",
+      "casual makeup"
+    ],
+    "targetAudience": [
+      "Casual party-goers",
+      "College students",
+      "Kitty party attendees"
+    ],
+    "idealFor": [
+      "Birthday parties",
+      "College events",
+      "Kitty parties",
+      "Casual gatherings"
+    ],
+    "whatsIncluded": [
+      "CC cream application",
+      "Metallic eyeshadow",
+      "Tinted lip balm",
+      "Liquid highlighter",
+      "Basic grooming"
+    ],
+    "whatsNotIncluded": [
+      "False lashes",
+      "Contouring",
+      "Airbrush",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "False Lashes", "price": 300},
-      {"name": "Simple Contouring", "price": 400},
-      {"name": "Basic Hair Styling", "price": 800},
-      {"name": "Premium Brand Foundation (MAC/Huda Beauty)", "price": 500}
+      {
+        "name": "False Lashes",
+        "price": 300
+      },
+      {
+        "name": "Simple Contouring",
+        "price": 400
+      },
+      {
+        "name": "Basic Hair Styling",
+        "price": 800
+      },
+      {
+        "name": "Premium Foundation Upgrade",
+        "price": 500
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road", "BH Colony", "Bahadurpur Housing Colony", "Patna Bypass", "Bairia Bus Stand", "Zero Mile"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road",
+      "BH Colony",
+      "Bahadurpur Housing Colony",
+      "Patna Bypass",
+      "Bairia Bus Stand",
+      "Zero Mile"
+    ],
     "url": "/makeup/basic-party-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Year-round", "Casual events"],
+    "seasonalTags": [
+      "Year-round",
+      "Casual events"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 6 hours before"
+    "cancellationPolicy": "Free cancellation up to 6 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "soft-glam-makeup",
     "title": "Soft Glam Makeup | Subtle Party Look",
     "slug": "soft-glam-makeup",
     "category": "Quick Makeup",
-    "categorySlug": "quick-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/date_night_glam.webp",
-    "description": "Soft glam look with smooth base, subtle eye makeup and natural lips. Ideal for birthdays and casual events near Bhootnath Road.",
-    "shortDescription": "Soft glam with smooth base and subtle eye makeup.",
+    "description": "Soft glam makeup with an even-looking base, subtle eye makeup and natural lip shades. Suitable for birthdays and casual events near Bhootnath Road.",
+    "shortDescription": "Soft glam with an even-looking base and subtle eye makeup.",
     "price": 1299,
     "originalPrice": 1800,
     "priceCurrency": "INR",
     "discountPercentage": 28,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": true,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.7,
-    "reviewCount": 134,
-    "bookingCount": 180,
-    "keyIngredients": ["Dewy Foundation", "Shimmer Eyeshadow", "Nude Lip Stain", "Liquid Highlighter"],
-    "benefits": ["Natural radiance", "Quick application", "Daytime-appropriate glam", "Complements traditional outfits"],
+    "keyIngredients": [
+      "Dewy Foundation",
+      "Shimmer Eyeshadow",
+      "Nude Lip Stain",
+      "Liquid Highlighter"
+    ],
+    "benefits": [
+      "Natural radiance",
+      "Quick application",
+      "Daytime-appropriate glam",
+      "Complements traditional outfits"
+    ],
     "precautions": "Avoid heavy powder products. Disclose any eye sensitivities.",
     "aftercare": "Gently cleanse with milk cleanser. Apply light moisturizer.",
     "faqs": [
-      {"question": "Can I upgrade to false lashes?", "answer": "Yes, available at additional ₹500."},
-      {"question": "Is this suitable for mature skin?", "answer": "Yes, dewy formulas work well for mature skin."}
+      {
+        "question": "Can I upgrade to false lashes?",
+        "answer": "False lashes may be added for an additional ₹500."
+      },
+      {
+        "question": "Is this suitable for mature skin?",
+        "answer": "A soft, dewy finish can be adapted for mature skin; suitability depends on skin preparation and product selection."
+      }
     ],
-    "seoKeywords": ["soft glam makeup", "subtle party look", "birthday makeup", "casual event makeup"],
-    "targetAudience": ["Young couples", "Daytime events", "Budget-conscious", "Students"],
-    "idealFor": ["Home ceremonies", "Small gatherings", "College events", "Quick functions"],
-    "whatsIncluded": ["Dewy foundation", "Shimmer eyeshadow", "Nude lip color", "Natural highlighting", "Basic grooming"],
-    "whatsNotIncluded": ["False lashes", "Contouring", "Airbrush", "Hair styling"],
+    "seoKeywords": [
+      "soft glam makeup",
+      "subtle party look",
+      "birthday makeup",
+      "casual event makeup"
+    ],
+    "targetAudience": [
+      "Young women",
+      "Daytime event attendees",
+      "Budget-conscious clients",
+      "Students"
+    ],
+    "idealFor": [
+      "Home ceremonies",
+      "Small gatherings",
+      "College events",
+      "Quick functions"
+    ],
+    "whatsIncluded": [
+      "Dewy foundation",
+      "Shimmer eyeshadow",
+      "Nude lip color",
+      "Natural highlighting",
+      "Basic grooming"
+    ],
+    "whatsNotIncluded": [
+      "False lashes",
+      "Contouring",
+      "Airbrush",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "False Lashes", "price": 500},
-      {"name": "Simple Hair Styling", "price": 1000},
-      {"name": "Basic Contouring", "price": 500},
-      {"name": "Premium Lipstick (MAC/Charlotte Tilbury)", "price": 300}
+      {
+        "name": "False Lashes",
+        "price": 500
+      },
+      {
+        "name": "Simple Hair Styling",
+        "price": 1000
+      },
+      {
+        "name": "Basic Contouring",
+        "price": 500
+      },
+      {
+        "name": "Premium Lip Colour Upgrade",
+        "price": 300
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road", "BH Colony", "Bahadurpur Housing Colony", "Patna Bypass", "Bairia Bus Stand", "Zero Mile"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road",
+      "BH Colony",
+      "Bahadurpur Housing Colony",
+      "Patna Bypass",
+      "Bairia Bus Stand",
+      "Zero Mile"
+    ],
     "url": "/makeup/soft-glam-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Morning functions", "Home ceremonies", "College events"],
+    "seasonalTags": [
+      "Morning functions",
+      "Home ceremonies",
+      "College events"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 12 hours before"
+    "cancellationPolicy": "Free cancellation up to 12 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "no-makeup-natural-look",
     "title": "No-Makeup Natural Look | Clean & Fresh",
     "slug": "no-makeup-natural-look",
     "category": "Quick Makeup",
-    "categorySlug": "quick-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/no_makeup.webp",
-    "description": "Clean and natural makeup that enhances your features without heavy layers. Suitable for office, college and daily wear.",
-    "shortDescription": "Natural no-makeup look for professional and daily wear.",
+    "description": "Light, natural-looking makeup that enhances features without heavy layers. Suitable for office, college and everyday wear.",
+    "shortDescription": "A natural-looking makeup style for professional and everyday wear.",
     "price": 1299,
     "originalPrice": 1800,
     "priceCurrency": "INR",
     "discountPercentage": 28,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.6,
-    "reviewCount": 128,
-    "bookingCount": 140,
-    "keyIngredients": ["Skin Tints", "Cream Blushes", "Brow Gel", "Tinted Moisturizer"],
-    "benefits": ["Fresh, natural appearance", "Lightweight", "Perfect for interviews", "Easy maintenance"],
+    "keyIngredients": [
+      "Skin Tints",
+      "Cream Blushes",
+      "Brow Gel",
+      "Tinted Moisturizer"
+    ],
+    "benefits": [
+      "Fresh, natural-looking appearance",
+      "Lightweight application",
+      "Can be adapted for interview looks",
+      "Simple touch-up options"
+    ],
     "precautions": "Skin should be well-moisturized.",
     "aftercare": "Easy to touch up with minimal products.",
     "faqs": [
-      {"question": "Will it cover imperfections?", "answer": "Yes, with strategic coverage techniques."},
-      {"question": "Good for mature skin?", "answer": "Excellent, doesn't settle into lines."},
-      {"question": "How long does it last?", "answer": "All day with minimal touch-ups."}
+      {
+        "question": "Will it cover imperfections?",
+        "answer": "Coverage can be adjusted, although some imperfections may remain visible."
+      },
+      {
+        "question": "Is it suitable for mature skin?",
+        "answer": "A light finish can be adapted for mature skin; how it sits depends on skin texture, preparation and products."
+      },
+      {
+        "question": "How long does it last?",
+        "answer": "Wear time varies with skin type, preparation, products, weather and activity; touch-ups may be needed."
+      }
     ],
-    "seoKeywords": ["no makeup makeup", "natural makeup look", "professional makeup", "subtle makeup"],
-    "targetAudience": ["Working professionals", "Interview candidates", "Natural look lovers"],
-    "idealFor": ["Office", "Job interviews", "Daytime meetings", "Casual outings"],
-    "whatsIncluded": ["Skin tint", "Cream blush", "Brow gel", "Tinted moisturizer", "Natural enhancement"],
-    "whatsNotIncluded": ["Full coverage", "False lashes", "Heavy contouring"],
+    "seoKeywords": [
+      "no makeup makeup",
+      "natural makeup look",
+      "professional makeup",
+      "subtle makeup"
+    ],
+    "targetAudience": [
+      "Working professionals",
+      "Interview candidates",
+      "Natural look lovers"
+    ],
+    "idealFor": [
+      "Office",
+      "Job interviews",
+      "Daytime meetings",
+      "Casual outings"
+    ],
+    "whatsIncluded": [
+      "Skin tint",
+      "Cream blush",
+      "Brow gel",
+      "Tinted moisturizer",
+      "Natural enhancement"
+    ],
+    "whatsNotIncluded": [
+      "Full coverage",
+      "False lashes",
+      "Heavy contouring"
+    ],
     "addOns": [
-      {"name": "Brow Shaping", "price": 300},
-      {"name": "Lash Tint", "price": 400},
-      {"name": "Premium Skin Tint (Laura Mercier)", "price": 600}
+      {
+        "name": "Brow Shaping",
+        "price": 300
+      },
+      {
+        "name": "Lash Tint",
+        "price": 400
+      },
+      {
+        "name": "Premium Skin Tint Upgrade",
+        "price": 600
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road", "BH Colony"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road",
+      "BH Colony"
+    ],
     "url": "/makeup/no-makeup-natural-look",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Professional settings", "Year-round", "Daytime events"],
+    "seasonalTags": [
+      "Professional settings",
+      "Year-round",
+      "Daytime events"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 6 hours before"
+    "cancellationPolicy": "Free cancellation up to 6 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "quick-touchup-makeup",
-    "title": "Quick Touch-Up Makeup | Instant Freshness",
+    "title": "Quick Touch-Up Makeup | Fresh, Light Finish",
     "slug": "quick-touchup-makeup",
     "category": "Quick Makeup",
-    "categorySlug": "quick-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/quick_touchup.webp",
-    "description": "Express quick makeup fix for instant freshness. Light base, compact finish and basic eye touch-up before outings.",
-    "shortDescription": "15-minute express touch-up for instant freshness.",
+    "description": "An express makeup refresh with a light base, compact finish and basic eye touch-up before an outing.",
+    "shortDescription": "An approximately 15-minute express makeup refresh.",
     "price": 499,
     "originalPrice": 799,
     "priceCurrency": "INR",
     "discountPercentage": 38,
     "isHomepage": false,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "duration": 15,
     "durationText": "15 minutes",
-    "rating": 4.5,
-    "reviewCount": 45,
-    "bookingCount": 60,
-    "keyIngredients": ["Compact Powder", "Lip Color", "Blush", "Setting Spray"],
-    "benefits": ["Super quick (15 min)", "Affordable", "No appointment needed", "Perfect for last-minute plans"],
+    "keyIngredients": [
+      "Compact Powder",
+      "Lip Color",
+      "Blush",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Short appointment for a basic refresh",
+      "Budget-conscious option",
+      "Walk-ins may be accommodated, subject to availability",
+      "Suitable for last-minute plans when availability permits"
+    ],
     "precautions": "Come with clean or existing makeup.",
     "aftercare": "No special care needed.",
     "faqs": [
-      {"question": "Can I get this without prior makeup?", "answer": "Yes, we can create a minimal fresh look."},
-      {"question": "How long does it take?", "answer": "Exactly 15 minutes."}
+      {
+        "question": "Can I get this without prior makeup?",
+        "answer": "Yes, a minimal fresh look can be created based on the time available and requested finish."
+      },
+      {
+        "question": "How long does it take?",
+        "answer": "Usually around 15 minutes; timing can vary with the requested touch-up."
+      }
     ],
-    "seoKeywords": ["quick touchup makeup", "express makeup", "last minute makeup", "office to party makeup"],
-    "targetAudience": ["Working women", "Last-minute planners", "Students"],
-    "idealFor": ["Evening plans", "Post-work events", "Quick refresh"],
-    "whatsIncluded": ["Powder touch-up", "Lip color refresh", "Blush", "Setting spray"],
-    "whatsNotIncluded": ["Full face", "Foundation", "Eye makeup"],
+    "seoKeywords": [
+      "quick touchup makeup",
+      "express makeup",
+      "last minute makeup",
+      "office to party makeup"
+    ],
+    "targetAudience": [
+      "Working women",
+      "Last-minute planners",
+      "Students"
+    ],
+    "idealFor": [
+      "Evening plans",
+      "Post-work events",
+      "Quick refresh"
+    ],
+    "whatsIncluded": [
+      "Powder touch-up",
+      "Lip color refresh",
+      "Blush",
+      "Setting spray"
+    ],
+    "whatsNotIncluded": [
+      "Full face",
+      "Foundation",
+      "Eye makeup"
+    ],
     "addOns": [
-      {"name": "Quick Eyeliner", "price": 100},
-      {"name": "Mascara", "price": 150},
-      {"name": "Premium Lip Gloss", "price": 200}
+      {
+        "name": "Quick Eyeliner",
+        "price": 100
+      },
+      {
+        "name": "Mascara",
+        "price": 150
+      },
+      {
+        "name": "Premium Lip Gloss Upgrade",
+        "price": 200
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road"
+    ],
     "url": "/makeup/quick-touchup-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Year-round", "Quick service"],
-    "processingTime": "Walk-in available",
-    "cancellationPolicy": "No cancellation fee"
+    "seasonalTags": [
+      "Year-round",
+      "Quick service"
+    ],
+    "processingTime": "Walk-ins may be accommodated, subject to availability",
+    "cancellationPolicy": "Please confirm cancellation terms when booking.",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "party-hd-makeup",
-    "title": "Party HD Makeup | Long-Lasting Party Glow",
+    "title": "Party HD Makeup | Refined Party Glow",
     "slug": "party-hd-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/party_HD.webp",
-    "description": "HD makeup with smooth finish and long-lasting glow. Perfect for parties, events and evening functions near Bhootnath Road.",
-    "shortDescription": "HD party makeup with smooth finish and long-lasting glow.",
+    "description": "HD-style makeup with a refined finish for parties, events and evening functions near Bhootnath Road. Appearance and wear can vary with skin preparation, lighting and conditions.",
+    "shortDescription": "HD-style party makeup with a refined finish for event looks.",
     "price": 1999,
     "originalPrice": 2800,
     "priceCurrency": "INR",
     "discountPercentage": 29,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.7,
-    "reviewCount": 145,
-    "bookingCount": 170,
-    "keyIngredients": ["Color Corrector", "Liquid Liner", "Matte Liquid Lipstick", "HD Powder"],
-    "benefits": ["Social media optimized", "Flash photography ready", "Smudge-proof", "Perfect for nightlife"],
+    "keyIngredients": [
+      "Color Corrector",
+      "Liquid Liner",
+      "Matte Liquid Lipstick",
+      "HD Powder"
+    ],
+    "benefits": [
+      "Designed with photography in mind",
+      "Finish can be adapted for event lighting",
+      "Products selected for the requested look",
+      "Suitable for party and evening looks"
+    ],
     "precautions": "Have reference photos ready.",
     "aftercare": "Oil-based remover for longwear products.",
     "faqs": [
-      {"question": "Can I get dramatic contouring?", "answer": "Yes, at additional ₹500."},
-      {"question": "How does it perform in club lighting?", "answer": "Stunning under UV and party lights."},
-      {"question": "Is it transfer-proof?", "answer": "Yes, transfer-resistant formulas."}
+      {
+        "question": "Can I get dramatic contouring?",
+        "answer": "Dramatic contouring may be added for an additional ₹500."
+      },
+      {
+        "question": "How does it perform under club lighting?",
+        "answer": "The finish can be planned for event lighting, but appearance depends on the lighting, camera and products used."
+      },
+      {
+        "question": "Is it long-wear?",
+        "answer": "Transfer resistance depends on the products used and the conditions; some transfer may still occur."
+      }
     ],
-    "seoKeywords": ["party hd makeup", "instagram makeup", "social media makeup", "premium party makeup"],
-    "targetAudience": ["Social media enthusiasts", "Themed party attendees", "Nightlife lovers"],
-    "idealFor": ["Instagram photoshoots", "Themed parties", "College fests", "Nightclub events"],
-    "whatsIncluded": ["Color correction", "Winged liner", "Bold matte lips", "HD powder", "Photo finish"],
-    "whatsNotIncluded": ["Airbrush", "Body makeup", "Hair styling"],
+    "seoKeywords": [
+      "party hd makeup",
+      "instagram makeup",
+      "social media makeup",
+      "premium party makeup"
+    ],
+    "targetAudience": [
+      "Social media enthusiasts",
+      "Themed party attendees",
+      "Nightlife lovers"
+    ],
+    "idealFor": [
+      "Instagram photoshoots",
+      "Themed parties",
+      "College fests",
+      "Nightclub events"
+    ],
+    "whatsIncluded": [
+      "Colour correction",
+      "Winged liner",
+      "Bold matte lips",
+      "HD powder",
+      "Photography-focused finish"
+    ],
+    "whatsNotIncluded": [
+      "Airbrush",
+      "Body makeup",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "Dramatic Contouring", "price": 500},
-      {"name": "Graphic Liner", "price": 400},
-      {"name": "Party Hair Styling", "price": 1200},
-      {"name": "Full Face Premium Brands (Huda Beauty)", "price": 800}
+      {
+        "name": "Dramatic Contouring",
+        "price": 500
+      },
+      {
+        "name": "Graphic Liner",
+        "price": 400
+      },
+      {
+        "name": "Party Hair Styling",
+        "price": 1200
+      },
+      {
+        "name": "Premium Full-Face Makeup Product Upgrade",
+        "price": 800
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road", "Bazar Samiti", "NMCH"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road",
+      "Bazar Samiti",
+      "NMCH"
+    ],
     "url": "/makeup/party-hd-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Nightlife", "College fests", "Themed parties"],
+    "seasonalTags": [
+      "Nightlife",
+      "College fests",
+      "Themed parties"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 12 hours before"
+    "cancellationPolicy": "Free cancellation up to 12 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "birthday-special-makeup",
     "title": "Birthday Special Makeup | Custom Party Look",
     "slug": "birthday-special-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/party_makeup.webp",
-    "description": "Customized makeup based on your outfit and theme. Ideal for birthday celebrations and photos near Bhootnath Road.",
-    "shortDescription": "Birthday makeup customized to your outfit and theme.",
+    "description": "Makeup customized around your outfit and event theme. Suitable for birthday celebrations and photos near Bhootnath Road.",
+    "shortDescription": "Birthday makeup planned around your outfit and theme.",
     "price": 1799,
     "originalPrice": 2500,
     "priceCurrency": "INR",
     "discountPercentage": 28,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.7,
-    "reviewCount": 98,
-    "bookingCount": 120,
-    "keyIngredients": ["Full Coverage Foundation", "Pigmented Eyeshadows", "Longwear Lipstick", "Setting Spray"],
-    "benefits": ["Customized to theme", "Photography-friendly", "Long-lasting", "Matches outfit perfectly"],
+    "keyIngredients": [
+      "Full Coverage Foundation",
+      "Pigmented Eyeshadows",
+      "Longwear Lipstick",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Can be adapted to the event theme",
+      "Designed with photography in mind",
+      "Long-wear products may be selected where suitable",
+      "Colour choices can be coordinated with the outfit"
+    ],
     "precautions": "Share your outfit color and theme in advance.",
     "aftercare": "Gentle cleansing followed by moisturizer.",
     "faqs": [
-      {"question": "Can I get matching lip color?", "answer": "Yes, we customize everything."},
-      {"question": "Do you do glitter for birthday?", "answer": "Yes, glitter accents available on request."}
+      {
+        "question": "Can I get matching lip colour?",
+        "answer": "Lip colour can be coordinated with the selected look and available shades."
+      },
+      {
+        "question": "Do you do glitter for birthdays?",
+        "answer": "Glitter accents may be available on request; confirm availability while booking."
+      }
     ],
-    "seoKeywords": ["birthday makeup", "birthday special makeup", "custom party makeup", "birthday glam"],
-    "targetAudience": ["Birthday celebrants", "Party hosts", "Young adults"],
-    "idealFor": ["Birthday parties", "Surprise celebrations", "Birthday photoshoots"],
-    "whatsIncluded": ["Full coverage foundation", "Custom eyeshadow", "Longwear lipstick", "Setting spray", "Touch-up kit"],
-    "whatsNotIncluded": ["False lashes", "Airbrush", "Hair styling"],
+    "seoKeywords": [
+      "birthday makeup",
+      "birthday special makeup",
+      "custom party makeup",
+      "birthday glam"
+    ],
+    "targetAudience": [
+      "Birthday celebrants",
+      "Party hosts",
+      "Young adults"
+    ],
+    "idealFor": [
+      "Birthday parties",
+      "Surprise celebrations",
+      "Birthday photoshoots"
+    ],
+    "whatsIncluded": [
+      "Full coverage foundation",
+      "Custom eyeshadow",
+      "Longwear lipstick",
+      "Setting spray",
+      "Touch-up kit"
+    ],
+    "whatsNotIncluded": [
+      "False lashes",
+      "Airbrush",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "False Lashes", "price": 500},
-      {"name": "Glitter Accent", "price": 300},
-      {"name": "Birthday Hair Styling", "price": 1200},
-      {"name": "Premium Foundation (Estée Lauder)", "price": 600}
+      {
+        "name": "False Lashes",
+        "price": 500
+      },
+      {
+        "name": "Glitter Accent",
+        "price": 300
+      },
+      {
+        "name": "Birthday Hair Styling",
+        "price": 1200
+      },
+      {
+        "name": "Premium Foundation Upgrade",
+        "price": 600
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road", "Bazar Samiti", "NMCH"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road",
+      "Bazar Samiti",
+      "NMCH"
+    ],
     "url": "/makeup/birthday-special-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Birthday season", "Celebrations"],
+    "seasonalTags": [
+      "Birthday season",
+      "Celebrations"
+    ],
     "processingTime": "Book 2-3 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours"
+    "cancellationPolicy": "Free cancellation up to 24 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "reception-glam-makeup",
     "title": "Reception Glam Makeup | Elegant Evening Look",
     "slug": "reception-glam-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "reception",
     "image": "/images/makeup/reception_hd.webp",
-    "description": "Elegant evening makeup with bold eyes and radiant finish. Perfect for receptions and night events near Bhootnath Metro.",
-    "shortDescription": "Elegant evening makeup with bold eyes and radiant finish.",
+    "description": "Elegant evening makeup with defined eyes and a radiant-looking finish. Suitable for receptions and night events near Bhootnath Metro.",
+    "shortDescription": "Elegant evening makeup with defined eyes and a radiant-looking finish.",
     "price": 3299,
     "originalPrice": 4200,
     "priceCurrency": "INR",
     "discountPercentage": 21,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": true,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.8,
-    "reviewCount": 156,
-    "bookingCount": 180,
-    "keyIngredients": ["Full Coverage Foundation", "Cream Contour", "Transfer-proof Lipstick", "Setting Spray"],
-    "benefits": ["Dance-proof durability", "10+ hour wear", "Professional setting", "Perfect for indoor/outdoor"],
+    "keyIngredients": [
+      "Full Coverage Foundation",
+      "Cream Contour",
+      "Long-Wear Lipstick",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Designed for reception and evening looks",
+      "Wear depends on skin preparation, products and activity",
+      "Professional setting spray can be included",
+      "Can be planned for indoor or outdoor venues"
+    ],
     "precautions": "No facial oils before. Avoid spray tans 48 hours prior.",
     "aftercare": "Use cleansing balm. Apply post-makeup recovery mask.",
     "faqs": [
-      {"question": "Can I incorporate glitter?", "answer": "Yes, cosmetic-grade glitter available."},
-      {"question": "Does this include body makeup?", "answer": "Décolletage coverage included."},
-      {"question": "How does it perform under lights?", "answer": "Flawless under all reception lighting."}
+      {
+        "question": "Can I incorporate glitter?",
+        "answer": "Cosmetic-grade glitter may be available; confirm the look and product options when booking."
+      },
+      {
+        "question": "Does this include body makeup?",
+        "answer": "Décolletage coverage is included as listed; full-body makeup is a separate add-on."
+      },
+      {
+        "question": "How does it perform under lights?",
+        "answer": "The look can be adapted for venue lighting, although appearance varies with lighting, camera and skin preparation."
+      }
     ],
-    "seoKeywords": ["reception makeup", "evening makeup", "wedding reception makeup", "glamorous makeup"],
-    "targetAudience": ["Glamorous event attendees", "Wedding reception hosts", "Evening party lovers"],
-    "idealFor": ["Grand wedding receptions", "Evening galas", "Hotel celebrations", "Photography events"],
-    "whatsIncluded": ["Full coverage foundation", "Cream contouring", "Transfer-proof lipstick", "Professional setting", "Décolletage coverage"],
-    "whatsNotIncluded": ["Airbrush", "Full body makeup", "Hair extensions"],
+    "seoKeywords": [
+      "reception makeup",
+      "evening makeup",
+      "wedding reception makeup",
+      "glamorous makeup"
+    ],
+    "targetAudience": [
+      "Glamorous event attendees",
+      "Wedding reception hosts",
+      "Evening party lovers"
+    ],
+    "idealFor": [
+      "Grand wedding receptions",
+      "Evening galas",
+      "Hotel celebrations",
+      "Photography events"
+    ],
+    "whatsIncluded": [
+      "Full coverage foundation",
+      "Cream contouring",
+      "Long-wear lipstick",
+      "Professional setting spray",
+      "Décolletage coverage"
+    ],
+    "whatsNotIncluded": [
+      "Airbrush",
+      "Full body makeup",
+      "Hair extensions"
+    ],
     "addOns": [
-      {"name": "Glitter Application", "price": 500},
-      {"name": "Full Body Makeup", "price": 2000},
-      {"name": "Premium Hair Styling", "price": 2000},
-      {"name": "Luxury Brand Upgrade (Huda Beauty / MAC)", "price": 1000}
+      {
+        "name": "Glitter Application",
+        "price": 500
+      },
+      {
+        "name": "Full Body Makeup",
+        "price": 2000
+      },
+      {
+        "name": "Premium Hair Styling",
+        "price": 2000
+      },
+      {
+        "name": "Premium Full-Face Makeup Product Upgrade",
+        "price": 1000
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhagwat Nagar"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhagwat Nagar"
+    ],
     "url": "/makeup/reception-glam-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Evening celebrations"],
+    "seasonalTags": [
+      "Wedding season",
+      "Evening celebrations"
+    ],
     "processingTime": "Book 2-3 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours, 30% charge thereafter"
+    "cancellationPolicy": "Free cancellation up to 24 hours, 30% charge thereafter",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "engagement-hd-makeup",
     "title": "Engagement HD Makeup | Camera-Ready Look",
     "slug": "engagement-hd-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "engagement",
     "image": "/images/makeup/engagement_hd.webp",
-    "description": "Camera-ready makeup with smooth base and defined features. Ideal for engagement functions and photography near Bhootnath Road.",
-    "shortDescription": "Photography-ready engagement makeup with smooth base and defined features.",
+    "description": "Camera-ready style makeup with a refined-looking base and defined features. Suitable for engagement functions and photography near Bhootnath Road.",
+    "shortDescription": "Engagement makeup with a refined base and defined features for photography.",
     "price": 2999,
     "originalPrice": 4000,
     "priceCurrency": "INR",
     "discountPercentage": 25,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.8,
-    "reviewCount": 167,
-    "bookingCount": 190,
-    "keyIngredients": ["Color Correctors", "Strip Lashes", "Matte Setting Spray", "HD Powder"],
-    "benefits": ["Camera-perfect finish", "All-day color fidelity", "Professional color correction", "Indoor/outdoor ready"],
+    "keyIngredients": [
+      "Color Correctors",
+      "Strip Lashes",
+      "Matte Setting Spray",
+      "HD Powder"
+    ],
+    "benefits": [
+      "Designed with photography in mind",
+      "Colour choices selected for the look",
+      "Professional colour correction where appropriate",
+      "Can be adapted for indoor or outdoor events"
+    ],
     "precautions": "No lash extensions prior. Avoid tanning 72 hours before.",
     "aftercare": "Remove with dual-phase remover. Use lash conditioner.",
     "faqs": [
-      {"question": "Includes eyebrow shaping?", "answer": "Basic grooming included."},
-      {"question": "Can I provide my own lashes?", "answer": "Yes, we apply professionally."},
-      {"question": "How is HD different?", "answer": "Finer pigments, no settling into lines, flawless photos."}
+      {
+        "question": "Is eyebrow shaping included?",
+        "answer": "Basic grooming is included as listed."
+      },
+      {
+        "question": "Can I provide my own lashes?",
+        "answer": "Personal lashes can be discussed in advance; application depends on suitability and salon policy."
+      },
+      {
+        "question": "How is HD makeup different?",
+        "answer": "HD-style makeup is planned for a refined finish in photos; results depend on application, lighting, camera settings and skin texture."
+      }
     ],
-    "seoKeywords": ["engagement hd makeup", "camera ready engagement makeup", "premium engagement makeup"],
-    "targetAudience": ["Photography-focused couples", "Evening engagements", "Professionals"],
-    "idealFor": ["Professional photoshoots", "Evening ceremonies", "Hotel functions", "Large gatherings"],
-    "whatsIncluded": ["HD foundation", "Professional contouring", "False lash application", "Color correction", "Matte setting spray", "Touch-up kit"],
-    "whatsNotIncluded": ["Airbrush", "Body makeup", "Hair styling", "Draping"],
+    "seoKeywords": [
+      "engagement hd makeup",
+      "camera ready engagement makeup",
+      "premium engagement makeup"
+    ],
+    "targetAudience": [
+      "Photography-focused brides-to-be",
+      "Evening engagements",
+      "Professionals"
+    ],
+    "idealFor": [
+      "Professional photoshoots",
+      "Evening ceremonies",
+      "Hotel functions",
+      "Large gatherings"
+    ],
+    "whatsIncluded": [
+      "HD foundation",
+      "Professional contouring",
+      "False lash application",
+      "Color correction",
+      "Matte setting spray",
+      "Touch-up kit"
+    ],
+    "whatsNotIncluded": [
+      "Airbrush",
+      "Body makeup",
+      "Hair styling",
+      "Draping"
+    ],
     "addOns": [
-      {"name": "Airbrush Upgrade", "price": 1000},
-      {"name": "Hair Styling", "price": 1500},
-      {"name": "Saree Draping", "price": 800},
-      {"name": "Premium Brand Lipstick (Charlotte Tilbury)", "price": 400}
+      {
+        "name": "Airbrush Upgrade",
+        "price": 1000
+      },
+      {
+        "name": "Hair Styling",
+        "price": 1500
+      },
+      {
+        "name": "Saree Draping",
+        "price": 800
+      },
+      {
+        "name": "Premium Lip Colour Upgrade",
+        "price": 400
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhagwat Nagar"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhagwat Nagar"
+    ],
     "url": "/makeup/engagement-hd-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Evening functions", "Hotel ceremonies", "Photography sessions"],
+    "seasonalTags": [
+      "Evening functions",
+      "Hotel ceremonies",
+      "Photography sessions"
+    ],
     "processingTime": "Book 2-3 days in advance",
-    "cancellationPolicy": "Free cancellation 24 hours prior, 30% charge thereafter"
+    "cancellationPolicy": "Free cancellation 24 hours prior, 30% charge thereafter",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "mehendi-function-makeup",
     "title": "Mehendi Function Makeup | Fresh Vibrant Look",
     "slug": "mehendi-function-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
-    "eventCategory": "occasional",
+    "eventCategory": "occasion",
     "image": "/images/makeup/mehendi_makeup.webp",
-    "description": "Fresh and vibrant makeup with natural glow. Comfortable and long-lasting for Mehendi ceremonies near Bhootnath Road.",
-    "shortDescription": "Fresh vibrant makeup for Mehendi ceremonies with natural glow.",
+    "description": "Freshly styled makeup with a natural-looking glow for Mehendi ceremonies near Bhootnath Road. Wear may vary with weather, skin preparation and activity.",
+    "shortDescription": "Fresh makeup for Mehendi ceremonies with a natural-looking finish.",
     "price": 1999,
     "originalPrice": 2600,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 75,
     "durationText": "1 hour 15 minutes",
-    "rating": 4.7,
-    "reviewCount": 112,
-    "bookingCount": 130,
-    "keyIngredients": ["Brightening Foundation", "Shimmer Eyeshadow", "Longwear Lip Stain", "Setting Spray"],
-    "benefits": ["Fresh and vibrant", "Photo-friendly", "Withstands outdoor heat", "Complements mehendi outfits"],
+    "keyIngredients": [
+      "Brightening Foundation",
+      "Shimmer Eyeshadow",
+      "Longwear Lip Stain",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Fresh-looking finish",
+      "Designed with event photography in mind",
+      "Products selected with outdoor conditions in mind",
+      "Can be coordinated with Mehendi outfits"
+    ],
     "precautions": "Avoid heavy moisturizers before application.",
     "aftercare": "Gentle cleansing with oil-free remover.",
     "faqs": [
-      {"question": "Will makeup smudge if mehendi gets on face?", "answer": "Water-resistant, easy to clean."},
-      {"question": "Matching eyeshadow to outfit?", "answer": "Yes, we customize."}
+      {
+        "question": "Will makeup smudge if Mehendi gets on the face?",
+        "answer": "Contact with Mehendi, moisture or rubbing may affect makeup; careful application and touch-ups may be needed."
+      },
+      {
+        "question": "Can eyeshadow be matched to the outfit?",
+        "answer": "Eyeshadow shades can be coordinated with the outfit and available colours."
+      }
     ],
-    "seoKeywords": ["mehendi makeup", "mehendi function makeup", "pre-wedding makeup", "vibrant makeup"],
-    "targetAudience": ["Mehendi ceremony attendees", "Pre-wedding guests"],
-    "idealFor": ["Mehendi ceremonies", "Pre-wedding rituals", "Daytime functions"],
-    "whatsIncluded": ["Brightening foundation", "Shimmer eyeshadow", "Longwear lip stain", "Setting spray", "Touch-up kit"],
-    "whatsNotIncluded": ["False lashes", "Airbrush", "Hair styling"],
+    "seoKeywords": [
+      "mehendi makeup",
+      "mehendi function makeup",
+      "pre-wedding makeup",
+      "vibrant makeup"
+    ],
+    "targetAudience": [
+      "Mehendi ceremony attendees",
+      "Pre-wedding guests"
+    ],
+    "idealFor": [
+      "Mehendi ceremonies",
+      "Pre-wedding rituals",
+      "Daytime functions"
+    ],
+    "whatsIncluded": [
+      "Brightening foundation",
+      "Shimmer eyeshadow",
+      "Longwear lip stain",
+      "Setting spray",
+      "Touch-up kit"
+    ],
+    "whatsNotIncluded": [
+      "False lashes",
+      "Airbrush",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "False Lashes", "price": 500},
-      {"name": "Simple Hair Styling", "price": 1000},
-      {"name": "Body Glow", "price": 800},
-      {"name": "Premium Highlighter (Fenty Beauty)", "price": 400}
+      {
+        "name": "False Lashes",
+        "price": 500
+      },
+      {
+        "name": "Simple Hair Styling",
+        "price": 1000
+      },
+      {
+        "name": "Body Glow",
+        "price": 800
+      },
+      {
+        "name": "Premium Highlighter Upgrade",
+        "price": 400
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/mehendi-function-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Pre-wedding functions"],
+    "seasonalTags": [
+      "Wedding season",
+      "Pre-wedding functions"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 12 hours before"
+    "cancellationPolicy": "Free cancellation up to 12 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "haldi-ceremony-makeup",
-    "title": "Haldi Ceremony Makeup | Waterproof Traditional Look",
+    "title": "Haldi Ceremony Makeup | Fresh Traditional Look",
     "slug": "haldi-ceremony-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
-    "eventCategory": "occasional",
+    "eventCategory": "occasion",
     "image": "/images/makeup/haldi_ceremony.webp",
-    "description": "Lightweight and fresh makeup designed for Haldi functions. Comfortable for daytime events near Bhootnath Road.",
-    "shortDescription": "Lightweight waterproof Haldi makeup with fresh glow.",
+    "description": "Lightweight-looking makeup planned for Haldi functions. Comfort and wear depend on skin preparation, products, turmeric contact and outdoor conditions.",
+    "shortDescription": "Lightweight Haldi makeup with a fresh-looking finish.",
     "price": 1699,
     "originalPrice": 2200,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.7,
-    "reviewCount": 142,
-    "bookingCount": 160,
-    "keyIngredients": ["Waterproof Base", "Natural Glow Enhancers", "Setting Spray"],
-    "benefits": ["Natural glow for Haldi photos", "Withstands turmeric", "Easy removal", "Perfect outdoor"],
-    "precautions": "The turmeric stain is temporary (2-3 days).",
-    "aftercare": "Wear old clothes as turmeric may stain.",
+    "keyIngredients": [
+      "Water-Resistant Base",
+      "Glow-Enhancing Makeup Products",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Natural-looking finish for Haldi photos",
+      "Planned with the ceremony setting in mind",
+      "Removal depends on products and turmeric contact",
+      "Can be adapted for daytime or outdoor functions"
+    ],
+    "precautions": "Turmeric may leave a temporary stain on skin or clothing; wear old clothes and take care to avoid contact with eyes.",
+    "aftercare": "Use a suitable makeup remover and follow product instructions. Wear old clothes because turmeric may stain.",
     "faqs": [
-      {"question": "Will it last through Haldi?", "answer": "Yes, special waterproof products."},
-      {"question": "Can it be done at home?", "answer": "Yes, home service available."},
-      {"question": "Does turmeric affect the makeup?", "answer": "Formulated to work with turmeric."}
+      {
+        "question": "Will it last through Haldi?",
+        "answer": "Water-resistant products may be selected for the occasion, but turmeric, moisture and rubbing can affect makeup."
+      },
+      {
+        "question": "Can it be done at home?",
+        "answer": "Home service may be available; confirm location and availability when booking."
+      },
+      {
+        "question": "Does turmeric affect the makeup?",
+        "answer": "Turmeric and moisture may affect the finish; wear time and removal depend on products and contact."
+      }
     ],
-    "seoKeywords": ["haldi makeup", "turmeric ceremony makeup", "haldi function makeup"],
-    "targetAudience": ["Haldi ceremony attendees", "Pre-wedding guests"],
-    "idealFor": ["Haldi ceremonies", "Turmeric functions", "Pre-wedding rituals"],
-    "whatsIncluded": ["Waterproof base", "Natural glow enhancement", "Turmeric-resistant products", "Body glow preparation", "Ceremony finish"],
-    "whatsNotIncluded": ["Full glam", "False lashes", "Heavy contouring", "Hair styling"],
+    "seoKeywords": [
+      "haldi makeup",
+      "turmeric ceremony makeup",
+      "haldi function makeup"
+    ],
+    "targetAudience": [
+      "Haldi ceremony attendees",
+      "Pre-wedding guests"
+    ],
+    "idealFor": [
+      "Haldi ceremonies",
+      "Turmeric functions",
+      "Pre-wedding rituals"
+    ],
+    "whatsIncluded": [
+      "Water-resistant base where suitable",
+      "Natural-looking glow enhancement",
+      "Products selected for the ceremony",
+      "Body glow application preparation",
+      "Ceremony makeup finish"
+    ],
+    "whatsNotIncluded": [
+      "Full glam",
+      "False lashes",
+      "Heavy contouring",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "Simple Hair Styling", "price": 800},
-      {"name": "Body Glow Treatment", "price": 1000},
-      {"name": "Traditional Jewelry Setting", "price": 500}
+      {
+        "name": "Simple Hair Styling",
+        "price": 800
+      },
+      {
+        "name": "Body Glow Application",
+        "price": 1000
+      },
+      {
+        "name": "Traditional Jewelry Setting",
+        "price": 500
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/haldi-ceremony-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Traditional ceremonies"],
+    "seasonalTags": [
+      "Wedding season",
+      "Traditional ceremonies"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 12 hours before"
+    "cancellationPolicy": "Free cancellation up to 12 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "sangeet-glam-makeup",
     "title": "Sangeet Glam Makeup | Dramatic Function Look",
     "slug": "sangeet-glam-makeup",
-    "category": "Special Occassions",
-    "categorySlug": "special-occasions",
+    "category": "Special Occasions",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
-    "eventCategory": "occasional",
+    "eventCategory": "occasion",
     "image": "/images/makeup/sangeet_makeup.webp",
-    "description": "Bold and glamorous makeup with shimmer and long-lasting finish. Perfect for dance and night events near Bhootnath Road.",
-    "shortDescription": "Bold glamorous makeup with shimmer and long-lasting finish.",
+    "description": "Bold makeup with shimmer for Sangeet, dance and evening events near Bhootnath Road. Wear and appearance depend on skin preparation, products, lighting and activity.",
+    "shortDescription": "Bold, shimmer-focused makeup for Sangeet and evening functions.",
     "price": 2999,
     "originalPrice": 3800,
     "priceCurrency": "INR",
     "discountPercentage": 21,
-    "isTrending": true,
-    "isPopular": true,
+    "isTrending": false,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.8,
-    "reviewCount": 167,
-    "bookingCount": 180,
-    "keyIngredients": ["Pigmented Eyeshadows", "Professional Glitters", "Individual Lashes", "Setting Spray"],
-    "benefits": ["Photographs beautifully", "Withstands dancing", "Long-lasting", "Stage performance ready"],
+    "keyIngredients": [
+      "Pigmented Eyeshadows",
+      "Professional Glitters",
+      "Individual Lashes",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Designed with event photography in mind",
+      "Suitable for dance and stage-inspired looks",
+      "Wear depends on products and activity",
+      "Can be adapted for performance styling"
+    ],
     "precautions": "Bring inspiration pictures and outfit color.",
     "aftercare": "Includes glitter removal pads.",
     "faqs": [
-      {"question": "Can I get a trial?", "answer": "Yes, highly recommended."},
-      {"question": "Coordinate with costume?", "answer": "Yes, we match colors and styles."},
-      {"question": "Handles stage lighting?", "answer": "Vibrant and flawless."}
+      {
+        "question": "Can I get a trial?",
+        "answer": "A trial may be arranged; confirm timing and charges when booking."
+      },
+      {
+        "question": "Can the makeup coordinate with my costume?",
+        "answer": "Colours and style can be discussed and coordinated with the costume."
+      },
+      {
+        "question": "How does it handle stage lighting?",
+        "answer": "The look can be planned for stage lighting, but the final appearance varies with lighting and camera settings."
+      }
     ],
-    "seoKeywords": ["sangeet makeup", "dramatic function makeup", "pre-wedding makeup"],
-    "targetAudience": ["Sangeet performers", "Pre-wedding guests", "Stage participants"],
-    "idealFor": ["Sangeet functions", "Dance performances", "Stage events"],
-    "whatsIncluded": ["Pigmented eyeshadow", "Glitter accents", "Individual lashes", "Long-lasting setting", "Performance finish"],
-    "whatsNotIncluded": ["Special effects", "Body glitter", "Hair styling"],
+    "seoKeywords": [
+      "sangeet makeup",
+      "dramatic function makeup",
+      "pre-wedding makeup"
+    ],
+    "targetAudience": [
+      "Sangeet performers",
+      "Pre-wedding guests",
+      "Stage participants"
+    ],
+    "idealFor": [
+      "Sangeet functions",
+      "Dance performances",
+      "Stage events"
+    ],
+    "whatsIncluded": [
+      "Pigmented eyeshadow",
+      "Glitter accents",
+      "Individual lashes",
+      "Setting spray",
+      "Performance finish"
+    ],
+    "whatsNotIncluded": [
+      "Special effects",
+      "Body glitter",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "Full Body Glitter", "price": 1200},
-      {"name": "Performance Hair Styling", "price": 1500},
-      {"name": "Special Effects Makeup", "price": 2000},
-      {"name": "Premium Glitter (Hollywood grade)", "price": 500}
+      {
+        "name": "Full Body Glitter",
+        "price": 1200
+      },
+      {
+        "name": "Performance Hair Styling",
+        "price": 1500
+      },
+      {
+        "name": "Special Effects Makeup",
+        "price": 2000
+      },
+      {
+        "name": "Premium Glitter Upgrade",
+        "price": 500
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhagwat Nagar"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhagwat Nagar"
+    ],
     "url": "/makeup/sangeet-glam-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Function season"],
+    "seasonalTags": [
+      "Wedding season",
+      "Function season"
+    ],
     "processingTime": "Book 2-3 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours, 40% charge thereafter"
+    "cancellationPolicy": "Free cancellation up to 24 hours, 40% charge thereafter",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "traditional-bridal-makeup",
     "title": "Traditional Bridal Makeup | Classic Wedding Look",
     "slug": "traditional-bridal-makeup",
     "category": "Bridal Makeup",
-    "categorySlug": "bridal-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/classic_bridal.webp",
-    "description": "Classic bridal makeup with balanced tones and long-lasting finish. Ideal for traditional wedding ceremonies near Bhootnath Road.",
-    "shortDescription": "Classic bridal makeup with balanced tones and long-lasting finish.",
+    "description": "Classic bridal makeup with balanced tones and a long-wear look for traditional wedding ceremonies near Bhootnath Road. Wear varies with skin preparation, products and conditions.",
+    "shortDescription": "Classic bridal makeup with balanced tones for a traditional wedding look.",
     "price": 3499,
     "originalPrice": 4500,
     "priceCurrency": "INR",
     "discountPercentage": 22,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.8,
-    "reviewCount": 156,
-    "bookingCount": 210,
-    "keyIngredients": ["Long-wear Foundation", "Blendable Blush", "Smudge-proof Mascara", "Waterproof Eyeliner"],
-    "benefits": ["Natural-looking definition", "Photography-friendly", "4-5 hour staying power", "Suitable for sensitive skin"],
+    "keyIngredients": [
+      "Foundation selected for the requested wear",
+      "Blendable Blush",
+      "Mascara selected for the requested look",
+      "Eyeliner selected for the requested look"
+    ],
+    "benefits": [
+      "Natural-looking definition",
+      "Designed with wedding photography in mind",
+      "Wear varies by skin type, preparation and conditions",
+      "Product selection can be discussed for known sensitivities"
+    ],
     "precautions": "Avoid heavy skincare before. Inform of any sensitivities.",
     "aftercare": "Oil-free remover. Avoid rubbing eyes.",
     "faqs": [
-      {"question": "Can I customize lip color?", "answer": "Yes, wide range of shades."},
-      {"question": "Touch-up included?", "answer": "One complimentary within 3 hours."},
-      {"question": "How long does it last?", "answer": "4-5 hours, perfect for daytime."}
+      {
+        "question": "Can I customize lip colour?",
+        "answer": "Lip colour can be customized from available shades."
+      },
+      {
+        "question": "Is a touch-up included?",
+        "answer": "One touch-up within 3 hours is listed as included; confirm timing and logistics when booking."
+      },
+      {
+        "question": "How long does it last?",
+        "answer": "Wear time varies with skin type, preparation, products and event conditions; touch-ups may be needed."
+      }
     ],
-    "seoKeywords": ["traditional bridal makeup", "wedding makeup", "affordable bridal makeup"],
-    "targetAudience": ["Budget-conscious brides", "Daytime weddings", "Traditional weddings"],
-    "idealFor": ["Morning weddings", "Court marriages", "Temple ceremonies"],
-    "whatsIncluded": ["Professional makeup", "Light contouring", "Eye makeup with mascara", "Lip color matching", "One touch-up"],
-    "whatsNotIncluded": ["False lashes", "Airbrush", "Heavy contouring", "Hairstyling"],
+    "seoKeywords": [
+      "traditional bridal makeup",
+      "wedding makeup",
+      "affordable bridal makeup"
+    ],
+    "targetAudience": [
+      "Budget-conscious brides",
+      "Daytime weddings",
+      "Traditional weddings"
+    ],
+    "idealFor": [
+      "Morning weddings",
+      "Court marriages",
+      "Temple ceremonies"
+    ],
+    "whatsIncluded": [
+      "Professional makeup",
+      "Light contouring",
+      "Eye makeup with mascara",
+      "Lip color matching",
+      "One touch-up"
+    ],
+    "whatsNotIncluded": [
+      "False lashes",
+      "Airbrush",
+      "Heavy contouring",
+      "Hairstyling"
+    ],
     "addOns": [
-      {"name": "False Lashes", "price": 500},
-      {"name": "Hair Styling", "price": 1500},
-      {"name": "Saree Draping", "price": 800},
-      {"name": "Premium Bridal Foundation (MAC)", "price": 800}
+      {
+        "name": "False Lashes",
+        "price": 500
+      },
+      {
+        "name": "Hair Styling",
+        "price": 1500
+      },
+      {
+        "name": "Saree Draping",
+        "price": 800
+      },
+      {
+        "name": "Premium Foundation Upgrade",
+        "price": 800
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "BH Colony"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "BH Colony"
+    ],
     "url": "/makeup/traditional-bridal-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Winter weddings", "Morning functions"],
+    "seasonalTags": [
+      "Winter weddings",
+      "Morning functions"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 24 hours"
+    "cancellationPolicy": "Free cancellation up to 24 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "hd-bridal-makeup",
     "title": "HD Bridal Makeup | Camera-Ready Wedding Look",
     "slug": "hd-bridal-makeup",
     "category": "Bridal Makeup",
-    "categorySlug": "bridal-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/bridal_HDLook.webp",
-    "description": "High-definition bridal makeup for smooth and camera-ready finish. Perfect for wedding photography near Bhootnath Road.",
-    "shortDescription": "High-definition bridal makeup for flawless camera-ready finish.",
+    "description": "High-definition bridal makeup planned for a refined, camera-ready finish. Suitable for wedding photography near Bhootnath Road; results vary with skin texture, lighting, camera settings and conditions.",
+    "shortDescription": "High-definition bridal makeup with a refined finish for wedding photography.",
     "price": 4999,
     "originalPrice": 6500,
     "priceCurrency": "INR",
     "discountPercentage": 23,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 120,
     "durationText": "2 hours",
-    "rating": 4.9,
-    "reviewCount": 203,
-    "bookingCount": 320,
-    "keyIngredients": ["HD Foundation", "Professional Contour Palette", "Individual Lashes", "Setting Spray"],
-    "benefits": ["Flawless camera appearance", "Crease-proof", "12+ hour wear", "Sweat/humidity resistant"],
-    "precautions": "No silicone primers. Avoid facials 48 hours prior.",
+    "keyIngredients": [
+      "HD Foundation",
+      "Professional Contour Palette",
+      "Individual Lashes",
+      "Setting Spray"
+    ],
+    "benefits": [
+      "Designed with camera appearance in mind",
+      "Creasing varies by skin texture and preparation",
+      "Wear time depends on products and conditions",
+      "Products can be selected with humidity and activity in mind"
+    ],
+    "precautions": "Share your skin sensitivities, primer preferences and any recent facial services with the artist before the appointment.",
     "aftercare": "Micellar water remover. Hydrating serum.",
     "faqs": [
-      {"question": "Suitable for oily skin?", "answer": "Yes, oil-control formulas."},
-      {"question": "Custom contour intensity?", "answer": "Absolutely, based on your preference."},
-      {"question": "How is HD different for photos?", "answer": "No flashback, finer pigments."}
+      {
+        "question": "Is it suitable for oily skin?",
+        "answer": "Products can be selected for oily skin; suitability and wear depend on skin preparation and product choice."
+      },
+      {
+        "question": "Can contour intensity be customized?",
+        "answer": "Contour intensity can be discussed and adjusted to the requested look."
+      },
+      {
+        "question": "How is HD makeup different for photos?",
+        "answer": "HD-style makeup aims for a refined finish in photos; flashback and appearance depend on products, application, lighting and camera settings."
+      }
     ],
-    "seoKeywords": ["hd bridal makeup", "camera ready makeup", "wedding photography makeup", "premium bridal makeup"],
-    "targetAudience": ["Modern brides", "Photography-conscious couples", "Evening weddings"],
-    "idealFor": ["Professional photoshoots", "Grand receptions", "Destination weddings"],
-    "whatsIncluded": ["HD foundation", "Detailed contouring", "False lashes", "HD eye makeup", "Long-lasting lip color", "Setting spray"],
-    "whatsNotIncluded": ["Airbrush", "Body makeup", "Hair extensions"],
+    "seoKeywords": [
+      "hd bridal makeup",
+      "camera ready makeup",
+      "wedding photography makeup",
+      "premium bridal makeup"
+    ],
+    "targetAudience": [
+      "Modern brides",
+      "Photography-conscious brides-to-be",
+      "Evening weddings"
+    ],
+    "idealFor": [
+      "Professional photoshoots",
+      "Grand receptions",
+      "Destination weddings"
+    ],
+    "whatsIncluded": [
+      "HD foundation",
+      "Detailed contouring",
+      "False lashes",
+      "HD eye makeup",
+      "Long-wear lip colour; wear varies by conditions",
+      "Setting spray"
+    ],
+    "whatsNotIncluded": [
+      "Airbrush",
+      "Body makeup",
+      "Hair extensions"
+    ],
     "addOns": [
-      {"name": "Airbrush Upgrade", "price": 2000},
-      {"name": "Body Makeup (arms/back)", "price": 1500},
-      {"name": "Bridal Hair Styling", "price": 2000},
-      {"name": "Full Face Luxury Brands (Huda Beauty / Charlotte Tilbury)", "price": 1200}
+      {
+        "name": "Airbrush Upgrade",
+        "price": 2000
+      },
+      {
+        "name": "Body Makeup (arms/back)",
+        "price": 1500
+      },
+      {
+        "name": "Bridal Hair Styling",
+        "price": 2000
+      },
+      {
+        "name": "Premium Full-Face Makeup Product Upgrade",
+        "price": 1200
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "BH Colony"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "BH Colony"
+    ],
     "url": "/makeup/hd-bridal-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Year-round", "Evening weddings"],
+    "seasonalTags": [
+      "Year-round",
+      "Evening weddings"
+    ],
     "processingTime": "Advanced booking (48 hours)",
-    "cancellationPolicy": "Free cancellation up to 48 hours, 50% thereafter"
+    "cancellationPolicy": "Free cancellation up to 48 hours, 50% thereafter",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "airbrush-bridal-makeup",
-    "title": "Airbrush Bridal Makeup | Flawless Wedding Finish",
+    "title": "Airbrush Bridal Makeup | Refined Wedding Finish",
     "slug": "airbrush-bridal-makeup",
     "category": "Bridal Makeup",
-    "categorySlug": "bridal-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/airbrush_HD_makeup.webp",
-    "description": "Lightweight airbrush makeup for flawless coverage and long-lasting wear. Ideal for full-day weddings near Bhootnath Road.",
-    "shortDescription": "Lightweight airbrush bridal makeup for flawless long-lasting wear.",
+    "description": "Airbrush makeup for an even-looking base and buildable coverage. Suitable for wedding events; wear, transfer and appearance depend on skin preparation, products and conditions.",
+    "shortDescription": "Airbrush bridal makeup with buildable coverage for a wedding look.",
     "price": 5999,
     "originalPrice": 7999,
     "priceCurrency": "INR",
     "discountPercentage": 25,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 120,
     "durationText": "2 hours",
-    "rating": 4.9,
-    "reviewCount": 178,
-    "bookingCount": 280,
-    "keyIngredients": ["Airbrush Foundation", "Waterproof Sealer", "Professional Lash Adhesive", "Color Correctors"],
-    "benefits": ["Weightless full coverage", "Transfer-resistant", "Sweat/humidity proof", "Perfect for photography"],
-    "precautions": "Avoid SPF moisturizers. Not for active acne.",
+    "keyIngredients": [
+      "Airbrush Foundation",
+      "Setting Products",
+      "Lash Adhesive",
+      "Colour Correctors"
+    ],
+    "benefits": [
+      "Buildable coverage",
+      "Transfer resistance depends on the products and conditions",
+      "Designed for event wear; humidity and perspiration may affect the finish",
+      "Can be planned with photography in mind"
+    ],
+    "precautions": "Share any skin sensitivities, recent skincare services and product preferences before the appointment.",
     "aftercare": "Oil-based remover. Cooling gel mask.",
     "faqs": [
-      {"question": "How long does it last?", "answer": "12-14 hours."},
-      {"question": "Cover tattoos or birthmarks?", "answer": "Yes, high-pigment formulas."},
-      {"question": "Suitable for sensitive skin?", "answer": "Yes, hygienic, no brush irritation."}
+      {
+        "question": "How long does it last?",
+        "answer": "Wear time varies with skin type, preparation, products, weather and activity; touch-ups may be needed."
+      },
+      {
+        "question": "Can it cover tattoos or birthmarks?",
+        "answer": "Coverage depends on colour, area, products and the requested finish; discuss this during consultation."
+      },
+      {
+        "question": "Is it suitable for sensitive skin?",
+        "answer": "Suitability varies by individual and product. Please share known sensitivities before booking; a patch test may be appropriate."
+      }
     ],
-    "seoKeywords": ["airbrush bridal makeup", "luxury wedding makeup", "flawless makeup", "premium bridal makeup"],
-    "targetAudience": ["Luxury brides", "Summer/outdoor weddings", "High-profile events"],
-    "idealFor": ["Outdoor ceremonies", "Monsoon weddings", "All-day events"],
-    "whatsIncluded": ["Premium airbrush foundation", "Waterproof sealing", "Individual lash extensions", "Custom color matching", "Professional contouring", "Long-wear lip products", "Touch-up kit"],
-    "whatsNotIncluded": ["Hairstyling", "Full body airbrush", "Saree draping"],
+    "seoKeywords": [
+      "airbrush bridal makeup",
+      "luxury wedding makeup",
+      "refined-looking makeup",
+      "premium bridal makeup"
+    ],
+    "targetAudience": [
+      "Luxury brides",
+      "Summer/outdoor weddings",
+      "High-profile events"
+    ],
+    "idealFor": [
+      "Outdoor ceremonies",
+      "Monsoon weddings",
+      "Weddings with extended schedules"
+    ],
+    "whatsIncluded": [
+      "Airbrush foundation",
+      "Setting products",
+      "Lash application where selected",
+      "Custom shade matching",
+      "Contouring as discussed",
+      "Long-wear lip products where suitable",
+      "Touch-up kit"
+    ],
+    "whatsNotIncluded": [
+      "Hairstyling",
+      "Full body airbrush",
+      "Saree draping"
+    ],
     "addOns": [
-      {"name": "Full Body Airbrush", "price": 3000},
-      {"name": "Bridal Hair Package", "price": 3000},
-      {"name": "Bridal Manicure/Pedicure", "price": 2000},
-      {"name": "Premium Airbrush Formula (Dior / Lancôme)", "price": 1500}
+      {
+        "name": "Full Body Airbrush",
+        "price": 3000
+      },
+      {
+        "name": "Bridal Hair Package",
+        "price": 3000
+      },
+      {
+        "name": "Bridal Manicure/Pedicure",
+        "price": 2000
+      },
+      {
+        "name": "Premium Airbrush Product Upgrade",
+        "price": 1500
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/airbrush-bridal-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Monsoon proof", "Summer weddings", "Outdoor ceremonies"],
+    "seasonalTags": [
+      "Monsoon weddings",
+      "Summer weddings",
+      "Outdoor ceremonies"
+    ],
     "processingTime": "Book 1 week in advance for trial",
-    "cancellationPolicy": "Trial non-refundable, main 50% refund 72 hours prior"
+    "cancellationPolicy": "Trial non-refundable, main 50% refund 72 hours prior",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "bridal-makeup-trial",
     "title": "Bridal Makeup Trial | Finalize Your Look",
     "slug": "bridal-makeup-trial",
     "category": "Bridal Packages",
-    "categorySlug": "bridal-packages",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/bridal_trial_makeup.webp",
-    "description": "Trial session to finalize bridal look, shades and style before your wedding day. Includes shade matching and look customization.",
-    "shortDescription": "Trial session to perfect your bridal look before the wedding.",
+    "description": "A trial session to explore bridal makeup shades and style before the wedding day. Includes shade matching and look customization discussion.",
+    "shortDescription": "Trial session to review bridal makeup shades and style before the wedding.",
     "price": 1999,
     "originalPrice": 2600,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isHomepage": false,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.8,
-    "reviewCount": 89,
-    "bookingCount": 110,
-    "keyIngredients": ["Variety of Foundations", "Multiple Lip Shades", "Eyeshadow Palette"],
-    "benefits": ["Test different looks", "Ensure skin compatibility", "Perfect color matching", "Build confidence"],
+    "keyIngredients": [
+      "Variety of Foundations",
+      "Multiple Lip Shades",
+      "Eyeshadow Palette"
+    ],
+    "benefits": [
+      "Compare different looks",
+      "Discuss product suitability and skin response",
+      "Compare colour options",
+      "Review the planned look before the wedding"
+    ],
     "precautions": "Bring wedding outfit photo or fabric swatch.",
     "aftercare": "No special care needed.",
     "faqs": [
-      {"question": "How long does trial take?", "answer": "~1.5 hours."},
-      {"question": "Can I bring my own products?", "answer": "Yes."},
-      {"question": "Is trial fee adjustable against wedding day makeup?", "answer": "Yes."}
+      {
+        "question": "How long does a trial take?",
+        "answer": "Approximately 1.5 hours; timing depends on the looks being tested."
+      },
+      {
+        "question": "Can I bring my own products?",
+        "answer": "Yes, discuss products in advance so suitability and use can be reviewed."
+      },
+      {
+        "question": "Is the trial fee adjustable against wedding-day makeup?",
+        "answer": "The trial fee adjustment is listed as available; confirm the current terms when booking."
+      }
     ],
-    "seoKeywords": ["bridal makeup trial", "bridal trial session", "wedding makeup trial"],
-    "targetAudience": ["Brides", "Wedding planners"],
-    "idealFor": ["Pre-wedding preparation", "Look finalization"],
-    "whatsIncluded": ["Full face makeup", "Shade matching", "Style consultation", "Look customization", "Photo review"],
-    "whatsNotIncluded": ["Wedding day makeup", "Hair styling"],
+    "seoKeywords": [
+      "bridal makeup trial",
+      "bridal trial session",
+      "wedding makeup trial"
+    ],
+    "targetAudience": [
+      "Brides",
+      "Wedding planners"
+    ],
+    "idealFor": [
+      "Pre-wedding preparation",
+      "Look finalization"
+    ],
+    "whatsIncluded": [
+      "Full face makeup",
+      "Shade matching",
+      "Style consultation",
+      "Look customization",
+      "Photo review"
+    ],
+    "whatsNotIncluded": [
+      "Wedding day makeup",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "Hair Styling Trial", "price": 1000},
-      {"name": "Saree Draping Trial", "price": 500}
+      {
+        "name": "Hair Styling Trial",
+        "price": 1000
+      },
+      {
+        "name": "Saree Draping Trial",
+        "price": 500
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/bridal-makeup-trial",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Pre-wedding preparation"],
+    "seasonalTags": [
+      "Wedding season",
+      "Pre-wedding preparation"
+    ],
     "processingTime": "Book 1 week in advance",
-    "cancellationPolicy": "Free cancellation 48 hours prior"
+    "cancellationPolicy": "Free cancellation 48 hours prior",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "classic-bridal-package",
     "title": "Classic Bridal Package | Essential Bridal Prep",
     "slug": "classic-bridal-package",
     "category": "Bridal Packages",
-    "categorySlug": "bridal-packages",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/classic_bridal.webp",
-    "description": "Essential bridal preparation including facials, hair treatment, makeup trial and manicure-pedicure. Budget-friendly near Bhootnath Road.",
-    "shortDescription": "Essential bridal prep with facials, hair treatment, trial and mani-pedi.",
+    "description": "Bridal preparation package including facial services, hair care, a makeup trial and manicure-pedicure. Suitable for brides planning services in advance near Bhootnath Road.",
+    "shortDescription": "Bridal preparation with facial services, hair care, a trial and mani-pedi.",
     "price": 8000,
     "originalPrice": 12000,
     "priceCurrency": "INR",
     "discountPercentage": 33,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 240,
     "durationText": "Multiple sessions",
-    "rating": 4.7,
-    "reviewCount": 68,
-    "bookingCount": 80,
-    "keyIngredients": ["Brightening Facials", "Hair Treatment", "Nail Care", "Skincare"],
-    "benefits": ["Essential bridal prep", "Budget-friendly", "Natural glow", "Perfect for intimate weddings"],
+    "keyIngredients": [
+      "Facial Services",
+      "Hair Care",
+      "Nail Care",
+      "Skincare Guidance"
+    ],
+    "benefits": [
+      "Core bridal preparation services",
+      "Budget-conscious package option",
+      "Personalized look planning",
+      "Can suit smaller wedding plans"
+    ],
     "precautions": "Start 3 months before wedding.",
     "aftercare": "Homecare guide and bridal day checklist.",
     "faqs": [
-      {"question": "Upgrade facial types?", "answer": "Yes, at additional cost."},
-      {"question": "Engagement makeup included?", "answer": "Available as add-on."},
-      {"question": "Minimum duration?", "answer": "3 months recommended."}
+      {
+        "question": "Can I upgrade facial services?",
+        "answer": "Available options and additional charges should be confirmed when booking."
+      },
+      {
+        "question": "Is engagement makeup included?",
+        "answer": "Engagement makeup is listed as an add-on."
+      },
+      {
+        "question": "How far in advance should I start?",
+        "answer": "The source listing recommends starting around 3 months in advance; timing depends on the selected services and schedule."
+      }
     ],
-    "seoKeywords": ["classic bridal package", "budget bridal package", "essential bridal prep"],
-    "targetAudience": ["Budget-conscious brides", "Simple weddings"],
-    "idealFor": ["Intimate weddings", "Budget-friendly prep", "Essential beauty prep"],
-    "whatsIncluded": ["3 brightening facials", "1 hair treatment", "1 makeup trial", "Professional mani-pedi", "Skincare guidance"],
-    "whatsNotIncluded": ["Additional treatments", "Hair spa", "Body polish"],
+    "seoKeywords": [
+      "classic bridal package",
+      "budget bridal package",
+      "essential bridal prep"
+    ],
+    "targetAudience": [
+      "Budget-conscious brides",
+      "Simple weddings"
+    ],
+    "idealFor": [
+      "Intimate weddings",
+      "Budget-friendly prep",
+      "Essential beauty prep"
+    ],
+    "whatsIncluded": [
+      "3 facial sessions",
+      "1 hair care service",
+      "1 makeup trial",
+      "Professional mani-pedi",
+      "Skincare guidance"
+    ],
+    "whatsNotIncluded": [
+      "Additional services",
+      "Hair spa unless confirmed",
+      "Body polish"
+    ],
     "addOns": [
-      {"name": "Additional Makeup Trial", "price": 1500},
-      {"name": "Hair Spa Treatment", "price": 2000},
-      {"name": "Engagement Makeup", "price": 2000}
+      {
+        "name": "Additional Makeup Trial",
+        "price": 1500
+      },
+      {
+        "name": "Hair Spa Service",
+        "price": 2000
+      },
+      {
+        "name": "Engagement Makeup",
+        "price": 2000
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/classic-bridal-package",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Budget weddings", "Essential prep"],
+    "seasonalTags": [
+      "Budget weddings",
+      "Essential prep"
+    ],
     "processingTime": "Book 1 month in advance",
-    "cancellationPolicy": "25% deposit non-refundable, balance refundable 2 weeks prior"
+    "cancellationPolicy": "25% deposit non-refundable, balance refundable 2 weeks prior",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "luxury-bridal-package",
-    "title": "Luxury Bridal Package | Red Carpet Ready",
+    "title": "Luxury Bridal Package | Extended Bridal Preparation",
     "slug": "luxury-bridal-package",
     "category": "Bridal Packages",
-    "categorySlug": "bridal-packages",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/luxury_bridal.webp",
-    "description": "Advanced bridal package with luxury facials, hair spa, makeup trials and full body polish. Includes engagement day makeup.",
-    "shortDescription": "Luxury bridal package with facials, hair spa, trials and body polish.",
+    "description": "Bridal package with facial services, hair spa, makeup trials and body polish. The listed package also includes engagement-day makeup.",
+    "shortDescription": "Bridal preparation package with facial services, hair spa, trials and body polish.",
     "price": 10000,
     "originalPrice": 15000,
     "priceCurrency": "INR",
     "discountPercentage": 33,
     "isTrending": false,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 240,
     "durationText": "Multiple sessions",
-    "rating": 4.8,
-    "reviewCount": 76,
-    "bookingCount": 90,
-    "keyIngredients": ["Luxury Facials", "Hair Spa", "Body Polish", "Makeup Trials"],
-    "benefits": ["Red carpet ready", "Hair damage repair", "Makeup customization", "Premium treatments"],
+    "keyIngredients": [
+      "Luxury Facials",
+      "Hair Spa",
+      "Body Polish",
+      "Makeup Trials"
+    ],
+    "benefits": [
+      "Coordinated bridal preparation",
+      "Hair care before the wedding",
+      "Makeup look customization",
+      "Grouped services in one package"
+    ],
     "precautions": "Start 4 months before events.",
     "aftercare": "Maintenance plan and bridal skin diary.",
     "faqs": [
-      {"question": "Include mother's makeup?", "answer": "Yes, at extra cost."},
-      {"question": "What makes it luxury?", "answer": "Premium treatments, luxury brands, senior artists."},
-      {"question": "Engagement makeup included?", "answer": "Yes."}
+      {
+        "question": "Can the package include the mother's makeup?",
+        "answer": "Mother-of-the-bride makeup is listed as an add-on."
+      },
+      {
+        "question": "What is included in the package?",
+        "answer": "Please review the included services and confirm product options and artist availability when booking."
+      },
+      {
+        "question": "Is engagement makeup included?",
+        "answer": "Yes, engagement-day makeup is listed as included."
+      }
     ],
-    "seoKeywords": ["luxury bridal package", "red carpet bridal", "premium wedding package", "bridal luxury package"],
-    "targetAudience": ["Luxury brides", "Premium weddings", "High-profile celebrations"],
-    "idealFor": ["Luxury hotel weddings", "Destination wedding prep", "VIP celebrations"],
-    "whatsIncluded": ["4 luxury facials", "2 hair spa sessions", "2 makeup trials", "Full body polish", "Engagement day makeup"],
-    "whatsNotIncluded": ["Bridal day hair styling", "Wedding day makeup", "Bridal jewelry"],
+    "seoKeywords": [
+      "luxury bridal package",
+      "extended bridal preparation",
+      "premium wedding package",
+      "bridal preparation services"
+    ],
+    "targetAudience": [
+      "Luxury brides",
+      "Premium weddings",
+      "High-profile celebrations"
+    ],
+    "idealFor": [
+      "Luxury hotel weddings",
+      "Destination wedding prep",
+      "VIP celebrations"
+    ],
+    "whatsIncluded": [
+      "4 luxury facials",
+      "2 hair spa sessions",
+      "2 makeup trials",
+      "Full body polish",
+      "Engagement day makeup"
+    ],
+    "whatsNotIncluded": [
+      "Bridal day hair styling",
+      "Wedding day makeup",
+      "Bridal jewelry"
+    ],
     "addOns": [
-      {"name": "Bridal Day Hair Styling", "price": 2500},
-      {"name": "Mother of the Bride Makeup", "price": 3000},
-      {"name": "Bridesmaids Package (3 persons)", "price": 6000}
+      {
+        "name": "Bridal Day Hair Styling",
+        "price": 2500
+      },
+      {
+        "name": "Mother of the Bride Makeup",
+        "price": 3000
+      },
+      {
+        "name": "Bridesmaids Package (3 persons)",
+        "price": 6000
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/luxury-bridal-package",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Luxury weddings", "Premium events"],
+    "seasonalTags": [
+      "Luxury weddings",
+      "Premium events"
+    ],
     "processingTime": "Book 2 months in advance",
-    "cancellationPolicy": "50% deposit non-refundable, balance refundable 2 weeks prior"
+    "cancellationPolicy": "50% deposit non-refundable, balance refundable 2 weeks prior",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "premium-bridal-package",
     "title": "Premium Bridal Package | Complete Bridal Prep",
     "slug": "premium-bridal-package",
     "category": "Bridal Packages",
-    "categorySlug": "bridal-packages",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/premium_bridal.webp",
-    "description": "Complete bridal preparation with 6 skincare sessions, hair treatments, 3 makeup trials and full bridal day products. Dedicated bridal manager.",
-    "shortDescription": "Complete bridal prep with skincare, hair treatments, trials and bridal day products.",
+    "description": "Bridal preparation package with skincare sessions, hair care, makeup trials and listed bridal-day products. A dedicated bridal coordinator is listed for planning.",
+    "shortDescription": "Bridal preparation with skincare, hair care, trials and bridal-day products.",
     "price": 14000,
     "originalPrice": 20000,
     "priceCurrency": "INR",
     "discountPercentage": 30,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": true,
     "duration": 240,
     "durationText": "Multiple sessions",
-    "rating": 4.9,
-    "reviewCount": 89,
-    "bookingCount": 120,
-    "keyIngredients": ["Custom Skincare", "Hair Repair", "Makeup Trials", "Nail Care"],
-    "benefits": ["Comprehensive prep", "Personalized regimen", "Dedicated bridal manager", "Perfect for traditional weddings"],
+    "keyIngredients": [
+      "Skincare Services",
+      "Hair Care",
+      "Makeup Trials",
+      "Nail Care"
+    ],
+    "benefits": [
+      "Multiple preparation services",
+      "Personalized planning",
+      "Dedicated bridal coordinator listed",
+      "Suitable for traditional wedding plans"
+    ],
     "precautions": "Start 6 months before wedding.",
     "aftercare": "Customized homecare and bridal emergency kit.",
     "faqs": [
-      {"question": "Extend package?", "answer": "Yes, 20% discount on additional services."},
-      {"question": "Wedding day products included?", "answer": "Full-size bridal day products."},
-      {"question": "How far in advance to start?", "answer": "6 months recommended."},
-      {"question": "Dedicated coordinator?", "answer": "Yes."}
+      {
+        "question": "Can I extend the package?",
+        "answer": "Additional services may be available; confirm current pricing and package terms when booking."
+      },
+      {
+        "question": "Are wedding-day products included?",
+        "answer": "The listing includes bridal-day products; confirm the exact products and sizes before booking."
+      },
+      {
+        "question": "How far in advance should I start?",
+        "answer": "The source listing recommends starting around 6 months in advance; timing depends on selected services and availability."
+      },
+      {
+        "question": "Is a dedicated coordinator included?",
+        "answer": "A dedicated bridal coordinator is listed for planning; confirm the arrangement when booking."
+      }
     ],
-    "seoKeywords": ["premium bridal package", "complete bridal prep", "bridal skincare", "wedding beauty package"],
-    "targetAudience": ["Comprehensive bridal prep seekers", "Traditional weddings", "Full-service brides"],
-    "idealFor": ["Traditional weddings", "Extended celebrations", "Complete beauty preparation"],
-    "whatsIncluded": ["6 skincare sessions", "2 intensive hair treatments", "3 makeup trials", "Professional mani-pedi", "Bridal consultation", "Full-size bridal day products"],
-    "whatsNotIncluded": ["Wedding day hair styling", "Saree draping", "Bridal jewelry"],
+    "seoKeywords": [
+      "premium bridal package",
+      "complete bridal prep",
+      "bridal skincare",
+      "wedding beauty package"
+    ],
+    "targetAudience": [
+      "Comprehensive bridal prep seekers",
+      "Traditional weddings",
+      "Full-service brides"
+    ],
+    "idealFor": [
+      "Traditional weddings",
+      "Extended celebrations",
+      "Complete beauty preparation"
+    ],
+    "whatsIncluded": [
+      "6 skincare sessions",
+      "2 hair care sessions",
+      "3 makeup trials",
+      "Professional mani-pedi",
+      "Bridal consultation",
+      "Bridal-day products (confirm included items and sizes)"
+    ],
+    "whatsNotIncluded": [
+      "Wedding day hair styling",
+      "Saree draping",
+      "Bridal jewelry"
+    ],
     "addOns": [
-      {"name": "Wedding Day Hair Styling", "price": 3000},
-      {"name": "Family Member Makeup Packages", "price": 5000},
-      {"name": "Saree Draping Service", "price": 2000},
-      {"name": "Premium Skincare Add-on (Estée Lauder)", "price": 2500}
+      {
+        "name": "Wedding Day Hair Styling",
+        "price": 3000
+      },
+      {
+        "name": "Family Member Makeup Packages",
+        "price": 5000
+      },
+      {
+        "name": "Saree Draping Service",
+        "price": 2000
+      },
+      {
+        "name": "Premium Skincare Product Add-on",
+        "price": 2500
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/premium-bridal-package",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Traditional celebrations"],
+    "seasonalTags": [
+      "Wedding season",
+      "Traditional celebrations"
+    ],
     "processingTime": "Book 3 months in advance",
-    "cancellationPolicy": "30% deposit non-refundable, balance refundable 1 month prior"
+    "cancellationPolicy": "30% deposit non-refundable, balance refundable 1 month prior",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "glass-skin-makeup",
     "title": "Glass Skin Makeup | Dewy Radiant Finish",
     "slug": "glass-skin-makeup",
-    "category": "Camera Ready Makeup",
-    "categorySlug": "camera-ready-makeup",
+    "category": "Camera-Ready Makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/glass_skin_makeup.webp",
-    "description": "Dewy and radiant glass skin finish for a glowing modern look. Trending for photoshoots and events near Bhootnath Road.",
-    "shortDescription": "Dewy radiant glass skin makeup for modern style.",
+    "description": "Dewy, radiant-looking makeup for a modern glass-skin style. Suitable for photoshoots and events near Bhootnath Road.",
+    "shortDescription": "Dewy, radiant-looking glass-skin makeup for a modern style.",
     "price": 2499,
     "originalPrice": 3200,
     "priceCurrency": "INR",
     "discountPercentage": 22,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": true,
     "duration": 75,
     "durationText": "1 hour 15 minutes",
-    "rating": 4.8,
-    "reviewCount": 98,
-    "bookingCount": 120,
-    "keyIngredients": ["Hydrating Primer", "Dewy Foundation", "Liquid Highlighter", "Facial Mist"],
-    "benefits": ["Ultra-dewy glow", "Photographs beautifully", "Lightweight", "Perfect for photoshoots"],
-    "precautions": "Avoid powder products for best results.",
+    "keyIngredients": [
+      "Hydrating Primer",
+      "Dewy Foundation",
+      "Liquid Highlighter",
+      "Facial Mist"
+    ],
+    "benefits": [
+      "Dewy finish",
+      "Designed with photography in mind",
+      "Can be adapted for lighter coverage",
+      "Suitable for photoshoot looks"
+    ],
+    "precautions": "Powder use depends on the requested finish and skin type; discuss preferences during consultation.",
     "aftercare": "Hydrating mist recommended.",
     "faqs": [
-      {"question": "Suitable for oily skin?", "answer": "Yes, oil-control dewy formulas."},
-      {"question": "How long does dewy finish last?", "answer": "6-8 hours."}
+      {
+        "question": "Is it suitable for oily skin?",
+        "answer": "A dewy look can be adapted for some oily skin types; product selection and finish should be discussed."
+      },
+      {
+        "question": "How long does the dewy finish last?",
+        "answer": "The finish changes with skin type, preparation, weather and activity; touch-ups may be needed."
+      }
     ],
-    "seoKeywords": ["glass skin makeup", "dewy makeup", "radiant skin look", "korean glass skin"],
-    "targetAudience": ["Young clients", "Photoshoot enthusiasts", "Trend-conscious women"],
-    "idealFor": ["Photoshoots", "Engagement parties", "Modern weddings"],
-    "whatsIncluded": ["Hydrating primer", "Dewy foundation", "Liquid highlighter", "Cream blush", "Facial mist"],
-    "whatsNotIncluded": ["Matte finish", "Heavy powder", "Airbrush"],
+    "seoKeywords": [
+      "glass skin makeup",
+      "dewy makeup",
+      "radiant skin look",
+      "korean glass skin"
+    ],
+    "targetAudience": [
+      "Young clients",
+      "Photoshoot enthusiasts",
+      "Trend-conscious women"
+    ],
+    "idealFor": [
+      "Photoshoots",
+      "Engagement parties",
+      "Modern weddings"
+    ],
+    "whatsIncluded": [
+      "Hydrating primer",
+      "Dewy foundation",
+      "Liquid highlighter",
+      "Cream blush",
+      "Facial mist"
+    ],
+    "whatsNotIncluded": [
+      "Matte finish",
+      "Heavy powder",
+      "Airbrush"
+    ],
     "addOns": [
-      {"name": "Extra Highlighting", "price": 300},
-      {"name": "Pearl Accents", "price": 500},
-      {"name": "Premium Glass Skin Kit (Tatcha / Glossier)", "price": 800}
+      {
+        "name": "Extra Highlighting",
+        "price": 300
+      },
+      {
+        "name": "Pearl Accents",
+        "price": 500
+      },
+      {
+        "name": "Premium Glass-Skin Product Kit",
+        "price": 800
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bazar Samiti", "NMCH"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bazar Samiti",
+      "NMCH"
+    ],
     "url": "/makeup/glass-skin-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Trending", "Photoshoot season"],
+    "seasonalTags": [
+      "Year-round",
+      "Photoshoot season"
+    ],
     "processingTime": "Book 2 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours"
+    "cancellationPolicy": "Free cancellation up to 24 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "minimalist-makeup-look",
     "title": "Minimalist Makeup Look | Light Natural Beauty",
     "slug": "minimalist-makeup-look",
-    "category": "Camera Ready Makeup",
-    "categorySlug": "camera-ready-makeup",
+    "category": "Camera-Ready Makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/no_makeup.webp",
-    "description": "Lightweight makeup focused on natural beauty and soft tones. Ideal for subtle and elegant appearance near Bhootnath Road.",
-    "shortDescription": "Lightweight minimalist makeup for natural beauty.",
+    "description": "Lightweight makeup focused on natural features and soft tones. Suitable for a subtle, understated look near Bhootnath Road.",
+    "shortDescription": "Light, minimalist makeup for a natural-looking finish.",
     "price": 1999,
     "originalPrice": 2600,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.7,
-    "reviewCount": 86,
-    "bookingCount": 100,
-    "keyIngredients": ["Light Coverage Foundation", "Neutral Eyeshadow", "Soft Lip Color", "Setting Mist"],
-    "benefits": ["Breathable", "Enhances natural features", "Quick application", "Perfect for daily wear"],
+    "keyIngredients": [
+      "Light Coverage Foundation",
+      "Neutral Eyeshadow",
+      "Soft Lip Color",
+      "Setting Mist"
+    ],
+    "benefits": [
+      "Light application",
+      "Enhances natural features",
+      "Can be completed with a simple routine",
+      "Suitable for everyday looks"
+    ],
     "precautions": "No heavy contouring needed.",
     "aftercare": "Gentle cleanser works fine.",
     "faqs": [
-      {"question": "Long-lasting?", "answer": "6-8 hours with natural fade."},
-      {"question": "Can I add more coverage?", "answer": "Yes, adjustable."}
+      {
+        "question": "How long does it last?",
+        "answer": "Wear time varies with skin type, preparation, products and activity; natural fading and touch-ups are to be expected."
+      },
+      {
+        "question": "Can I add more coverage?",
+        "answer": "Coverage can be adjusted to the requested look and available time."
+      }
     ],
-    "seoKeywords": ["minimalist makeup", "natural beauty makeup", "lightweight makeup", "soft tones makeup"],
-    "targetAudience": ["Students", "Working women", "Natural look lovers"],
-    "idealFor": ["Office", "College", "Day outings", "Casual meetups"],
-    "whatsIncluded": ["Light coverage foundation", "Neutral eyeshadow", "Soft lip color", "Setting mist", "Basic grooming"],
-    "whatsNotIncluded": ["Heavy contouring", "False lashes", "Glitter"],
+    "seoKeywords": [
+      "minimalist makeup",
+      "natural beauty makeup",
+      "lightweight makeup",
+      "soft tones makeup"
+    ],
+    "targetAudience": [
+      "Students",
+      "Working women",
+      "Natural look lovers"
+    ],
+    "idealFor": [
+      "Office",
+      "College",
+      "Day outings",
+      "Casual meetups"
+    ],
+    "whatsIncluded": [
+      "Light coverage foundation",
+      "Neutral eyeshadow",
+      "Soft lip color",
+      "Setting mist",
+      "Basic grooming"
+    ],
+    "whatsNotIncluded": [
+      "Heavy contouring",
+      "False lashes",
+      "Glitter"
+    ],
     "addOns": [
-      {"name": "Brow Shaping", "price": 300},
-      {"name": "Lash Curling", "price": 200},
-      {"name": "Premium Natural Foundation (Bare Minerals)", "price": 600}
+      {
+        "name": "Brow Shaping",
+        "price": 300
+      },
+      {
+        "name": "Lash Curling",
+        "price": 200
+      },
+      {
+        "name": "Premium Natural Foundation Upgrade",
+        "price": 600
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/minimalist-makeup-look",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Year-round", "Daily wear"],
+    "seasonalTags": [
+      "Year-round",
+      "Daily wear"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 6 hours"
+    "cancellationPolicy": "Free cancellation up to 6 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "pre-wedding-shoot-makeup",
-    "title": "Pre-Wedding Shoot Makeup | Camera-Ready",
+    "title": "Pre-Wedding Shoot Makeup | Photography Styling",
     "slug": "pre-wedding-shoot-makeup",
     "category": "Bridal Makeup",
-    "categorySlug": "bridal-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "bridal",
     "image": "/images/makeup/pre_wedding_shoot.webp",
-    "description": "Camera-ready makeup designed for outdoor and studio shoots with long-lasting finish. Perfect for pre-wedding photoshoots.",
-    "shortDescription": "Camera-ready makeup for pre-wedding shoots.",
+    "description": "Makeup planned for pre-wedding studio or outdoor shoots. The finish can be adapted for outfits and lighting; results depend on skin preparation, products, weather and camera settings.",
+    "shortDescription": "Makeup styling for pre-wedding shoots and photography.",
     "price": 3299,
     "originalPrice": 4200,
     "priceCurrency": "INR",
     "discountPercentage": 21,
-    "isTrending": true,
-    "isPopular": true,
-    "isBestSeller": true,
+    "isTrending": false,
+    "isPopular": false,
+    "isBestSeller": false,
     "isHomepage": true,
     "duration": 240,
     "durationText": "4 hours",
-    "rating": 4.8,
-    "reviewCount": 112,
-    "bookingCount": 130,
-    "keyIngredients": ["HD Foundation", "Matte Setting Spray", "Waterproof Mascara", "Natural Contour"],
-    "benefits": ["Optimized for all light", "Withstands outfit changes", "No flashback", "Long-lasting outdoors"],
-    "precautions": "Avoid SPF before shoot.",
+    "keyIngredients": [
+      "HD Foundation",
+      "Matte Setting Spray",
+      "Mascara selected for the requested look",
+      "Natural Contour"
+    ],
+    "benefits": [
+      "Can be adapted for common lighting setups",
+      "Can be planned around outfit changes",
+      "Product selection considers camera use",
+      "Outdoor wear depends on weather and activity"
+    ],
+    "precautions": "Share the shoot schedule, lighting setup and any product sensitivities before the appointment.",
     "aftercare": "Oil-based remover.",
     "faqs": [
-      {"question": "Handle multiple outfit changes?", "answer": "Yes, designed for 3-4 changes."},
-      {"question": "Touch-up included?", "answer": "Complimentary touch-up kit."}
+      {
+        "question": "Can the makeup handle multiple outfit changes?",
+        "answer": "The look can be planned around outfit changes; share the schedule and timing when booking."
+      },
+      {
+        "question": "Is a touch-up included?",
+        "answer": "A touch-up kit is listed as included; confirm what it contains when booking."
+      }
     ],
-    "seoKeywords": ["pre wedding photoshoot makeup", "camera ready makeup", "engagement shoot makeup"],
-    "targetAudience": ["Engaged couples", "Pre-wedding clients"],
-    "idealFor": ["Pre-wedding shoots", "Engagement photoshoots", "Save-the-date videos"],
-    "whatsIncluded": ["HD foundation", "Natural contour", "Waterproof mascara", "Matte setting spray", "Touch-up kit"],
-    "whatsNotIncluded": ["Hair styling", "Airbrush", "Body makeup"],
+    "seoKeywords": [
+      "pre wedding photoshoot makeup",
+      "makeup for engagement shoots",
+      "photo makeup styling"
+    ],
+    "targetAudience": [
+      "Engaged brides-to-be",
+      "Pre-wedding clients"
+    ],
+    "idealFor": [
+      "Pre-wedding shoots",
+      "Engagement photoshoots",
+      "Save-the-date videos"
+    ],
+    "whatsIncluded": [
+      "HD foundation",
+      "Natural contour",
+      "Mascara selected for the requested look",
+      "Matte setting spray",
+      "Touch-up kit"
+    ],
+    "whatsNotIncluded": [
+      "Hair styling",
+      "Airbrush",
+      "Body makeup"
+    ],
     "addOns": [
-      {"name": "Hair Styling for Shoot", "price": 1500},
-      {"name": "Body Makeup", "price": 1200},
-      {"name": "Premium HD Foundation (Make Up For Ever)", "price": 800}
+      {
+        "name": "Hair Styling for Shoot",
+        "price": 1500
+      },
+      {
+        "name": "Body Makeup",
+        "price": 1200
+      },
+      {
+        "name": "Premium HD Foundation Upgrade",
+        "price": 800
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/pre-wedding-shoot-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Photoshoot season"],
+    "seasonalTags": [
+      "Wedding season",
+      "Photoshoot season"
+    ],
     "processingTime": "Book 1 week in advance",
-    "cancellationPolicy": "50% refund if cancelled 48 hours prior"
+    "cancellationPolicy": "50% refund if cancelled 48 hours prior",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "waterproof-makeup",
-    "title": "Waterproof Makeup | Sweat-Proof Finish",
+    "title": "Water-Resistant Makeup | Outdoor Event Look",
     "slug": "waterproof-makeup",
-    "category": "Camera Ready Makeup",
-    "categorySlug": "camera-ready-makeup",
+    "category": "Camera-Ready Makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
-    "eventCategory": "occasional",
+    "eventCategory": "occasion",
     "image": "/images/makeup/waterproof_makeup.webp",
-    "description": "Long-lasting sweat-proof and water-resistant makeup. Designed to stay fresh in heat, humidity and monsoon conditions.",
-    "shortDescription": "Sweat-proof water-resistant makeup for all conditions.",
+    "description": "Makeup using products selected with water and humidity resistance in mind. Performance varies with perspiration, rubbing, weather and product choice; no makeup can be guaranteed to remain unchanged in every condition.",
+    "shortDescription": "Water-resistant makeup styling for outdoor events and humid conditions.",
     "price": 1800,
     "originalPrice": 2500,
     "priceCurrency": "INR",
     "discountPercentage": 28,
-    "isTrending": true,
-    "isPopular": true,
+    "isTrending": false,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 75,
     "durationText": "1 hour 15 minutes",
-    "rating": 4.7,
-    "reviewCount": 139,
-    "bookingCount": 150,
-    "keyIngredients": ["Waterproof Foundation", "Cream Products", "Sealing Sprays", "Waterproof Mascara"],
-    "benefits": ["Lasts through water & sweat", "No touch-ups during emotions", "Perfect photos", "Unpredictable weather ready"],
+    "keyIngredients": [
+      "Water-Resistant Foundation",
+      "Cream Products",
+      "Setting Products",
+      "Water-Resistant Mascara"
+    ],
+    "benefits": [
+      "Products selected with water resistance in mind",
+      "Touch-ups may be needed depending on activity and conditions",
+      "Designed with event photography in mind",
+      "Can be planned for variable weather"
+    ],
     "precautions": "Arrive with moisturized, product-free skin.",
-    "aftercare": "Special waterproof remover included.",
+    "aftercare": "Use a suitable remover for water-resistant products; confirm remover availability and recommendations at booking.",
     "faqs": [
-      {"question": "Will it run in water?", "answer": "No."},
-      {"question": "Good for oily skin?", "answer": "Excellent, controls oil."},
-      {"question": "How to remove?", "answer": "Provided special remover."}
+      {
+        "question": "Will it run in water?",
+        "answer": "Water resistance depends on the products and amount of contact; no makeup is guaranteed to withstand all water exposure."
+      },
+      {
+        "question": "Is it suitable for oily skin?",
+        "answer": "Products can be selected with oily skin in mind; suitability and wear vary by individual."
+      },
+      {
+        "question": "How should I remove it?",
+        "answer": "Use the recommended makeup remover and follow the product instructions; confirm remover details at the appointment."
+      }
     ],
-    "seoKeywords": ["waterproof makeup", "sweat proof makeup", "monsoon makeup", "water resistant makeup"],
-    "targetAudience": ["Monsoon event attendees", "Pool party guests", "Outdoor lovers"],
-    "idealFor": ["Monsoon weddings", "Pool parties", "Outdoor ceremonies"],
-    "whatsIncluded": ["Waterproof foundation", "Cream products", "Sealing spray", "Waterproof mascara", "Tear-resistant setting"],
-    "whatsNotIncluded": ["Non-waterproof items", "Hair styling"],
+    "seoKeywords": [
+      "water-resistant makeup",
+      "long-wear makeup for humid weather",
+      "makeup for outdoor events",
+      "makeup for monsoon functions"
+    ],
+    "targetAudience": [
+      "Monsoon event attendees",
+      "Pool party guests",
+      "Outdoor lovers"
+    ],
+    "idealFor": [
+      "Monsoon weddings",
+      "Pool parties",
+      "Outdoor ceremonies"
+    ],
+    "whatsIncluded": [
+      "Water-resistant foundation where suitable",
+      "Cream products",
+      "Setting spray",
+      "Mascara selected for the requested look",
+      "Setting products selected for wear"
+    ],
+    "whatsNotIncluded": [
+      "Non-water-resistant items",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "Full Body Waterproofing", "price": 1500},
-      {"name": "Swim-proof Hair Styling", "price": 1200},
-      {"name": "Emergency Touch-up Kit", "price": 800}
+      {
+        "name": "Water-Resistant Body Makeup",
+        "price": 1500
+      },
+      {
+        "name": "Hair Styling for Outdoor Events",
+        "price": 1200
+      },
+      {
+        "name": "Emergency Touch-up Kit",
+        "price": 800
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/waterproof-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Monsoon", "Summer", "Outdoor events"],
+    "seasonalTags": [
+      "Monsoon",
+      "Summer",
+      "Outdoor events"
+    ],
     "processingTime": "Book 2-3 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours"
+    "cancellationPolicy": "Free cancellation up to 24 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "matte-hd-makeup-oily-skin",
     "title": "Matte HD Makeup | For Oily Skin, Shine Control",
     "slug": "matte-hd-makeup-oily-skin",
-    "category": "Camera Ready Makeup",
-    "categorySlug": "camera-ready-makeup",
+    "category": "Camera-Ready Makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
     "eventCategory": "party",
     "image": "/images/makeup/matte_hd_makeup.webp",
-    "description": "Matte HD makeup designed for oily and combination skin. Provides shine control and smooth finish for long events.",
-    "shortDescription": "Matte HD makeup for oily skin with shine control.",
+    "description": "Matte HD-style makeup planned for oily or combination skin. It is designed to help reduce visible shine, with results depending on skin preparation, products, weather and activity.",
+    "shortDescription": "Matte HD-style makeup for oily skin with a shine-conscious finish.",
     "price": 2499,
     "originalPrice": 3200,
     "priceCurrency": "INR",
     "discountPercentage": 22,
-    "isTrending": true,
+    "isTrending": false,
     "isPopular": false,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isHomepage": false,
     "duration": 75,
     "durationText": "1 hour 15 minutes",
-    "rating": 4.7,
-    "reviewCount": 56,
-    "bookingCount": 70,
-    "keyIngredients": ["Mattifying Primer", "Oil-Control Foundation", "Matte Setting Powder", "Transfer-proof Lipstick"],
-    "benefits": ["Controls oil 8+ hours", "No shine in photos", "Transfer-resistant", "Ideal for outdoor summer"],
+    "keyIngredients": [
+      "Mattifying Primer",
+      "Foundation for Oily Skin",
+      "Matte Setting Powder",
+      "Long-Wear Lipstick"
+    ],
+    "benefits": [
+      "May help reduce visible shine",
+      "Matte finish intended to reduce shine in photos",
+      "Transfer resistance depends on products and conditions",
+      "Can be adapted for outdoor summer events"
+    ],
     "precautions": "Avoid heavy moisturizers before.",
     "aftercare": "Hydrating mask recommended after.",
     "faqs": [
-      {"question": "For very oily skin?", "answer": "Yes, specifically formulated."},
-      {"question": "Does it look cakey?", "answer": "No, smooth matte without caking."}
+      {
+        "question": "Is it suitable for very oily skin?",
+        "answer": "Products can be selected with oily skin in mind, but results depend on individual skin and conditions."
+      },
+      {
+        "question": "Will it look cakey?",
+        "answer": "Application can be adjusted to avoid a heavy finish; results depend on skin preparation, products and coverage requested."
+      }
     ],
-    "seoKeywords": ["matte hd makeup", "oil control makeup", "matte finish makeup", "shine free makeup"],
-    "targetAudience": ["Oily skin clients", "Summer brides", "Outdoor event attendees"],
-    "idealFor": ["Summer weddings", "Outdoor functions", "Long hour events", "Humid photoshoots"],
-    "whatsIncluded": ["Mattifying primer", "Oil-control foundation", "Matte setting powder", "Transfer-proof lipstick", "Blotting papers"],
-    "whatsNotIncluded": ["Dewy finish", "Glitter", "Airbrush"],
+    "seoKeywords": [
+      "matte hd makeup",
+      "makeup for oily skin",
+      "matte finish makeup",
+      "shine-control makeup"
+    ],
+    "targetAudience": [
+      "Oily skin clients",
+      "Summer brides",
+      "Outdoor event attendees"
+    ],
+    "idealFor": [
+      "Summer weddings",
+      "Outdoor functions",
+      "Long hour events",
+      "Humid photoshoots"
+    ],
+    "whatsIncluded": [
+      "Mattifying primer",
+      "Foundation selected for skin type",
+      "Matte setting powder",
+      "Lip product selected for the look",
+      "Blotting papers"
+    ],
+    "whatsNotIncluded": [
+      "Dewy finish",
+      "Glitter",
+      "Airbrush"
+    ],
     "addOns": [
-      {"name": "Mattifying Spray", "price": 300},
-      {"name": "Touch-up Blotting Kit", "price": 200},
-      {"name": "Premium Matte Foundation (Fenty Beauty)", "price": 700}
+      {
+        "name": "Mattifying Spray",
+        "price": 300
+      },
+      {
+        "name": "Touch-up Blotting Kit",
+        "price": 200
+      },
+      {
+        "name": "Premium Matte Foundation Upgrade",
+        "price": 700
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/matte-hd-makeup-oily-skin",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Summer", "Outdoor events"],
+    "seasonalTags": [
+      "Summer",
+      "Outdoor events"
+    ],
     "processingTime": "Book 2 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours"
+    "cancellationPolicy": "Free cancellation up to 24 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "mature-skin-makeup",
-    "title": "Mature Skin Makeup | Age-Defying Application",
+    "title": "Mature Skin Makeup | Soft, Comfortable Finish",
     "slug": "mature-skin-makeup",
-    "category": "Camera Ready Makeup",
-    "categorySlug": "camera-ready-makeup",
+    "category": "Camera-Ready Makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
-    "eventCategory": "occasional",
+    "eventCategory": "occasion",
     "image": "/images/makeup/mature_makeup.webp",
-    "description": "Soft and smooth makeup designed for mature skin. Hydrating formula that doesn't settle into fine lines. Perfect for mothers of bride/groom.",
-    "shortDescription": "Soft makeup for mature skin, doesn't settle into lines.",
+    "description": "Soft makeup designed for mature skin, with product choices selected around skin preparation and the requested finish. Suitable for mothers of the bride or groom and other event attendees.",
+    "shortDescription": "Soft makeup styling for mature skin and natural-looking coverage.",
     "price": 2999,
     "originalPrice": 3800,
     "priceCurrency": "INR",
     "discountPercentage": 21,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 75,
     "durationText": "1 hour 15 minutes",
-    "rating": 4.9,
-    "reviewCount": 78,
-    "bookingCount": 95,
-    "keyIngredients": ["Hydrating Primer", "Lightweight Foundation", "Cream Products", "Fine Line Powder"],
-    "benefits": ["No settling into lines", "Hydrating", "Natural coverage", "Enhances features gently"],
+    "keyIngredients": [
+      "Hydrating Primer",
+      "Lightweight Foundation",
+      "Cream Products",
+      "Setting Powder for Fine Texture"
+    ],
+    "benefits": [
+      "Product selection can prioritize hydration",
+      "Coverage can be kept natural-looking",
+      "Enhances features with a soft finish",
+      "Can be adapted to individual preferences"
+    ],
     "precautions": "Avoid heavy powders and glitter.",
     "aftercare": "Hydrating serum recommended.",
     "faqs": [
-      {"question": "For very dry mature skin?", "answer": "Yes, extra hydrating products."},
-      {"question": "Cover age spots?", "answer": "Yes, natural-looking coverage."}
+      {
+        "question": "Is it suitable for very dry mature skin?",
+        "answer": "Hydrating products may be considered; suitability depends on individual skin and product selection."
+      },
+      {
+        "question": "Can it cover age spots?",
+        "answer": "Coverage can be adjusted, although some spots or texture may remain visible."
+      }
     ],
-    "seoKeywords": ["mature skin makeup", "age defying makeup", "makeup for older women", "mother of bride makeup"],
-    "targetAudience": ["Mature women", "Mothers of bride/groom", "Senior clients"],
-    "idealFor": ["Weddings", "Family functions", "Anniversary celebrations"],
-    "whatsIncluded": ["Hydrating primer", "Lightweight foundation", "Cream blush/contour", "Fine line powder", "Hydrating mist"],
-    "whatsNotIncluded": ["Heavy contouring", "Matte finishes", "Glitter"],
+    "seoKeywords": [
+      "mature skin makeup",
+      "makeup for mature skin",
+      "makeup for older women",
+      "mother of bride makeup"
+    ],
+    "targetAudience": [
+      "Mature women",
+      "Mothers of bride/groom",
+      "Senior clients"
+    ],
+    "idealFor": [
+      "Weddings",
+      "Family functions",
+      "Anniversary celebrations"
+    ],
+    "whatsIncluded": [
+      "Hydrating primer",
+      "Lightweight foundation",
+      "Cream blush/contour",
+      "Setting powder selected for the requested finish",
+      "Hydrating mist"
+    ],
+    "whatsNotIncluded": [
+      "Heavy contouring",
+      "Matte finishes",
+      "Glitter"
+    ],
     "addOns": [
-      {"name": "Intensive Hydration Mask", "price": 500},
-      {"name": "Lip Plumping Gloss", "price": 300},
-      {"name": "Premium Age-Defying Foundation (Clé de Peau)", "price": 1200}
+      {
+        "name": "Intensive Hydration Mask",
+        "price": 500
+      },
+      {
+        "name": "Lip Gloss",
+        "price": 300
+      },
+      {
+        "name": "Premium Foundation Upgrade",
+        "price": 1200
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)"
+    ],
     "url": "/makeup/mature-skin-makeup",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Wedding season", "Family functions"],
+    "seasonalTags": [
+      "Wedding season",
+      "Family functions"
+    ],
     "processingTime": "Book 2 days in advance",
-    "cancellationPolicy": "Free cancellation up to 24 hours"
+    "cancellationPolicy": "Free cancellation up to 24 hours",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   },
   {
     "id": "saree-draping-service",
-    "title": "Saree Draping Service | Perfect Drape",
+    "title": "Saree Draping Service | Pleats & Pallu Styling",
     "slug": "saree-draping-service",
     "category": "Bridal Makeup",
-    "categorySlug": "bridal-makeup",
+    "categorySlug": "makeup",
     "primaryCategory": "makeup",
-    "eventCategory": "occasional",
+    "eventCategory": "occasion",
     "image": "/images/makeup/saree_draping.webp",
-    "description": "Professional saree draping with neat pleats and secure styling. Complements your makeup look for weddings and festivals.",
-    "shortDescription": "Professional saree draping with neat pleats and pallu management.",
+    "description": "Saree draping with arranged pleats and pallu styling for weddings and festivals. The finish and hold depend on fabric, fit, accessories and activity.",
+    "shortDescription": "Saree draping with pleats and pallu styling.",
     "price": 500,
     "originalPrice": 800,
     "priceCurrency": "INR",
     "discountPercentage": 38,
     "isTrending": false,
-    "isPopular": true,
+    "isPopular": false,
     "isBestSeller": false,
     "isHomepage": false,
     "duration": 30,
     "durationText": "30 minutes",
-    "rating": 4.8,
-    "reviewCount": 178,
-    "bookingCount": 200,
-    "keyIngredients": ["Premium Pins", "Style Accessories", "Pinning Techniques", "Draping Tools"],
-    "benefits": ["Perfect drape", "Learn self-draping", "Secure all day", "Confidence in traditional wear"],
+    "benefits": [
+      "Pleats arranged to the chosen style",
+      "Self-draping guidance may be discussed",
+      "Pinning and hold depend on fabric and activity",
+      "Styling to complement traditional wear"
+    ],
     "precautions": "Bring your own saree and blouse.",
     "aftercare": "Digital reference guide provided.",
     "faqs": [
-      {"question": "Learn different regional styles?", "answer": "Yes, Bengali, Gujarati, Maharashtrian."},
-      {"question": "How long does drape last?", "answer": "All day without slipping."}
+      {
+        "question": "Can I learn different regional styles?",
+        "answer": "Regional styles such as Bengali, Gujarati and Maharashtrian can be discussed when booking."
+      },
+      {
+        "question": "How long will the drape last?",
+        "answer": "Hold depends on fabric, fit, pins and activity; adjustments may be needed during the event."
+      }
     ],
-    "seoKeywords": ["saree draping", "professional saree draping", "traditional draping", "saree styling service"],
-    "targetAudience": ["Traditional wear enthusiasts", "Festival attendees", "Wedding guests"],
-    "idealFor": ["Weddings", "Festivals", "Cultural events", "Traditional celebrations"],
-    "whatsIncluded": ["Professional draping", "Perfect pleats", "Pallu styling", "Style consultation", "Digital guide"],
-    "whatsNotIncluded": ["Saree and blouse", "Accessories", "Makeup", "Hair styling"],
+    "seoKeywords": [
+      "saree draping",
+      "professional saree draping",
+      "traditional draping",
+      "saree styling service"
+    ],
+    "targetAudience": [
+      "Traditional wear enthusiasts",
+      "Festival attendees",
+      "Wedding guests"
+    ],
+    "idealFor": [
+      "Weddings",
+      "Festivals",
+      "Cultural events",
+      "Traditional celebrations"
+    ],
+    "whatsIncluded": [
+      "Professional draping",
+      "Pleat arrangement",
+      "Pallu styling",
+      "Style consultation",
+      "Digital guide",
+      "Draping pins, tools and styling accessories"
+    ],
+    "whatsNotIncluded": [
+      "Saree and blouse",
+      "Accessories unless specified",
+      "Makeup",
+      "Hair styling"
+    ],
     "addOns": [
-      {"name": "Blouse Stitching Referral", "price": 0},
-      {"name": "Accessory Styling", "price": 300},
-      {"name": "Quick Makeup Service", "price": 800}
+      {
+        "name": "Blouse Stitching Referral",
+        "price": 0
+      },
+      {
+        "name": "Accessory Styling",
+        "price": 300
+      },
+      {
+        "name": "Quick Makeup Service",
+        "price": 800
+      }
     ],
-    "serviceArea": {"city": "Patna", "region": "Bihar", "country": "India", "radiusKm": 20},
-    "provider": {"name": "Kritika Ladies Beauty Parlour", "address": "BH Colony, Patna, Bihar 800026, India", "phone": "+91-9650461390", "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"},
-    "geo": {"lat": 25.5873981, "lng": 85.1757259},
-    "nearbyLandmarks": ["Bhootnath Metro Station (~200m)", "Bhootnath Road"],
+    "serviceArea": {
+      "city": "Patna",
+      "region": "Bihar",
+      "country": "India",
+      "radiusKm": 20
+    },
+    "provider": {
+      "name": "Kritika Ladies Beauty Parlour",
+      "address": "Bhootnath Road, Patna, Bihar 800026",
+      "phone": "+91 9650461390",
+      "googleMapsUrl": "https://www.google.com/maps/place/Kritika+Ladies+Beauty+Parlour/@25.5873981,85.1757259,17z"
+    },
+    "geo": {
+      "lat": 25.5873981,
+      "lng": 85.1757259
+    },
+    "nearbyLandmarks": [
+      "Bhootnath Metro Station (~200m)",
+      "Bhootnath Road"
+    ],
     "url": "/makeup/saree-draping-service",
-    "reviewSource": "In-house reviews",
-    "seasonalTags": ["Festival season", "Wedding season"],
+    "seasonalTags": [
+      "Festival season",
+      "Wedding season"
+    ],
     "processingTime": "Same day booking available",
-    "cancellationPolicy": "Free cancellation up to 3 hours before"
+    "cancellationPolicy": "Free cancellation up to 3 hours before",
+    "disclaimer": "Cosmetic beauty service only. Results vary by individual; outcomes are not promised. This service does not provide medical diagnosis or advice. Consult a qualified healthcare professional for persistent or concerning skin concerns."
   }
 ]

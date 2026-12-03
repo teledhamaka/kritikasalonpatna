@@ -1,14 +1,14 @@
 // components/WhatsAppFloating.tsx - COMPLETELY FIXED VERSION
 "use client";
 
+import { TEL_URL, whatsappLink } from '@/lib/site';
 import { Phone } from 'lucide-react';
 
 export default function WhatsAppFloating() {
-  const phoneNumber = "+919650461390";
   const defaultMessage = "Hello Kritika Salon - I want to book an appointment";
 
   const handleWhatsAppClick = () => {
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+    const url = whatsappLink(defaultMessage);
     window.open(url, '_blank');
   };
 
@@ -54,7 +54,7 @@ export default function WhatsAppFloating() {
         
         {/* Phone Button */}
         <a
-          href={`tel:${phoneNumber}`}
+          href={TEL_URL}
           className="
             w-12 h-12 
             sm:w-14 sm:h-14 

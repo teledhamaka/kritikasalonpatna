@@ -10,8 +10,8 @@
     "image": "/images/nails/nail_cut_salon.webp",
     "description": "Precision nail trimming and shaping using sterilised tools at Parvati Nail Studio, Patna. Clean, neat daily grooming by Lakmé-certified expert near Bhootnath Road. Choose square, round, oval or almond shape.",
     "shortDescription": "Precision nail cut and shaping for hands in Patna. Sterilised tools, Lakmé-certified.",
-    "price": 199.0,
-    "originalPrice": 250.0,
+    "price": 199,
+    "originalPrice": 250,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isHomepage": false,
@@ -20,9 +20,7 @@
     "isBestSeller": false,
     "duration": 15,
     "durationText": "15 minutes",
-    "rating": 4.6,
-    "reviewCount": 210,
-    "bookingCount": 550,
+    
     "keyIngredients": [
       "Medical-grade clippers",
       "Crystal file",
@@ -60,7 +58,9 @@
     "idealFor": [
       "Quick maintenance",
       "Between manicures",
-      "Office grooming"
+      "Office grooming",
+      "Casual look",
+      "Everyday look"
     ],
     "whatsIncluded": [
       "Nail trimming",
@@ -112,7 +112,7 @@
       "NMCH"
     ],
     "url": "/manicure/nail-cut-shaping-hands-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round"
     ],
@@ -130,8 +130,8 @@
     "image": "/images/nails/nail_cut_salon.webp",
     "description": "Precision toenail trimming and filing using sterilised instruments. Orthopedic technique for clean, safe results. Antifungal spray application. Ideal for foot hygiene near Bhootnath Road, Patna.",
     "shortDescription": "Toenail cut and file only – quick foot hygiene service in Patna.",
-    "price": 199.0,
-    "originalPrice": 250.0,
+    "price": 199,
+    "originalPrice": 250,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isHomepage": false,
@@ -140,9 +140,7 @@
     "isBestSeller": false,
     "duration": 15,
     "durationText": "15 minutes",
-    "rating": 4.7,
-    "reviewCount": 180,
-    "bookingCount": 320,
+   
     "keyIngredients": [
       "Curved clippers",
       "Callus rasp",
@@ -231,7 +229,7 @@
       "NMCH"
     ],
     "url": "/pedicure/toenail-cut-file-feet-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round",
       "Summer special"
@@ -250,8 +248,8 @@
     "image": "/images/nails/nail_polish_hand.webp",
     "description": "Professional nail polish application for hands at Parvati Nail Studio, Patna. Base coat, 2 colour coats, quick-dry top coat. 100+ shades. Perfect for daily wear, college, office. Walk-in near Bhootnath Road.",
     "shortDescription": "Quick, glossy nail polish for hands in Patna. 100+ colours.",
-    "price": 199.0,
-    "originalPrice": 250.0,
+    "price": 199,
+    "originalPrice": 250,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isTrending": true,
@@ -260,9 +258,7 @@
     "isHomepage": false,
     "duration": 20,
     "durationText": "20 minutes",
-    "rating": 4.8,
-    "reviewCount": 340,
-    "bookingCount": 890,
+   
     "keyIngredients": [
       "5-free polish",
       "Quick-dry top coat",
@@ -300,7 +296,9 @@
       "Daily wear",
       "Office",
       "College",
-      "Touch-ups"
+      "Touch-ups",
+      "Casual look",
+      "Western look"
     ],
     "whatsIncluded": [
       "Base coat",
@@ -353,7 +351,7 @@
       "NMCH"
     ],
     "url": "/manicure/nail-polish-hands-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round"
     ],
@@ -371,8 +369,8 @@
     "image": "/images/nails/nail_polish_foot.webp",
     "description": "Quick toenail polish application with antifungal base coat. Breathable formula, light foot massage included. Perfect for open footwear, sandals, vacations. Near Bhootnath Road, Patna.",
     "shortDescription": "Toe nail polish only – antifungal base, quick finish.",
-    "price": 199.0,
-    "originalPrice": 250.0,
+    "price": 199,
+    "originalPrice": 250,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isTrending": false,
@@ -381,9 +379,7 @@
     "isHomepage": false,
     "duration": 15,
     "durationText": "15 minutes",
-    "rating": 4.7,
-    "reviewCount": 220,
-    "bookingCount": 410,
+   
     "keyIngredients": [
       "Antifungal base",
       "Breathable polish",
@@ -472,7 +468,7 @@
       "NMCH"
     ],
     "url": "/pedicure/toe-nail-polish-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Summer special",
       "Beach season"
@@ -491,8 +487,8 @@
     "image": "/images/nails/nail_polish_combo.webp",
     "description": "Matching or contrast nail polish for hands and feet. LED quick-dry finish, 100+ shades. Time-saving combo at Parvati Nail Studio, Bhootnath Road, Patna. Perfect for weddings, parties, vacations.",
     "shortDescription": "Hand and foot polish combo – coordinated look, quick-dry.",
-    "price": 349.0,
-    "originalPrice": 450.0,
+    "price": 349,
+    "originalPrice": 450,
     "priceCurrency": "INR",
     "discountPercentage": 22,
     "isTrending": true,
@@ -501,9 +497,7 @@
     "isHomepage": false,
     "duration": 35,
     "durationText": "35 minutes",
-    "rating": 4.8,
-    "reviewCount": 310,
-    "bookingCount": 670,
+    
     "keyIngredients": [
       "Chip-resistant polish",
       "LED lamp",
@@ -540,7 +534,8 @@
     "idealFor": [
       "Pre-vacation",
       "Weddings",
-      "Parties"
+      "Parties",
+      "Casual look"
     ],
     "whatsIncluded": [
       "Hand polish",
@@ -593,7 +588,7 @@
       "NMCH"
     ],
     "url": "/package/nail-polish-combo-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round",
       "Vacation special"
@@ -612,8 +607,8 @@
     "image": "/images/nails/plain_manicure.webp",
     "description": "Essential basic manicure at Parvati Nail Studio, Patna. Nail shaping, cuticle care, relaxing hand massage, and polish of your choice. Sterilised tools. Ideal for regular grooming near Bhootnath Road.",
     "shortDescription": "Basic manicure with cuticle care, hand massage and polish.",
-    "price": 499.0,
-    "originalPrice": 650.0,
+    "price": 499,
+    "originalPrice": 650,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isTrending": false,
@@ -622,9 +617,7 @@
     "isHomepage": false,
     "duration": 30,
     "durationText": "30 minutes",
-    "rating": 4.7,
-    "reviewCount": 520,
-    "bookingCount": 1250,
+   
     "keyIngredients": [
       "Cuticle remover",
       "Hydrating lotion",
@@ -660,7 +653,9 @@
     ],
     "idealFor": [
       "Weekly maintenance",
-      "Pre-event touch-up"
+      "Pre-event touch-up",
+      "Casual look",
+      "Everyday look"
     ],
     "whatsIncluded": [
       "Nail shaping",
@@ -713,7 +708,7 @@
       "NMCH"
     ],
     "url": "/manicure/basic-manicure-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round"
     ],
@@ -731,8 +726,8 @@
     "image": "/images/nails/nail_polish_foot.webp",
     "description": "Basic pedicure at Parvati Nail Studio, Patna. Epsom salt soak, nail shaping, exfoliation, gentle massage, and polish. Sterilised tools. Keeps feet sandal-ready. Near Bhootnath Road, Zero Mile.",
     "shortDescription": "Essential foot care with soak, exfoliation, massage and polish.",
-    "price": 599.0,
-    "originalPrice": 750.0,
+    "price": 599,
+    "originalPrice": 750,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isTrending": false,
@@ -741,9 +736,7 @@
     "isHomepage": false,
     "duration": 40,
     "durationText": "40 minutes",
-    "rating": 4.8,
-    "reviewCount": 480,
-    "bookingCount": 980,
+   
     "keyIngredients": [
       "Epsom salt",
       "Foot scrub",
@@ -833,7 +826,7 @@
       "NMCH"
     ],
     "url": "/pedicure/basic-pedicure-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Summer special",
       "Year-round"
@@ -852,8 +845,8 @@
     "image": "/images/nails/french_pedicure.webp",
     "description": "Classic French pedicure at Parvati Nail Studio, Patna. Antimicrobial base, white tips, callus smoothing, extended calf massage. Peppermint oil soak. Sandal-ready elegant feet near Bhootnath Road.",
     "shortDescription": "Elegant French pedicure with calf massage and white tips.",
-    "price": 599.0,
-    "originalPrice": 750.0,
+    "price": 599,
+    "originalPrice": 750,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isTrending": true,
@@ -862,9 +855,7 @@
     "isHomepage": false,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.8,
-    "reviewCount": 390,
-    "bookingCount": 720,
+   
     "keyIngredients": [
       "Tea tree polish",
       "Pumice stone",
@@ -955,7 +946,7 @@
       "NMCH"
     ],
     "url": "/pedicure/french-pedicure-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Summer special",
       "Beach season"
@@ -974,8 +965,8 @@
     "image": "/images/nails/french_manicure.webp",
     "description": "Classic French manicure with regular polish – precision white tips, natural pink base, almond milk soak, high-gloss top coat. Timeless elegant look at Parvati Nail Studio, Patna. Perfect for office, weddings.",
     "shortDescription": "Classic French manicure using regular polish – elegant white tips.",
-    "price": 599.0,
-    "originalPrice": 800.0,
+    "price": 599,
+    "originalPrice": 800,
     "priceCurrency": "INR",
     "discountPercentage": 25,
     "isTrending": true,
@@ -984,9 +975,7 @@
     "isHomepage": false,
     "duration": 35,
     "durationText": "35 minutes",
-    "rating": 4.7,
-    "reviewCount": 280,
-    "bookingCount": 540,
+    
     "keyIngredients": [
       "Non-yellowing top coat",
       "Cuticle oil",
@@ -1023,7 +1012,10 @@
     "idealFor": [
       "Work",
       "Weddings",
-      "Formal events"
+      "Formal events",
+      "Saree look",
+      "Lehenga look",
+      "Casual look"
     ],
     "whatsIncluded": [
       "Precision French tip",
@@ -1076,7 +1068,7 @@
       "NMCH"
     ],
     "url": "/manicure/classic-french-manicure-regular-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round",
       "Wedding season"
@@ -1095,8 +1087,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "French gel manicure with LED-cured polish lasting 2–3 weeks. Precision white tips, chip-resistant, high-gloss shine. Includes cuticle care, almond milk soak. At Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Long-lasting French gel manicure – chip-free for 2–3 weeks.",
-    "price": 999.0,
-    "originalPrice": 1300.0,
+    "price": 999,
+    "originalPrice": 1300,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isTrending": true,
@@ -1105,9 +1097,7 @@
     "isHomepage": true,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.9,
-    "reviewCount": 420,
-    "bookingCount": 890,
+    
     "keyIngredients": [
       "LED gel polish",
       "Non-yellowing top coat",
@@ -1146,7 +1136,10 @@
       "Weddings",
       "Honeymoon",
       "Office",
-      "Travel"
+      "Travel",
+      "Saree look",
+      "Lehenga look",
+      "Glam look"
     ],
     "whatsIncluded": [
       "LED gel application",
@@ -1199,7 +1192,7 @@
       "NMCH"
     ],
     "url": "/manicure/french-gel-manicure-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Wedding season",
       "Year-round"
@@ -1218,8 +1211,8 @@
     "image": "/images/nails/deluxe_manicure.webp",
     "description": "Deep nourishing luxury manicure with paraffin wax dip, hot stone massage, diamond dust buffing, collagen-infused polish. Perfect for bridal prep, dry hands. At Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Luxury manicure with paraffin, hot stones, collagen polish.",
-    "price": 1299.0,
-    "originalPrice": 1700.0,
+    "price": 1299,
+    "originalPrice": 1700,
     "priceCurrency": "INR",
     "discountPercentage": 24,
     "isTrending": true,
@@ -1228,9 +1221,7 @@
     "isHomepage": false,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.9,
-    "reviewCount": 310,
-    "bookingCount": 560,
+   
     "keyIngredients": [
       "Paraffin wax",
       "Heated stones",
@@ -1268,7 +1259,11 @@
     "idealFor": [
       "Pre-wedding",
       "Gift treatment",
-      "Hand rejuvenation"
+      "Hand rejuvenation",
+      "Saree look",
+      "Lehenga look",
+      "Glam look",
+      "Bridal prep"
     ],
     "whatsIncluded": [
       "Paraffin wax dip",
@@ -1320,7 +1315,7 @@
       "NMCH"
     ],
     "url": "/manicure/luxury-spa-manicure-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Winter special",
       "Bridal season"
@@ -1339,8 +1334,8 @@
     "image": "/images/nails/french_pedicure.webp",
     "description": "Premium luxury pedicure with volcanic foot scrub, callus smoothing, paraffin wax wrap, extended calf massage. Leaves feet soft, smooth, sandal-ready. At Parvati Nail Studio, near Bhootnath Road, Patna.",
     "shortDescription": "Luxury pedicure with callus care, paraffin, and calf massage.",
-    "price": 1399.0,
-    "originalPrice": 1800.0,
+    "price": 1399,
+    "originalPrice": 1800,
     "priceCurrency": "INR",
     "discountPercentage": 22,
     "isHomepage": true,
@@ -1349,9 +1344,7 @@
     "isBestSeller": true,
     "duration": 60,
     "durationText": "1 hour",
-    "rating": 4.9,
-    "reviewCount": 290,
-    "bookingCount": 480,
+    
     "keyIngredients": [
       "Volcanic foot scrub",
       "Paraffin wax",
@@ -1441,7 +1434,7 @@
       "NMCH"
     ],
     "url": "/pedicure/luxury-spa-pedicure-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Summer special",
       "Bridal season"
@@ -1460,8 +1453,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "Add a touch of personality with hand-painted design on 1–2 accent nails. Floral, dot, geometric, or simple patterns. Quick and affordable at Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Simple nail art on 1–2 accent nails – floral, dots, etc.",
-    "price": 399.0,
-    "originalPrice": 500.0,
+    "price": 399,
+    "originalPrice": 500,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isHomepage": false,
@@ -1470,9 +1463,7 @@
     "isBestSeller": false,
     "duration": 20,
     "durationText": "20 minutes",
-    "rating": 4.7,
-    "reviewCount": 340,
-    "bookingCount": 780,
+    
     "keyIngredients": [
       "Acrylic paints",
       "Fine detail brushes",
@@ -1509,7 +1500,9 @@
     "idealFor": [
       "Parties",
       "Festivals",
-      "Everyday style"
+      "Everyday style",
+      "Cute look",
+      "Casual look"
     ],
     "whatsIncluded": [
       "Design on 1–2 nails",
@@ -1560,7 +1553,7 @@
       "NMCH"
     ],
     "url": "/nail-art/basic-accent-nail-art-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round",
       "Festival specials"
@@ -1579,8 +1572,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "Hand-painted nail art on all 10 nails inspired by Instagram trends. Floral, geometric, abstract, or your custom reference. Lakmé-certified artist at Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Full set custom nail art – recreate Pinterest/Instagram designs.",
-    "price": 999.0,
-    "originalPrice": 1300.0,
+    "price": 999,
+    "originalPrice": 1300,
     "priceCurrency": "INR",
     "discountPercentage": 23,
     "isTrending": true,
@@ -1589,9 +1582,7 @@
     "isHomepage": false,
     "duration": 50,
     "durationText": "50 minutes",
-    "rating": 4.9,
-    "reviewCount": 510,
-    "bookingCount": 1120,
+    
     "keyIngredients": [
       "Acrylic paints",
       "Chrome powder",
@@ -1628,7 +1619,12 @@
     "idealFor": [
       "Parties",
       "Weddings",
-      "Photoshoots"
+      "Photoshoots",
+      "Saree look",
+      "Lehenga look",
+      "Cute look",
+      "Glam look",
+      "Western look"
     ],
     "whatsIncluded": [
       "Design on all 10 nails",
@@ -1684,7 +1680,7 @@
       "NMCH"
     ],
     "url": "/nail-art/full-set-nail-art-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Festival specials",
       "Wedding season"
@@ -1703,8 +1699,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "High-gloss chrome, ombre or mirror finish nails. Rose gold, silver, holographic. Perfect for reels, weddings, parties. At Parvati Nail Studio, near Bhootnath Road, Patna.",
     "shortDescription": "Trending chrome, ombre, mirror nail finishes.",
-    "price": 1299.0,
-    "originalPrice": 1600.0,
+    "price": 1299,
+    "originalPrice": 1600,
     "priceCurrency": "INR",
     "discountPercentage": 19,
     "isTrending": true,
@@ -1713,9 +1709,7 @@
     "isHomepage": false,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.9,
-    "reviewCount": 380,
-    "bookingCount": 690,
+    
     "keyIngredients": [
       "Chrome powder",
       "Ombre sponge",
@@ -1752,7 +1746,10 @@
     "idealFor": [
       "Parties",
       "Weddings",
-      "Festivals"
+      "Festivals",
+      "Lehenga look",
+      "Western look",
+      "Glam look"
     ],
     "whatsIncluded": [
       "Chrome/ombre/mirror application",
@@ -1803,7 +1800,7 @@
       "NMCH"
     ],
     "url": "/nail-art/chrome-ombre-mirror-nails-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Trending",
       "Wedding season"
@@ -1822,8 +1819,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "Magnetic cat eye nails with unique light-reflecting patterns. Shifting 3D effect. Viral Instagram trend. Available at Parvati Nail Studio, Bhootnath Road, Patna. Loved by young clients.",
     "shortDescription": "Viral cat eye magnetic nails – 3D light shifting effect.",
-    "price": 1299.0,
-    "originalPrice": 1600.0,
+    "price": 1299,
+    "originalPrice": 1600,
     "priceCurrency": "INR",
     "discountPercentage": 19,
     "isTrending": true,
@@ -1832,9 +1829,7 @@
     "isHomepage": false,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.8,
-    "reviewCount": 240,
-    "bookingCount": 410,
+   
     "keyIngredients": [
       "Magnetic gel polish",
       "Magnet tool",
@@ -1871,7 +1866,9 @@
     "idealFor": [
       "Parties",
       "Reels",
-      "Everyday statement"
+      "Everyday statement",
+      "Western look",
+      "Glam look"
     ],
     "whatsIncluded": [
       "Magnetic gel application",
@@ -1922,7 +1919,7 @@
       "NMCH"
     ],
     "url": "/nail-art/cat-eye-magnetic-nails-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Trending",
       "Year-round"
@@ -1941,8 +1938,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "Modern aura gradient nails with soft glowing centre. Minimal yet trendy look for Gen-Z and professionals. Available at Parvati Nail Studio, near Bhootnath Road, Patna.",
     "shortDescription": "Soft glow aura nails – modern gradient effect.",
-    "price": 1299.0,
-    "originalPrice": 1600.0,
+    "price": 1299,
+    "originalPrice": 1600,
     "priceCurrency": "INR",
     "discountPercentage": 19,
     "isTrending": true,
@@ -1951,9 +1948,7 @@
     "isHomepage": false,
     "duration": 40,
     "durationText": "40 minutes",
-    "rating": 4.8,
-    "reviewCount": 190,
-    "bookingCount": 280,
+    
     "keyIngredients": [
       "Airbrush pigments",
       "Sponge gradient",
@@ -1990,7 +1985,11 @@
     "idealFor": [
       "Office",
       "Wedding guest",
-      "Daily wear"
+      "Daily wear",
+      "Saree look",
+      "Western look",
+      "Casual look",
+      "Cute look"
     ],
     "whatsIncluded": [
       "Aura gradient application",
@@ -2040,7 +2039,7 @@
       "NMCH"
     ],
     "url": "/nail-art/aura-nails-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round",
       "Minimal trend"
@@ -2059,8 +2058,8 @@
     "image": "/images/nails/nail_art.webp",
     "description": "Soft pearly glazed nails with ultra-gloss shine. Inspired by celebrity trends (Hailey Bieber style). Elegant, minimal, perfect for daily wear and events. At Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Celebrity-style glazed donut nails – pearly, glossy.",
-    "price": 1399.0,
-    "originalPrice": 1700.0,
+    "price": 1399,
+    "originalPrice": 1700,
     "priceCurrency": "INR",
     "discountPercentage": 18,
     "isTrending": true,
@@ -2069,9 +2068,7 @@
     "isHomepage": false,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.9,
-    "reviewCount": 210,
-    "bookingCount": 350,
+    
     "keyIngredients": [
       "Chrome pearl powder",
       "Sheer gel base",
@@ -2108,7 +2105,12 @@
     "idealFor": [
       "Daily wear",
       "Weddings",
-      "Events"
+      "Events",
+      "Saree look",
+      "Lehenga look",
+      "Western look",
+      "Casual look",
+      "Cute look"
     ],
     "whatsIncluded": [
       "Pearl chrome application",
@@ -2159,7 +2161,7 @@
       "NMCH"
     ],
     "url": "/nail-art/glazed-donut-nails-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Trending",
       "Year-round"
@@ -2178,8 +2180,8 @@
     "image": "/images/nails/nail_extension.webp",
     "description": "Strong sculpted acrylic extensions for bold shapes – coffin, stiletto, almond, square. Durable, long-lasting. Ideal for statement nails. At Parvati Nail Studio, near Bhootnath Road, Patna.",
     "shortDescription": "Acrylic nail extensions – strong, bold shapes, long-lasting.",
-    "price": 1499.0,
-    "originalPrice": 1900.0,
+    "price": 1499,
+    "originalPrice": 1900,
     "priceCurrency": "INR",
     "discountPercentage": 21,
     "isTrending": true,
@@ -2188,9 +2190,7 @@
     "isHomepage": false,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.8,
-    "reviewCount": 460,
-    "bookingCount": 890,
+    
     "keyIngredients": [
       "Odor-free acrylic",
       "Nail forms",
@@ -2228,7 +2228,9 @@
     "idealFor": [
       "Weddings",
       "Parties",
-      "Long-lasting wear"
+      "Long-lasting wear",
+      "Western look",
+      "Glam look"
     ],
     "whatsIncluded": [
       "Acrylic application",
@@ -2284,7 +2286,7 @@
       "NMCH"
     ],
     "url": "/nail-salon/acrylic-nail-extensions-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round",
       "Wedding season"
@@ -2303,8 +2305,8 @@
     "image": "/images/nails/nail_extension.webp",
     "description": "Lightweight gel nail extensions with natural finish. Flexible, comfortable, perfect for daily wear. Choose from coffin, almond, stiletto, square. At Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Gel nail extensions – lightweight, natural look, flexible.",
-    "price": 1799.0,
-    "originalPrice": 2200.0,
+    "price": 1799,
+    "originalPrice": 2200,
     "priceCurrency": "INR",
     "discountPercentage": 18,
     "isTrending": true,
@@ -2313,9 +2315,7 @@
     "isHomepage": true,
     "duration": 90,
     "durationText": "1.5 hours",
-    "rating": 4.9,
-    "reviewCount": 380,
-    "bookingCount": 670,
+    
     "keyIngredients": [
       "LED builder gel",
       "Nail forms",
@@ -2353,7 +2353,9 @@
     "idealFor": [
       "Office",
       "Everyday",
-      "Special events"
+      "Special events",
+      "Western look",
+      "Casual look"
     ],
     "whatsIncluded": [
       "Gel extension application",
@@ -2409,7 +2411,7 @@
       "NMCH"
     ],
     "url": "/nail-salon/gel-nail-extensions-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round"
     ],
@@ -2427,8 +2429,8 @@
     "image": "/images/nails/nail_extension.webp",
     "description": "Builder gel overlay to strengthen natural nails. Helps weak nails grow longer without extensions. Trending in metro cities – now at Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "BIAB overlay – strengthens natural nails, helps growth.",
-    "price": 1999.0,
-    "originalPrice": 2500.0,
+    "price": 1999,
+    "originalPrice": 2500,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isTrending": true,
@@ -2437,9 +2439,7 @@
     "isHomepage": true,
     "duration": 75,
     "durationText": "1 hour 15 min",
-    "rating": 4.9,
-    "reviewCount": 250,
-    "bookingCount": 410,
+    
     "keyIngredients": [
       "BIAB gel",
       "LED lamp",
@@ -2477,7 +2477,9 @@
     "idealFor": [
       "Nail repair",
       "Growth phase",
-      "Natural look"
+      "Natural look",
+      "Western look",
+      "Casual look"
     ],
     "whatsIncluded": [
       "Nail preparation",
@@ -2529,7 +2531,7 @@
       "NMCH"
     ],
     "url": "/nail-salon/biab-builder-gel-nails-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Trending",
       "Year-round"
@@ -2548,8 +2550,8 @@
     "image": "/images/nails/bridal_nails.webp",
     "description": "Personalised bridal nail consultation and trial session. Match design with lehenga, jewellery, mehendi. Shape, colour, embellishment selection. AI analysis support. At Parvati Nail Studio, Bhootnath Road, Patna.",
     "shortDescription": "Bridal nail trial – finalise your wedding nail design.",
-    "price": 999.0,
-    "originalPrice": 1200.0,
+    "price": 999,
+    "originalPrice": 1200,
     "priceCurrency": "INR",
     "discountPercentage": 17,
     "isTrending": true,
@@ -2558,9 +2560,7 @@
     "isHomepage": false,
     "duration": 45,
     "durationText": "45 minutes",
-    "rating": 4.9,
-    "reviewCount": 190,
-    "bookingCount": 310,
+    
     "keyIngredients": [
       "Design catalog",
       "AI analysis tool",
@@ -2595,7 +2595,9 @@
     ],
     "idealFor": [
       "Pre-wedding planning",
-      "Custom designs"
+      "Custom designs",
+      "Saree look",
+      "Lehenga look"
     ],
     "whatsIncluded": [
       "Design consultation",
@@ -2642,7 +2644,7 @@
       "NMCH"
     ],
     "url": "/bridal-nails/bridal-nail-trial-consultation-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Wedding season",
       "Bridal preparation"
@@ -2661,8 +2663,8 @@
     "image": "/images/nails/bridal_nails.webp",
     "description": "Detailed bridal nail art with premium finishes and embellishments. Swarovski crystals, chrome, 3D elements. Designed for wedding photography and functions. Trial session included. Parvati Nail Studio, Patna.",
     "shortDescription": "Premium bridal nail art – Swarovski, chrome, 3D.",
-    "price": 2999.0,
-    "originalPrice": 3800.0,
+    "price": 2999,
+    "originalPrice": 3800,
     "priceCurrency": "INR",
     "discountPercentage": 21,
     "isTrending": true,
@@ -2671,9 +2673,7 @@
     "isHomepage": false,
     "duration": 120,
     "durationText": "2 hours",
-    "rating": 5.0,
-    "reviewCount": 140,
-    "bookingCount": 210,
+    
     "keyIngredients": [
       "Swarovski crystals",
       "Chrome powder",
@@ -2710,7 +2710,10 @@
     "idealFor": [
       "Wedding day",
       "Reception",
-      "Photoshoot"
+      "Photoshoot",
+      "Saree look",
+      "Lehenga look",
+      "Glam look"
     ],
     "whatsIncluded": [
       "Custom design",
@@ -2762,7 +2765,7 @@
       "NMCH"
     ],
     "url": "/bridal-nails/luxury-bridal-nail-art-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Wedding season"
     ],
@@ -2780,8 +2783,8 @@
     "image": "/images/nails/bridal_nails.webp",
     "description": "Complete bridal nail extensions with custom design and long-lasting finish. Includes acrylic/gel extensions, Swarovski embellishments, chrome, trial session. All wedding events covered. Parvati Nail Studio, Patna.",
     "shortDescription": "All-inclusive bridal extensions package – trial, art, crystals.",
-    "price": 3999.0,
-    "originalPrice": 5000.0,
+    "price": 3999,
+    "originalPrice": 5000,
     "priceCurrency": "INR",
     "discountPercentage": 20,
     "isTrending": true,
@@ -2790,9 +2793,7 @@
     "isHomepage": true,
     "duration": 180,
     "durationText": "3 hours",
-    "rating": 5.0,
-    "reviewCount": 95,
-    "bookingCount": 120,
+    
     "keyIngredients": [
       "Swarovski crystals",
       "Builder gel/acrylic",
@@ -2829,7 +2830,10 @@
     "idealFor": [
       "Full wedding week",
       "Honeymoon",
-      "Photography"
+      "Photography",
+      "Saree look",
+      "Lehenga look",
+      "Glam look"
     ],
     "whatsIncluded": [
       "Nail extensions (acrylic/gel)",
@@ -2882,7 +2886,7 @@
       "NMCH"
     ],
     "url": "/bridal-nails/bridal-nail-extensions-package-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Wedding season"
     ],
@@ -2900,8 +2904,8 @@
     "image": "/images/nails/ai_nail_analysis.webp",
     "description": "Patna's first AI-powered nail analysis tool. Upload photo, get personalised shape, colour, and design recommendations based on your hand type, skin tone, and occasion. Premium report available. At kritikasalonpatna.com/nails.",
     "shortDescription": "AI-based nail analysis – free basic report, premium custom report ₹299.",
-    "price": 0.0,
-    "originalPrice": 299.0,
+    "price": 0,
+    "originalPrice": 299,
     "priceCurrency": "INR",
     "discountPercentage": 100,
     "isTrending": true,
@@ -2910,9 +2914,7 @@
     "isHomepage": false,
     "duration": 0,
     "durationText": "Online tool",
-    "rating": 4.8,
-    "reviewCount": 85,
-    "bookingCount": 340,
+   
     "keyIngredients": [
       "AI algorithm",
       "Computer vision",
@@ -2982,7 +2984,7 @@
       "NMCH"
     ],
     "url": "/technology/ai-nail-analysis-patna",
-    "reviewSource": "Client reviews",
+    
     "seasonalTags": [
       "Year-round"
     ],

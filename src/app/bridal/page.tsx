@@ -10,48 +10,14 @@ import makeupServices from '../../../public/makeup_services.json';
 import skinServices from '../../../public/skin_services.json';
 import hairServices from '../../../public/hair_services.json';
 import nailServices from '../../../public/nail_services.json';
+import { SITE_URL, BUSINESS } from '@/lib/site';
+import { calculateRatingStats } from '@/lib/business-stats';
 import seoData from '../../../public/seo.json';
 
-const WEBSITE_URL = seoData.business.contact.website;
+const WEBSITE_URL = SITE_URL;
 
-// ─── Rating Aggregation ────────────────────────────────────────────────────────
-// Weighted average: Σ(rating × reviewCount) / Σ(reviewCount)
-interface RatingStats {
-  averageRating:      number;
-  totalReviews:       number;
-  totalRatedServices: number;
-}
-
-const computeRatingStats = (services: Service[]): RatingStats => {
-  let weightedSum = 0;
-  let totalReviews = 0;
-  let simpleSum = 0;
-  let ratedCount = 0;
-
-  for (const s of services) {
-    const rating  = Number(s.rating) || 0;
-    const reviews = Number(s.reviewCount) || 0;
-    if (rating <= 0) continue;
-
-    weightedSum  += rating * reviews;
-    totalReviews += reviews;
-    simpleSum    += rating;
-    ratedCount   += 1;
-  }
-
-  const averageRating =
-    totalReviews > 0
-      ? weightedSum / totalReviews
-      : ratedCount > 0
-        ? simpleSum / ratedCount
-        : 0;
-
-  return {
-    averageRating: Math.round(averageRating * 10) / 10,
-    totalReviews,
-    totalRatedServices: ratedCount,
-  };
-};
+// Rating maths lives in lib/business-stats.ts (one implementation for every page).
+const computeRatingStats = calculateRatingStats;
 
 // ─── Bridal Service Extraction ─────────────────────────────────────────────────
 function extractBridalServices(services: any[], sourceCategory: string): Service[] {
@@ -102,22 +68,17 @@ export async function generateMetadata(): Promise<Metadata> {
       : '';
 
   return {
-    title: `Premium Bridal Makeup Packages in ${seoData.business.address.city} | Wedding Makeovers | ${seoData.business.name}`,
-    description: `${avgRatingText}Discover premium pre-bridal grooming and luxury wedding makeover packages at ${seoData.business.name} ${seoData.business.address.city}. ${BRIDAL_SERVICES.length}+ curated bridal suites crafted by certified experts using high-definition & airbrush configurations.`,
+    title: `Premium Bridal Makeup Packages in ${BUSINESS.address.city} | Wedding Makeovers | ${BUSINESS.name}`,
+    description: `${avgRatingText}Discover premium pre-bridal grooming and luxury wedding makeover packages at ${BUSINESS.name} ${BUSINESS.address.city}. ${BRIDAL_SERVICES.length}+ curated bridal suites crafted by certified experts using high-definition & airbrush configurations.`,
     alternates: {
       canonical: `${WEBSITE_URL}/bridal`,
     },
     openGraph: {
-      title: `Exquisite Bridal Makeover & Pre-Bridal Packages – ${seoData.business.name}`,
+      title: `Exquisite Bridal Makeover & Pre-Bridal Packages – ${BUSINESS.name}`,
       description: `Complete bridal transformations combining high-definition makeup, global hair styling, and premium skin facials.`,
       url: `${WEBSITE_URL}/bridal`,
-      siteName: seoData.business.name,
+      siteName: BUSINESS.name,
       type: 'website',
-    },
-    other: {
-      'rating': RATING_STATS.averageRating > 0
-        ? RATING_STATS.averageRating.toString()
-        : seoData.business.rating.toString(),
     },
   };
 }

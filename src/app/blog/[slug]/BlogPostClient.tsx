@@ -15,7 +15,6 @@ import {
 
 import {
   Clock,
-  Eye,
   Calendar,
   Link2,
   Check,
@@ -35,6 +34,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import BeautyEngagement from '@/components/BeautyEngagement';
 import { trackEngagement } from '@/lib/analytics';
+import ViewCounter from '@/components/blog/ViewCounter';
 
 interface BlogPostClientProps {
   post: {
@@ -421,19 +421,12 @@ export default function BlogPostClient({
                   •
                 </span>
 
-                <div className="flex items-center gap-1">
-                  <Eye
-                    size={16}
-                    className="text-blue-500"
-                  />
-
-                  <span>
-                    {safePost.views.toLocaleString(
-                      'en-IN'
-                    )}{' '}
-                    views
-                  </span>
-                </div>
+                <ViewCounter
+                  slug={safePost.slug}
+                  initialViews={safePost.views}
+                  increment
+                  detailed
+                />
               </div>
 
               {/* Title */}

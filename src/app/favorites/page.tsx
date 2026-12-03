@@ -7,7 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Heart, ShoppingCart, Clock, Star, Filter, Grid, List, Share2, Loader, X, Info, TrendingUp} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '@/lib/supabase/client';
+import { useRequireAuth } from '@/hooks/useRequireAuth';
 
 interface Service {
   id: string;
@@ -65,14 +66,6 @@ export default function FavoritesPage() {
     { id: 'nail', name: 'Nails', icon: '💅' }
   ];
 
-  // useEffect(() => {
-  //   if (!isLoggedIn) {
-  //     router.push('/login');
-  //   } else {
-  // //     fetchFavoriteServices();
-  //   }
-  // }, [isLoggedIn, favorites]);
-
   const fetchServices = useCallback(async () => {
     if (favorites.length === 0) {
       setServices([]);
@@ -97,13 +90,11 @@ export default function FavoritesPage() {
     }
   }, [favorites]);
 
+  useRequireAuth();
+
   useEffect(() => {
-    if (!isLoggedIn) {
-      router.push('/login');
-    } else {
-      fetchServices();
-    }
-  }, [isLoggedIn, favorites, router, fetchServices]);
+    if (isLoggedIn) fetchServices();
+  }, [isLoggedIn, fetchServices]);
 
   const handleRemoveFavorite = async (serviceId: string) => {
     await toggleFavorite(serviceId);
@@ -130,7 +121,7 @@ export default function FavoritesPage() {
 
   const handleShare = async () => {
     const favoriteNames = services.map(s => s.name).join(', ');
-    const shareText = `Check out my favorite beauty services at SALONIC: ${favoriteNames}`;
+    const shareText = `Check out my favorite beauty services at Kritika Salon: ${favoriteNames}`;
     
     if (navigator.share) {
       try {

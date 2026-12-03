@@ -1,34 +1,17 @@
+// src/app/api/ai-nail-analysis/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { checkAIRateLimit } from '@/lib/ai-rate-limit';
-
+import {
+  getIds,
+  getValidId,
+  isValidString,
+  parseImageUpload,
+  pickValidId,
+  runGeminiAnalysis,
+} from '@/lib/gemini-analysis';
 import nailLookConfig from '../../../../public/nail_look_config.json';
 
 export const runtime = 'nodejs';
-
-const MAX_FILE_SIZE =
-  nailLookConfig.aiAnalysis.maxFileSizeMB *
-  1024 *
-  1024;
-
-const ALLOWED_TYPES =
-  nailLookConfig.aiAnalysis.acceptedTypes;
-
-/* -------------------------------------------------------------------------- */
-/* Model selection                                                            */
-/* -------------------------------------------------------------------------- */
-
-// Ordered list of models to try. First one that succeeds wins.
-// Update this list as Google deprecates models — check
-// https://ai.google.dev/gemini-api/docs/models for the current stable set.
-const MODEL_CANDIDATES = [
-  process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-  'gemini-2.0-flash',
-  'gemini-2.0-flash-lite',
-].filter(Boolean) as string[];
-
-/* -------------------------------------------------------------------------- */
-/* Types                                                                      */
-/* -------------------------------------------------------------------------- */
 
 type NailLookPreferences = {
   colourId: string;
@@ -42,7 +25,7 @@ type NailLookPreferences = {
 };
 
 type AIAnalysisResult = {
-  preferences: Partial<NailLookPreferences>;
+  preferences: NailLookPreferences;   // now ALWAYS complete
   analysis: {
     nailLength?: string;
     nailShape?: string;
@@ -55,28 +38,24 @@ type AIAnalysisResult = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* Helpers                                                                    */
+/* Defaults used to fill missing preference fields.                           */
+/* These MUST exist as valid IDs inside nail_look_config.json.                */
+/* pickValidId() below also validates them at runtime, so a config rename    */
+/* will silently fall back to the first available ID instead of breaking.    */
 /* -------------------------------------------------------------------------- */
 
-function isValidString(value: unknown): value is string {
-  return typeof value === 'string' && value.length > 0;
-}
+const PREFERENCE_DEFAULTS: NailLookPreferences = {
+  colourId: 'nude',
+  occasionId: 'everyday',
+  outfitId: 'casual',
+  vibeId: 'classic',
+  lengthId: 'medium',
+  finishId: 'glossy',
+  shapeId: 'oval',
+  harmonyId: 'monochromatic',
+};
 
-function getValidId(
-  value: unknown,
-  validIds: readonly string[]
-): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  return validIds.includes(value) ? value : undefined;
-}
-
-function getIds(collection: readonly { id: string }[]): string[] {
-  return collection.map(item => item.id);
-}
-
-function cleanPreferences(
-  raw: Record<string, unknown>
-): Partial<NailLookPreferences> {
+function cleanPreferences(raw: Record<string, unknown>): Partial<NailLookPreferences> {
   const validColourIds = getIds(nailLookConfig.colours);
   const validOccasionIds = getIds(nailLookConfig.occasions);
   const validOutfitIds = getIds(nailLookConfig.outfits);
@@ -109,61 +88,199 @@ function cleanPreferences(
   return preferences;
 }
 
+/**
+ * FIX: guarantees that EVERY preference field is present. Missing fields
+ * are filled with validated defaults, so the frontend's type guard always
+ * passes and `getRecommendedServices` runs.
+ */
+function ensureCompletePreferences(
+  partial: Partial<NailLookPreferences>,
+): NailLookPreferences {
+  return {
+    colourId:
+      partial.colourId ??
+      pickValidId(PREFERENCE_DEFAULTS.colourId, nailLookConfig.colours),
+    occasionId:
+      partial.occasionId ??
+      pickValidId(PREFERENCE_DEFAULTS.occasionId, nailLookConfig.occasions),
+    outfitId:
+      partial.outfitId ??
+      pickValidId(PREFERENCE_DEFAULTS.outfitId, nailLookConfig.outfits),
+    vibeId:
+      partial.vibeId ??
+      pickValidId(PREFERENCE_DEFAULTS.vibeId, nailLookConfig.vibes),
+    lengthId:
+      partial.lengthId ??
+      pickValidId(PREFERENCE_DEFAULTS.lengthId, nailLookConfig.lengths),
+    finishId:
+      partial.finishId ??
+      pickValidId(PREFERENCE_DEFAULTS.finishId, nailLookConfig.finishes),
+    shapeId:
+      partial.shapeId ??
+      pickValidId(PREFERENCE_DEFAULTS.shapeId, nailLookConfig.shapes),
+    harmonyId:
+      partial.harmonyId ??
+      pickValidId(PREFERENCE_DEFAULTS.harmonyId, nailLookConfig.harmonies),
+  };
+}
+
+/**
+ * Derive suggestedColours + suggestedStyles from preferences when the AI
+ * returns empty arrays.
+ */
+function buildSuggestionsFromPreferences(
+  preferences: NailLookPreferences,
+): { suggestedColours: string[]; suggestedStyles: string[] } {
+  const colours: string[] = [];
+  const styles: string[] = [];
+
+  const primary = nailLookConfig.colours.find(c => c.id === preferences.colourId);
+  if (primary) {
+    colours.push(primary.name);
+
+    const familyMap = nailLookConfig.colourHarmonyFamilies as Record<string, string[]>;
+    const relatedFamilies = familyMap[primary.family] || [];
+    for (const fam of relatedFamilies) {
+      if (colours.length >= 3) break;
+      const alt = nailLookConfig.colours.find(
+        c => c.family === fam && c.id !== primary.id && !colours.includes(c.name),
+      );
+      if (alt) colours.push(alt.name);
+    }
+  }
+
+  if (colours.length === 0) {
+    colours.push('Nude', 'Burgundy', 'Blush Pink');
+  }
+
+  const f = nailLookConfig.finishes.find(x => x.id === preferences.finishId);
+  if (f) styles.push(`${f.label} finish`);
+
+  const s = nailLookConfig.shapes.find(x => x.id === preferences.shapeId);
+  if (s) styles.push(`${s.label} shape`);
+
+  const v = nailLookConfig.vibes.find(x => x.id === preferences.vibeId);
+  if (v) styles.push(`${v.label} look`);
+
+  const h = nailLookConfig.harmonies.find(x => x.id === preferences.harmonyId);
+  if (h) styles.push(`${h.label} design`);
+
+  if (styles.length === 0) {
+    styles.push('Classic French', 'Glossy Nude', 'Soft Almond');
+  }
+
+  return {
+    suggestedColours: colours.slice(0, 4),
+    suggestedStyles: styles.slice(0, 4),
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Prompt builder                                                             */
+/* -------------------------------------------------------------------------- */
+
 function buildAnalysisPrompt(): string {
   const colours = nailLookConfig.colours
-    .map(colour => `${colour.id}: ${colour.name}`)
-    .join(', ');
+    .map(
+      (c: any) =>
+        `- ${c.id}: ${c.name} (family: ${c.family}; ` +
+        `keywords: ${(c.keywords || []).join(', ') || 'none'}; ` +
+        `note: ${c.description || ''})`,
+    )
+    .join('\n');
 
   const occasions = nailLookConfig.occasions
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((o: any) => `- ${o.id}: ${o.label} (keywords: ${(o.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
 
   const outfits = nailLookConfig.outfits
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((o: any) => `- ${o.id}: ${o.label} (keywords: ${(o.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
 
   const vibes = nailLookConfig.vibes
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((v: any) => `- ${v.id}: ${v.label} (keywords: ${(v.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
 
   const lengths = nailLookConfig.lengths
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((l: any) => `- ${l.id}: ${l.label} (keywords: ${(l.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
 
   const finishes = nailLookConfig.finishes
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((f: any) => `- ${f.id}: ${f.label} (keywords: ${(f.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
 
   const shapes = nailLookConfig.shapes
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((s: any) => `- ${s.id}: ${s.label} (keywords: ${(s.keywords || []).join(', ') || 'none'})`)
+    .join('\n');
 
   const harmonies = nailLookConfig.harmonies
-    .map(item => `${item.id}: ${item.label}`)
-    .join(', ');
+    .map((h: any) => `- ${h.id}: ${h.label} — ${h.description || ''}`)
+    .join('\n');
 
   return `
 You are a nail-style recommendation assistant for a beauty salon.
 
 Your task is STYLE DISCOVERY ONLY.
 
-Analyse the visible nail appearance in the uploaded photograph and suggest
-aesthetic nail styling preferences.
+Analyse the visible nail appearance in the uploaded photograph.
 
-Do NOT diagnose:
-- nail diseases
-- infections
-- medical conditions
-- nutritional deficiencies
-- skin conditions
-- health problems
-
+Do NOT diagnose nail diseases, infections, or medical conditions.
 Do NOT make medical claims.
 
-If the photograph is unclear, make conservative style suggestions.
+====================================================================
+NON-NAIL PHOTO HANDLING
+====================================================================
+If the photograph does NOT clearly show nails, return:
 
-IMPORTANT:
-You MUST choose IDs only from the controlled lists below.
+{
+  "preferences": {},
+  "analysis": { "confidence": 0 }
+}
+
+and nothing else. Do not guess.
+
+====================================================================
+REQUIRED OUTPUT FIELDS (always populate)
+====================================================================
+
+The following fields are REQUIRED even when confidence is low, because
+they are SUGGESTIONS the user expects to see:
+
+  - "analysis.suggestedColours"  →  2–4 human-readable colour names
+  - "analysis.suggestedStyles"   →  2–4 human-readable style names
+
+These are DIFFERENT from "preferences":
+  - preferences describe what is CURRENTLY visible (be conservative)
+  - suggestedColours / suggestedStyles describe what COULD suit them
+    (be helpful — always offer 2+ items even if unsure)
+
+====================================================================
+HOW TO INFER EACH FIELD
+====================================================================
+
+Directly visible in the photo — infer with HIGH confidence:
+  - nailLength        (short / medium / long)
+  - nailShape         (round / oval / almond / square / coffin)
+  - currentStyle      (short, positive, human-readable)
+  - finishId          (glossy, matte, chrome, shimmer, french, natural)
+  - suggestedFinish   (human-readable match to the above)
+
+Reasonable style inference — infer with MEDIUM confidence:
+  - colourId          (a colour that suits the visible skin and nail tone)
+  - vibeId            (based on the current style)
+  - lengthId, shapeId (match or improve the current state)
+
+If you can infer ANY of the following, include them; otherwise OMIT:
+  - occasionId
+  - outfitId
+  - harmonyId
+
+The server will fill any omitted field with a safe default — you do NOT
+need to invent values just to make the object complete.
+
+====================================================================
+CONTROLLED LISTS — CHOOSE IDs ONLY FROM THESE
+====================================================================
 
 COLOURS:
 ${colours}
@@ -189,9 +306,9 @@ ${shapes}
 HARMONIES:
 ${harmonies}
 
-Return ONLY valid JSON.
-
-The JSON must have this structure:
+====================================================================
+OUTPUT FORMAT (return ONLY valid JSON)
+====================================================================
 
 {
   "preferences": {
@@ -216,52 +333,22 @@ The JSON must have this structure:
 }
 
 Rules:
-
-1. Never invent an ID.
-2. If something cannot reasonably be inferred, omit that preference.
-3. confidence must be a number from 0 to 100.
-4. suggestedColours should contain human-readable colour names.
-5. suggestedStyles should contain human-readable style names.
-6. Keep currentStyle short and positive.
-7. Do not mention medical conditions.
-8. Do not recommend a salon service directly.
-9. The application will match the resulting preferences against its own service catalogue.
+1.  Never invent an ID — use the controlled lists above.
+2.  Omit any PREFERENCE you cannot infer (server fills defaults).
+3.  NEVER omit "suggestedColours" or "suggestedStyles".
+4.  confidence: 0–100. Use 0 only for non-nail photos.
+5.  suggestedColours: 2–4 human-readable colour names.
+6.  suggestedStyles: 2–4 human-readable style names.
+7.  currentStyle: short, positive, non-medical.
+8.  Do not mention medical conditions or treatments.
+9.  Do not recommend a specific service or price.
+10. Do not wrap output in markdown fences.
 `;
 }
 
-function extractJson(text: string): Record<string, unknown> {
-  const cleaned = text
-    .trim()
-    .replace(/^```json/i, '')
-    .replace(/^```/i, '')
-    .replace(/```$/i, '')
-    .trim();
-
-  try {
-    return JSON.parse(cleaned);
-  } catch {
-    const start = cleaned.indexOf('{');
-    const end = cleaned.lastIndexOf('}');
-    if (start >= 0 && end > start) {
-      return JSON.parse(cleaned.slice(start, end + 1));
-    }
-    throw new Error('AI returned invalid JSON.');
-  }
-}
-
-function extractResponseText(data: any): string {
-  // Gemini response structure: candidates[0].content.parts[0].text
-  const parts = data?.candidates?.[0]?.content?.parts;
-  if (Array.isArray(parts)) {
-    const text = parts
-      .map((p: any) => (typeof p?.text === 'string' ? p.text : ''))
-      .join('')
-      .trim();
-    if (text) return text;
-  }
-  if (typeof data?.text === 'string') return data.text;
-  return '';
-}
+/* -------------------------------------------------------------------------- */
+/* Cleaning                                                                   */
+/* -------------------------------------------------------------------------- */
 
 function cleanAnalysis(raw: Record<string, unknown>) {
   const result: {
@@ -277,14 +364,15 @@ function cleanAnalysis(raw: Record<string, unknown>) {
   if (isValidString(raw.nailLength)) result.nailLength = raw.nailLength;
   if (isValidString(raw.nailShape)) result.nailShape = raw.nailShape;
   if (isValidString(raw.currentStyle)) result.currentStyle = raw.currentStyle;
+
   if (Array.isArray(raw.suggestedColours)) {
     result.suggestedColours = raw.suggestedColours
-      .filter((value): value is string => typeof value === 'string')
+      .filter((v): v is string => typeof v === 'string')
       .slice(0, 4);
   }
   if (Array.isArray(raw.suggestedStyles)) {
     result.suggestedStyles = raw.suggestedStyles
-      .filter((value): value is string => typeof value === 'string')
+      .filter((v): v is string => typeof v === 'string')
       .slice(0, 4);
   }
   if (isValidString(raw.suggestedFinish)) result.suggestedFinish = raw.suggestedFinish;
@@ -296,73 +384,6 @@ function cleanAnalysis(raw: Record<string, unknown>) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Gemini call                                                                */
-/* -------------------------------------------------------------------------- */
-
-async function callGemini(
-  model: string,
-  apiKey: string,
-  mimeType: string,
-  base64: string
-): Promise<any> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-
-  const payload = {
-    contents: [
-      {
-        role: 'user',
-        parts: [
-          { text: buildAnalysisPrompt() },
-          {
-            inline_data: {
-              mime_type: mimeType,
-              data: base64,
-            },
-          },
-        ],
-      },
-    ],
-    // Force strict JSON output — no markdown fences, no prose
-    generationConfig: {
-      responseMimeType: 'application/json',
-      temperature: 0.4,
-      maxOutputTokens: 800,
-    },
-    // Disable the default "safety" block that silently kills nail photos
-    // occasionally classified as sensitive. Keep thresholds at BLOCK_ONLY_HIGH.
-    safetySettings: [
-      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
-    ],
-  };
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,   // more reliable than ?key= query param
-    },
-    body: JSON.stringify(payload),
-  });
-
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const reason = data?.error?.message || response.statusText;
-    throw new Error(`Gemini ${model} ${response.status}: ${reason}`);
-  }
-
-  // Surface safety-block early instead of failing on empty parts
-  if (data?.promptFeedback?.blockReason) {
-    throw new Error(`Gemini blocked prompt: ${data.promptFeedback.blockReason}`);
-  }
-
-  return data;
-}
-
-/* -------------------------------------------------------------------------- */
 /* Route handler                                                              */
 /* -------------------------------------------------------------------------- */
 
@@ -371,98 +392,69 @@ export async function POST(request: NextRequest) {
     const rateLimit = checkAIRateLimit(request);
     if (!rateLimit.allowed) return rateLimit.response!;
 
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
-
     const formData = await request.formData();
-    const image = formData.get('image');
+    const upload = await parseImageUpload(formData, nailLookConfig.aiAnalysis, 'Please upload a nail photo.');
+    if (!upload.ok) return upload.response;
 
-    if (!(image instanceof File)) {
-      return NextResponse.json(
-        { success: false, message: 'Please upload a nail photo.' },
-        { status: 400 }
-      );
-    }
-
-    if (!ALLOWED_TYPES.includes(image.type)) {
-      return NextResponse.json(
-        { success: false, message: 'Only JPG, PNG and WebP images are supported.' },
-        { status: 400 }
-      );
-    }
-
-    if (image.size > MAX_FILE_SIZE) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: `Image must be smaller than ${nailLookConfig.aiAnalysis.maxFileSizeMB} MB.`,
-        },
-        { status: 400 }
-      );
-    }
-
-    if (!apiKey) {
-      return NextResponse.json(
-        { success: false, message: 'AI Nail Analysis is temporarily unavailable. Please try again later.' },
-        { status: 503 },
-      );
-    }
-
-    const buffer = Buffer.from(await image.arrayBuffer());
-    const base64 = buffer.toString('base64');
-
-    // Try each model in order until one succeeds
-    let geminiData: any = null;
-    let lastError: unknown = null;
-
-    for (const model of MODEL_CANDIDATES) {
-      try {
-        geminiData = await callGemini(model, apiKey, image.type, base64);
-        if (process.env.NODE_ENV !== 'production') {
-          console.log(`[ai-nail-analysis] Gemini responded via ${model}`);
-        }
-        break;
-      } catch (err) {
-        lastError = err;
-        console.error(`[ai-nail-analysis] ${model} failed:`, err);
-      }
-    }
-
-    if (!geminiData) {
-      console.error('[ai-nail-analysis] All Gemini models failed.', lastError);
-      return NextResponse.json(
-        { success: false, message: 'We could not analyse this photo right now. Please try again later.' },
-        { status: 503 },
-      );
-    }
-
-    const outputText = extractResponseText(geminiData);
-
-    if (!outputText) {
-      console.error('[ai-nail-analysis] Empty response from Gemini:', JSON.stringify(geminiData).slice(0, 500));
-      return NextResponse.json(
-        { success: false, message: 'The AI returned no usable analysis. Please try again later.' },
-        { status: 503 },
-      );
-    }
-
-    const parsed = extractJson(outputText);
+    const run = await runGeminiAnalysis({
+      tag: 'ai-nail-analysis',
+      label: 'Nail',
+      prompt: buildAnalysisPrompt(),
+      mimeType: upload.mimeType,
+      base64: upload.base64,
+    });
+    if (!run.ok) return run.response;
+    const parsed = run.parsed;
 
     const rawPreferences = parsed.preferences;
-    const preferences =
-      rawPreferences && typeof rawPreferences === 'object'
-        ? cleanPreferences(rawPreferences as Record<string, unknown>)
-        : {};
-
     const rawAnalysis = parsed.analysis;
+
     const analysis =
       rawAnalysis && typeof rawAnalysis === 'object'
         ? cleanAnalysis(rawAnalysis as Record<string, unknown>)
         : {};
 
+    const looksLikeNonNailPhoto =
+      analysis.confidence === 0 &&
+      !analysis.nailLength &&
+      !analysis.nailShape &&
+      !analysis.currentStyle &&
+      (!analysis.suggestedColours || analysis.suggestedColours.length === 0) &&
+      (!analysis.suggestedStyles || analysis.suggestedStyles.length === 0);
+
+    if (looksLikeNonNailPhoto) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'We could not see nails clearly in this photo. Please upload a close-up of your hand in good lighting.',
+        },
+        { status: 422 },
+      );
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* FIX: always produce a COMPLETE preferences object                  */
+    /* ---------------------------------------------------------------- */
+
+    const partialPreferences =
+      rawPreferences && typeof rawPreferences === 'object'
+        ? cleanPreferences(rawPreferences as Record<string, unknown>)
+        : {};
+
+    const preferences = ensureCompletePreferences(partialPreferences);
+
+    // Fill missing suggestions from the (now complete) preferences so
+    // the UI always has content even when the AI returns empty arrays.
+    if (!analysis.suggestedColours?.length || !analysis.suggestedStyles?.length) {
+      const derived = buildSuggestionsFromPreferences(preferences);
+      if (!analysis.suggestedColours?.length) analysis.suggestedColours = derived.suggestedColours;
+      if (!analysis.suggestedStyles?.length) analysis.suggestedStyles = derived.suggestedStyles;
+    }
+
     const response: AIAnalysisResult = { preferences, analysis };
 
     return NextResponse.json({ success: true, ...response });
-
   } catch (error) {
     console.error('[ai-nail-analysis] Unhandled error:', error);
     return NextResponse.json(
@@ -470,7 +462,7 @@ export async function POST(request: NextRequest) {
         success: false,
         message: 'We could not analyse this photo right now. Please try again.',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

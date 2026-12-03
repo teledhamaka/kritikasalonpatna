@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, User, Mail, Phone, Calendar, Heart, Edit, Save, 
   Star, Gift, Camera, TrendingUp, CheckCircle, AlertCircle, Loader } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { useBooking } from '../../context/BookingContext';
 
 interface BookingHistory {
@@ -79,22 +80,8 @@ export default function ProfilePage() {
     hair_type: '',
   });
 
-  // Redirect if not logged in
-  useEffect(() => {
-    // Check for OAuth success
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('auth') === 'success' && isLoggedIn) {
-    // Remove the query parameter without refreshing
-    const newUrl = window.location.pathname;
-    window.history.replaceState({}, '', newUrl);
-    return;
-  }
-
-  // Redirect if not logged in
-    if (!isLoggedIn) {
-      router.push('/login');
-    }
-  }, [isLoggedIn, router]);
+  // Waits for session restore, then redirects guests to /login?redirect=/profile
+  useRequireAuth();
 
   // Initialize form data from profile
   useEffect(() => {
@@ -161,11 +148,9 @@ export default function ProfilePage() {
   const handleSignOut = async () => {
   try {
     await signOut();
-    // Since signOut returns void, if we reach this line, it succeeded
     router.push('/login');
-  } catch (err: any) {
-    // Handle the error if the sign-out process fails
-    setError(err.message || 'Failed to sign out');
+  } catch (err) {
+    setError(err instanceof Error ? err.message : 'Failed to sign out');
   }
 };
 

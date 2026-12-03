@@ -1,29 +1,31 @@
-import { MetadataRoute } from 'next';
+// src/app/robots.ts
+import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
+import { PROTECTED_ROUTES, ROUTES } from '@/constants/Routes';
 
-// IMPORTANT: this must exactly match the domain used in metadataBase (seo.json)
-// and in sitemap.ts. Confirmed from your live URLs (hair-smoothening-patna etc.)
-// that the canonical host is the www version.
-
+// Host must match metadataBase (layout.tsx) and sitemap.ts: https://www.kritikasalonpatna.com
+// Disallowed = API, CMS, signed-in pages (PROTECTED_ROUTES - same list useRequireAuth pages use),
+// auth/utility pages and the cart. Pages blocked here also carry noindex in their own metadata.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
-        // No 'allow' whitelist: everything is crawlable by default except what's
-        // explicitly disallowed below. The previous version's 'allow' list
-        // (only home + 5 category pages) did not actually block anything else
-        // (allow doesn't work as a whitelist without a leading 'disallow: /'),
-        // but it's misleading to read and worth removing.
         disallow: [
           '/api/',
           '/admin/',
-          '/blog/admin/',       // <-- was NOT blocked before: CMS editor was crawlable
-          '/blog/admin/edit/',
-          '/blog/admin/analytics/',
+          '/blog/admin/',
           '/private/',
-          '/cart',
-          '/*?_rsc=',           // Next.js internal data prefetch route bloat
+          '/auth/',
+          ROUTES.CART,
+          ROUTES.LOGIN,
+          ROUTES.SIGNUP,
+          ROUTES.FORGOT_PASSWORD,
+          ROUTES.RESET_PASSWORD,
+          ROUTES.BOOKING_SUCCESS,
+          '/offline',
+          ...PROTECTED_ROUTES,
+          '/*?_rsc=', // Next.js internal data prefetch
         ],
       },
     ],

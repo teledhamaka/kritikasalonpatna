@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     google: 'Uj54YUbFFcOLdeffGXlZMH35yYC-N6HyO9Wdoxj_DXA',
   },
 
-  icons: { icon: '/favicon.ico' },
+  icons: { icon: '/public/images/icons/apple-icon-180.png' },
   formatDetection: { telephone: false },
 
   other: {
@@ -144,7 +144,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
         {/* Favicon */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.png" sizes="any" />
 
         {/* Mobile overflow protection + safe-area support */}
         <style

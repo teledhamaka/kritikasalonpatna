@@ -1,16 +1,20 @@
 /**
  * types/service.ts
  *
- * This file is the frontend-facing type layer.
- * It re-exports the canonical Service (and related types) from types/index.ts
- * so every component imports from ONE place and TS never complains about
- * missing DB columns (booking_count, rating_average, rating_count, etc.).
+ * Frontend-facing type layer.
+ * Re-exports the canonical Service from types/index.ts so every component
+ * imports from ONE place, and provides DB↔JSON transform helpers.
  *
- * Rule: add new DB columns to types/index.ts ONLY.
- *       Add frontend-only helpers/aliases here.
+ * AUDIT: presumes types/index.ts has been widened to allow:
+ *   - price: number | null
+ *   - originalPrice?: number | null
+ *   - duration?: number | null
+ *   - priceNote?: string
+ *   - addOns[].price: number | null + addOns[].priceNote?: string
+ *   - combo-specific optional fields (services, recommendedAddOns, etc.)
  */
 
-// ─── Re-export everything from index so callers can import either file ────────
+// ─── Re-export canonical types ──────────────────────────────────────────────
 export type {
   Service,
   CartItem,
@@ -29,7 +33,6 @@ export type {
 
 export { getEffectivePrice } from './index';
 
-// ─── Import the canonical Service for use inside this file ───────────────────
 import type { Service } from './index';
 
 // ============================================
@@ -64,7 +67,6 @@ export interface BaseService {
   suitable_for?: string[];
   tags?: string[];
   active: boolean;
-  /** DB columns — always present on Supabase rows */
   booking_count: number;
   rating_average: number;
   rating_count: number;
@@ -73,7 +75,6 @@ export interface BaseService {
   updated_at: string;
 }
 
-// Specific service variants (extend BaseService for narrowing if needed)
 export interface MakeupService extends BaseService { service_type?: 'makeup'; }
 export interface SkinService   extends BaseService { service_type?: 'skin'; }
 export interface HairService   extends BaseService { service_type?: 'hair'; }
@@ -135,7 +136,8 @@ export interface UseServiceReturn {
 
 /**
  * Transforms a raw Supabase / DatabaseService row into the unified Service type.
- * All DB columns (booking_count, rating_average, rating_count) are mapped here.
+ * DB rows always have numeric price/duration, so price is preserved as a number
+ * (assignable to `number | null`).
  */
 export const transformServiceForComponent = (
   service: DatabaseService | Record<string, unknown>,
@@ -150,8 +152,8 @@ export const transformServiceForComponent = (
   return {
     // ── Identity ────────────────────────────────────────────
     id: s.id,
-    name: s.name ?? s.title,
-    title: s.title ?? s.name ?? null,
+    name: s.name ?? s.title ?? 'Untitled',
+    title: s.title ?? s.name ?? 'Untitled',
     slug: s.slug,
 
     // ── Category & routing ──────────────────────────────────
@@ -170,9 +172,9 @@ export const transformServiceForComponent = (
     shortDescription: s.shortDescription,
 
     // ── Media ───────────────────────────────────────────────
-    image: s.image ?? s.image_url ?? null,
+    image: s.image ?? s.image_url ?? '',
     image_url: s.image_url ?? s.image ?? null,
-    imageUrl: s.image ?? s.image_url,
+    imageUrl: s.image ?? s.image_url ?? '',
 
     // ── Pricing ─────────────────────────────────────────────
     base_price: s.base_price ?? 0,
@@ -182,6 +184,7 @@ export const transformServiceForComponent = (
     discounted_price: s.discounted_price ?? null,
     priceCurrency: s.priceCurrency,
     discountPercentage: s.discountPercentage,
+    priceNote: s.priceNote,
     deal: s.deal ?? (effectiveOriginal > effectivePrice
       ? `Save ₹${effectiveOriginal - effectivePrice}`
       : undefined),
@@ -205,19 +208,19 @@ export const transformServiceForComponent = (
 
     // ── Popularity flags ────────────────────────────────────
     is_trending: s.is_trending ?? s.isTrending ?? s.trending ?? false,
-    isTrending: s.isTrending ?? s.is_trending ?? s.trending,
-    trending: s.trending ?? s.is_trending ?? s.isTrending,
+    isTrending: s.isTrending ?? s.is_trending ?? s.trending ?? false,
+    trending: s.trending ?? s.is_trending ?? s.isTrending ?? false,
     is_popular: s.is_popular ?? s.isPopular ?? false,
-    isPopular: s.isPopular ?? s.is_popular,
+    isPopular: s.isPopular ?? s.is_popular ?? false,
     is_signature: s.is_signature ?? false,
     isBestSeller: s.isBestSeller ?? false,
+    isHomepage: s.isHomepage ?? false,
     viral: s.viral,
 
-    // ── Ratings & bookings (DB columns — always mapped) ─────
+    // ── Ratings & bookings ──────────────────────────────────
     booking_count: s.booking_count ?? s.bookingCount ?? 0,
     rating_average: s.rating_average ?? s.rating ?? 0,
-    rating_count: s.rating_count ?? s.rating_count ?? s.reviews ?? s.reviewCount ?? 0,
-    // Frontend aliases
+    rating_count: s.rating_count ?? s.reviews ?? s.reviewCount ?? 0,
     bookingCount: s.bookingCount ?? s.booking_count ?? 0,
     rating: s.rating ?? s.rating_average ?? 0,
     reviews: s.reviews ?? s.rating_count ?? 0,
@@ -259,7 +262,20 @@ export const transformServiceForComponent = (
     seasonalTags: s.seasonalTags,
     processingTime: s.processingTime,
     cancellationPolicy: s.cancellationPolicy,
+    disclaimer: s.disclaimer,
     link: s.link ?? s.url ?? `/${serviceType}/service/${s.id}`,
+
+    // ── Combo-only fields ───────────────────────────────────
+    services: s.services,
+    recommendedAddOns: s.recommendedAddOns,
+    mustVisitHook: s.mustVisitHook,
+    specialLocalPush: s.specialLocalPush,
+    freebie: s.freebie,
+    badge: s.badge,
+    badgeColor: s.badgeColor,
+    localAreas: s.localAreas,
+    validityDays: s.validityDays,
+    availableSlots: s.availableSlots,
 
     // ── Timestamps ──────────────────────────────────────────
     created_at: s.created_at ?? '',
@@ -269,19 +285,52 @@ export const transformServiceForComponent = (
 
 /**
  * Transforms a static JSON object (e.g. hardcoded data files) into the
- * unified Service type. Assumes camelCase source fields.
+ * unified Service type.
+ *
+ * AUDIT:
+ *  - Preserves `null` price / duration (from audited JSON) — shows through to UI.
+ *  - Preserves `priceNote` (e.g. "Confirm at booking").
+ *  - Preserves `disclaimer` and combo-specific fields.
+ *  - Falls back to `base_price` only when `price` is undefined (not when null).
  */
 export const transformJSONToService = (data: Record<string, unknown>): Service => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const d = data as any;
 
-  const effectivePrice: number = d.price ?? d.base_price ?? 0;
-  const effectiveOriginal: number = d.originalPrice ?? d.original_price ?? effectivePrice;
+  // Preserve explicit null (audit) but fall back when undefined.
+  const effectivePrice: number | null =
+    d.price !== undefined
+      ? (d.price as number | null)
+      : d.base_price !== undefined
+        ? (d.base_price as number | null)
+        : null;
+
+  const effectiveOriginal: number | null =
+    d.originalPrice !== undefined
+      ? (d.originalPrice as number | null)
+      : d.original_price !== undefined
+        ? (d.original_price as number | null)
+        : effectivePrice;
+
+  // Duration: preserve explicit null; fall back to duration_minutes when undefined.
+  const effectiveDuration: number | null =
+    d.duration !== undefined
+      ? (d.duration as number | null)
+      : d.duration_minutes !== undefined
+        ? (d.duration_minutes as number)
+        : 60;
+
+  const effectiveDurationMinutes: number =
+    typeof d.duration_minutes === 'number'
+      ? d.duration_minutes
+      : typeof d.duration === 'number'
+        ? d.duration
+        : 60;
 
   return {
     id: d.id,
-    name: d.name ?? d.title,
-    title: d.title ?? d.name ?? null,
+    name: d.name ?? d.title ?? 'Untitled',
+    title: d.title ?? d.name ?? 'Untitled',
     slug: d.slug,
     description: d.description ?? '',
     detailed_description: d.detailed_description ?? null,
@@ -296,21 +345,22 @@ export const transformJSONToService = (data: Record<string, unknown>): Service =
     eventCategory: d.eventCategory,
     url: d.url,
 
-    image: d.image ?? null,
+    image: d.image ?? '',
     image_url: d.image ?? null,
-    imageUrl: d.image,
+    imageUrl: d.image ?? '',
 
-    base_price: d.price ?? d.base_price ?? 0,
+    base_price: typeof effectivePrice === 'number' ? effectivePrice : 0,
     price: effectivePrice,
     original_price: effectiveOriginal,
-    originalPrice: effectiveOriginal,
+    originalPrice: effectiveOriginal ?? undefined,
     discounted_price: d.discountedPrice ?? d.discounted_price ?? null,
     priceCurrency: d.priceCurrency,
     discountPercentage: d.discountPercentage,
+    priceNote: d.priceNote,
     deal: d.deal,
 
-    duration_minutes: d.duration ?? d.duration_minutes ?? 60,
-    duration: d.duration ?? d.duration_minutes ?? 60,
+    duration_minutes: effectiveDurationMinutes,
+    duration: effectiveDuration,
     durationText: d.durationText,
 
     key_ingredients: d.keyIngredients ?? d.key_ingredients ?? null,
@@ -324,15 +374,16 @@ export const transformJSONToService = (data: Record<string, unknown>): Service =
     tags: d.tags ?? null,
 
     is_trending: d.isTrending ?? d.trending ?? false,
-    isTrending: d.isTrending ?? d.trending,
-    trending: d.trending ?? d.isTrending,
+    isTrending: d.isTrending ?? d.trending ?? false,
+    trending: d.trending ?? d.isTrending ?? false,
     is_popular: d.isPopular ?? false,
-    isPopular: d.isPopular,
+    isPopular: d.isPopular ?? false,
     is_signature: d.is_signature ?? false,
     isBestSeller: d.isBestSeller ?? false,
+    isHomepage: d.isHomepage ?? false,
     viral: d.viral,
 
-    // DB columns — default to 0 for static JSON sources
+    // DB columns — 0 for static JSON sources unless explicitly provided
     booking_count: d.booking_count ?? d.bookingCount ?? 0,
     rating_average: d.rating_average ?? d.rating ?? 0,
     rating_count: d.rating_count ?? d.reviews ?? d.reviewCount ?? 0,
@@ -363,7 +414,20 @@ export const transformJSONToService = (data: Record<string, unknown>): Service =
     seasonalTags: d.seasonalTags,
     processingTime: d.processingTime,
     cancellationPolicy: d.cancellationPolicy,
+    disclaimer: d.disclaimer,
     link: d.link ?? d.url,
+
+    // Combo-only fields
+    services: d.services,
+    recommendedAddOns: d.recommendedAddOns,
+    mustVisitHook: d.mustVisitHook,
+    specialLocalPush: d.specialLocalPush,
+    freebie: d.freebie,
+    badge: d.badge,
+    badgeColor: d.badgeColor,
+    localAreas: d.localAreas,
+    validityDays: d.validityDays,
+    availableSlots: d.availableSlots,
 
     created_at: d.created_at ?? '',
     updated_at: d.updated_at ?? '',

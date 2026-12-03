@@ -1,7 +1,8 @@
-// components/BookingCTA.tsx
+// components/booking/BookingCTA.tsx
 // Reusable sticky booking button used on service×location detail pages
 // Server Component — no 'use client' needed
 
+import { TEL_URL, whatsappLink } from '@/lib/site';
 import Link from 'next/link'
 import { Phone } from 'lucide-react'
 
@@ -27,13 +28,13 @@ export default function BookingCTA({
         <p className="text-rose-100 text-xs mb-4">at our {locationName} salon — same-day available</p>
         <div className="flex gap-3 justify-center">
           <a
-            href="tel:+919650461390"
+            href={TEL_URL}
             className="bg-white text-rose-600 px-5 py-2 rounded-full font-bold text-sm flex items-center gap-1"
           >
             <Phone className="w-3.5 h-3.5" /> Call
           </a>
           <a
-            href={`https://wa.me/919650461390?text=${encodeURIComponent(waText)}`}
+            href={whatsappLink(waText)}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-white/20 border border-white/30 text-white px-5 py-2 rounded-full font-bold text-sm"
@@ -48,13 +49,13 @@ export default function BookingCTA({
   return (
     <div className="flex gap-3">
       <a
-        href="tel:+919650461390"
+        href={TEL_URL}
         className="flex-1 bg-gradient-to-r from-rose-500 to-pink-600 text-white py-3 rounded-xl font-bold text-center text-sm flex items-center justify-center gap-2"
       >
         <Phone className="w-4 h-4" /> Call to Book
       </a>
       <a
-        href={`https://wa.me/919650461390?text=${encodeURIComponent(waText)}`}
+        href={whatsappLink(waText)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 bg-green-500 text-white py-3 rounded-xl font-bold text-center text-sm"

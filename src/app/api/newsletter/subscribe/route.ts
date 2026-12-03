@@ -1,43 +1,34 @@
-// ========================================
-// app/api/newsletter/subscribe/route.ts
-// ========================================
+// src/app/api/newsletter/subscribe/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
+import { isValidEmail, normalizeEmail, rateLimit } from '@/lib/api-helpers';
 
 export async function POST(request: NextRequest) {
-  try {
-    const { email } = await request.json();
+  const limited = rateLimit(request, 'newsletter', 5, 60 * 60_000);
+  if (!limited.allowed) return limited.response;
 
-    if (!email || !email.includes('@')) {
-      return NextResponse.json(
-        { error: 'Invalid email' },
-        { status: 400 }
-      );
+  try {
+    const body = await request.json().catch(() => null);
+    const email = normalizeEmail(body?.email); // lower-cased so A@x.com and a@x.com are one subscriber
+
+    if (!isValidEmail(email)) {
+      return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
     }
 
     const supabase = await createServerClient();
-
-    // Save to database
     const { error } = await supabase
       .from('newsletter_subscribers')
       .insert({ email, subscribed_at: new Date().toISOString() });
 
     if (error) {
-      // Check if already subscribed
-      if (error.code === '23505') {
-        return NextResponse.json({ message: 'Already subscribed' });
-      }
+      if (error.code === '23505') return NextResponse.json({ message: 'Already subscribed' });
       throw error;
     }
 
-    // TODO: Send welcome email via Resend/SendGrid
-
+    // TODO: send welcome e-mail via Resend/SendGrid
     return NextResponse.json({ success: true });
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    return NextResponse.json(
-      { error: errorMessage },
-      { status: 500 }
-    );
+    console.error('Newsletter subscribe failed:', error);
+    return NextResponse.json({ error: 'Could not subscribe right now. Please try again.' }, { status: 500 });
   }
 }

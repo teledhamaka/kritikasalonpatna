@@ -81,7 +81,7 @@ export default function FloatingCart({ onProceedToBooking }: FloatingCartProps) 
               </div>
               <div className="text-left">
                 <p className="font-semibold text-gray-800 text-sm md:text-base">
-                  ₹{cart.reduce((sum, service) => sum + service.price, 0)}
+                  ₹{cart.reduce((sum, service) => sum + (service.price ?? 0), 0)}
                 </p>
                 <p className="text-xs text-gray-600">{cartItemCount} item{cartItemCount !== 1 ? 's' : ''}</p>
               </div>
@@ -165,7 +165,7 @@ export default function FloatingCart({ onProceedToBooking }: FloatingCartProps) 
                   <div className="border-t border-pink-100 p-3 md:p-4 space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-gray-800 text-sm md:text-base">
-                        Total: ₹{cart.reduce((sum, service) => sum + service.price, 0)}
+                        Total: ₹{cart.reduce((sum, service) => sum + (service.price ?? 0), 0)}
                       </span>
                       <button
                         onClick={handleClearCart}
