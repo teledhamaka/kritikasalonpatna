@@ -6,6 +6,7 @@ import { Heart, Clock, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import ViewCounter from '@/components/blog/ViewCounter';
+import { isPublicCount } from '@/lib/engagement-display';
 
 interface BlogCardProps {
   post: {
@@ -62,7 +63,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           className="absolute top-4 right-4 z-10 bg-linear-to-r from-pink-500 to-rose-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1"
         >
           <Sparkles size={14} />
-          TRENDING
+          FEATURED
         </motion.div>
       )}
 
@@ -142,10 +143,12 @@ export default function BlogCard({ post }: BlogCardProps) {
               initialViews={safePost.views}
               className="text-purple-500"
             />
-            <span className="flex items-center gap-1">
-              <Heart size={14} className="text-rose-500" />
-              {safePost.likes}
-            </span>
+            {isPublicCount(safePost.likes) && (
+              <span className="flex items-center gap-1">
+                <Heart size={14} className="text-rose-500" />
+                {safePost.likes}
+              </span>
+            )}
           </div>
 
           {/* Read More Button - Now just visual, entire card is clickable */}

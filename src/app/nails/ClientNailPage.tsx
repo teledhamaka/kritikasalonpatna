@@ -506,7 +506,7 @@ export default function ClientNailsPage({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 text-center">
+          <div className={`grid gap-4 text-center ${averageRating > 0 && totalReviews > 0 ? 'grid-cols-3' : 'grid-cols-1'}`}>
             <div className="flex flex-col items-center">
               <div className="mb-1 text-3xl">💅</div>
               <div className="text-2xl font-bold text-gray-900">
@@ -515,25 +515,28 @@ export default function ClientNailsPage({
               <div className="text-xs text-gray-500">Nail Services</div>
             </div>
 
+            {/* Only shown once real, verified reviews exist - no placeholder numbers. */}
+            {averageRating > 0 && totalReviews > 0 && (
+              <>
             <div className="flex flex-col items-center">
               <div className="mb-1 text-3xl">⭐</div>
               <div className="text-2xl font-bold text-gray-900">
-                {averageRating > 0 ? averageRating.toFixed(1) : "—"}
+                {averageRating.toFixed(1)}
               </div>
               <div className="text-xs text-gray-500">
-                {totalReviews > 0
-                  ? `${formatCompact(totalReviews)} Reviews`
-                  : "Customer reviews"}
+                {`${formatCompact(totalReviews)} Reviews`}
               </div>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="mb-1 text-3xl">👤</div>
               <div className="text-2xl font-bold text-gray-900">
-                {totalReviews > 0 ? formatCompact(totalReviews) : "—"}
+                {formatCompact(totalReviews)}
               </div>
               <div className="text-xs text-gray-500">Happy Clients</div>
             </div>
+              </>
+            )}
           </div>
 
           <div className="mt-6 text-center">
@@ -550,31 +553,6 @@ export default function ClientNailsPage({
         {/* TESTIMONIALS                                                       */}
         {/* ================================================================== */}
 
-        <section className="mb-6" aria-label="Customer testimonials">
-          <h2 className="mb-4 text-center text-xl font-bold text-gray-800">
-            Nail Transformations
-          </h2>
-          <div
-            className="scrollbar-hide flex space-x-4 overflow-x-auto pb-4"
-            style={SCROLL_STYLE}
-          >
-            <TestimonialCard
-              name="Priya S."
-              text="The gel manicure lasted 3 weeks! Best nail art in town."
-              image="/images/nails/manicure.webp"
-            />
-            <TestimonialCard
-              name="Ananya R."
-              text="Loved my acrylic extensions – perfect shape and durability."
-              image="/images/nails/extensions.webp"
-            />
-            <TestimonialCard
-              name="Maya T."
-              text="Nail art is stunning. They replicated my Pinterest board perfectly!"
-              image="/images/nails/nailart.webp"
-            />
-          </div>
-        </section>
 
         {/* ================================================================== */}
         {/* PROMO BANNER                                                        */}

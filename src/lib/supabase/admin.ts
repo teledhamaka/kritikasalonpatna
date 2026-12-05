@@ -24,6 +24,12 @@ export function createAdminClient(): SupabaseClient {
       persistSession: false,
       detectSessionInUrl: false,
     },
-    global: { headers: { 'X-Client-Info': 'kritika-salon-server' } },
+    global: {
+      headers: { 'X-Client-Info': 'kritika-salon-server' },
+      // Fail fast: with no network/DNS (ENOTFOUND) a request used to hang for 50-130 s and block
+      // the whole API route. 8 s is plenty for a healthy Supabase round-trip.
+      fetch: (input, init) =>
+        fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(8000) }),
+    },
   });
 }

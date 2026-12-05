@@ -53,7 +53,7 @@ async function countShares(supabase: Admin, type: 'service' | 'category', ids: s
   return counts.reduce((a, b) => a + b, 0);
 }
 
-export async function GET() {
+async function computeSummary() {
   try {
     const supabase = getEngagementAdminClient();
     if (!supabase) return NextResponse.json({ error: 'Engagement tracking is not configured' }, { status: 503 });
@@ -129,4 +129,24 @@ export async function GET() {
     console.error('Engagement summary failed', error);
     return NextResponse.json({ error: 'Unable to load engagement summary' }, { status: 500 });
   }
+}
+
+// Every page load asks for this roll-up (home + each category), and it takes ~12 queries.
+// Keep the last good answer for 60 s per server instance, and serve it (marked stale) if
+// Supabase is briefly unreachable, instead of failing every visitor.
+let cache: { at: number; body: unknown } | null = null;
+const TTL_MS = 60_000;
+const HEADERS = { 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=120' };
+
+export async function GET() {
+  if (cache && Date.now() - cache.at < TTL_MS) {
+    return NextResponse.json(cache.body, { headers: HEADERS });
+  }
+  const response = await computeSummary();
+  if (response.ok) {
+    cache = { at: Date.now(), body: await response.clone().json() };
+    return response;
+  }
+  if (cache) return NextResponse.json(cache.body, { headers: { ...HEADERS, 'X-Engagement-Stale': '1' } });
+  return NextResponse.json({ error: 'Engagement summary unavailable' }, { status: 503 });
 }

@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import ClientMakeupPage from './ClientMakeupPage';
 import { Service } from '../../types/service';
 import makeupServices from '../../../public/makeup_services.json';
-import { SITE_URL, BUSINESS } from '@/lib/site';
+import { SITE_URL, BUSINESS, DISPLAY_HOURS } from '@/lib/site';
 import seoData from '../../../public/seo.json';
 
 
@@ -23,7 +23,7 @@ const MAKEUP_KEYWORDS = generateMakeupKeywords();
 const generateDescription = () => {
   const serviceCount = makeupServices.length;
   const categories = [...new Set(makeupServices.map((s: any) => s.category))];
-  const minPrice = Math.min(...makeupServices.map((s: any) => s.price));
+  const minPrice = Math.min(...makeupServices.map((s: any) => s.price).filter((price: number) => price > 0));
   const maxPrice = Math.max(...makeupServices.map((s: any) => s.price));
   return `${serviceCount}+ Makeup services in ${BUSINESS.address.city} including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. Book: ${BUSINESS.contact.phone}`;
 };
@@ -31,7 +31,7 @@ const generateDescription = () => {
 const PAGE_TITLE = `Best Bridal Makeup Artist & Party Makeovers in ${BUSINESS.address.city} | HD, Airbrush | ${BUSINESS.name}`;
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE }, // already contains the brand; skip the layout template
   description: generateDescription(),
   keywords: MAKEUP_KEYWORDS.join(', '),
 
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     'geo.position': `${BUSINESS.geo.latitude};${BUSINESS.geo.longitude}`,
     'ICBM': `${BUSINESS.geo.latitude}, ${BUSINESS.geo.longitude}`,
     'service-category': 'Bridal Makeup, Party Makeup, Airbrush Makeup, Engagement Makeover',
-    'business-hours': seoData.business.workingHours.weekdays,
+    'business-hours': DISPLAY_HOURS,
     'price-range': '₹₹-₹₹₹'
   },
 
@@ -152,14 +152,14 @@ const makeupStructuredData = {
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": seoData.business.workingHours.weekdays.split(' - ')[0],
-          "closes": seoData.business.workingHours.weekdays.split(' - ')[1]
+          "opens": BUSINESS.hours.weekdays.opens,
+          "closes": BUSINESS.hours.weekdays.closes
         },
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Saturday", "Sunday"],
-          "opens": seoData.business.workingHours.weekends.split(' - ')[0],
-          "closes": seoData.business.workingHours.weekends.split(' - ')[1]
+          "opens": BUSINESS.hours.weekends.opens,
+          "closes": BUSINESS.hours.weekends.closes
         }
       ],
       "makesOffer": generateServiceOffers(),

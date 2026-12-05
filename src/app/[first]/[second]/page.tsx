@@ -3,11 +3,19 @@ import { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import {
+  Phone,
+  MessageCircle,
+  Clock,
+  Star,
+  Sparkles,
+  MapPin,
+  Bookmark,
+  ArrowRight,
+} from 'lucide-react';
+
 import { createServerClient } from '@/lib/supabase/server';
 import { createStaticClient } from '@/lib/supabase/static-client';
-import { Phone, Star, Clock } from 'lucide-react';
-
-// Keep in sync with sitemap.ts / robots.ts.
 import { SITE_URL, TEL_URL, whatsappLink } from '@/lib/site';
 import { getCategoryHub } from '@/lib/services/category-hub';
 
@@ -78,6 +86,182 @@ export async function generateStaticParams() {
 }
 
 export const revalidate = 86400;
+
+// ─── Shared service card ────────────────────────────────────────────────────
+// Single source of truth for the card markup. Price and duration are laid out
+// on a single row (price left, duration right) so they never stack on mobile.
+// Rating and booking count are demoted to a small muted line underneath so
+// they can't push the price+duration row into wrapping.
+interface ServiceCardProps {
+  service: any;
+  finalPrice: number;
+  savings: number;
+  locationName?: string;
+  headlineSuffix?: string;
+  whatsappMessage: string;
+  showBookingCount?: boolean;
+}
+
+function ServiceCard({
+  service,
+  finalPrice,
+  savings,
+  locationName,
+  headlineSuffix,
+  whatsappMessage,
+  showBookingCount,
+}: ServiceCardProps) {
+  const durationDisplay = resolveDurationText(service.duration_text, service.duration);
+  const hasSecondaryStats =
+    !!service.rating || (showBookingCount && (service.booking_count ?? 0) > 0);
+
+  return (
+    <div className="group relative bg-white rounded-2xl border border-rose-100/60 overflow-hidden mb-8 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_16px_-4px_rgba(254,205,211,0.35)] hover:shadow-[0_2px_6px_rgba(0,0,0,0.05),0_12px_32px_-8px_rgba(254,205,211,0.5)] transition-all duration-300 hover:-translate-y-0.5">
+      {service.image && (
+        <div className="relative aspect-[16/10] overflow-hidden bg-rose-50">
+          <Image
+            src={service.image}
+            alt={service.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent" />
+
+          {locationName && (
+            <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4">
+              <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-rose-700 text-[11px] font-medium px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-rose-100/40 shadow-sm">
+                <MapPin className="w-3 h-3" aria-hidden="true" />
+                {locationName}
+              </span>
+            </div>
+          )}
+
+          {service.is_best_seller && (
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+              <span className="inline-flex items-center gap-1.5 bg-rose-600/95 backdrop-blur-sm text-white text-[11px] font-medium px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full tracking-wide shadow-lg shadow-rose-900/25">
+                <Sparkles className="w-3 h-3" aria-hidden="true" />
+                Best Seller
+              </span>
+            </div>
+          )}
+
+          {savings > 0 && (
+            <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
+              <span className="inline-flex items-center bg-emerald-600/95 backdrop-blur-sm text-white text-[11px] font-medium px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shadow-lg shadow-emerald-900/25">
+                Save ₹{savings}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="p-5 sm:p-6">
+        {/* Title + description */}
+        <div className="mb-4">
+          <h1 className="text-xl sm:text-2xl font-serif text-gray-900 font-medium leading-snug tracking-tight mb-1.5">
+            {service.title}
+            {headlineSuffix}
+          </h1>
+          {service.short_description && (
+            <p className="text-gray-500 text-sm leading-relaxed font-light">
+              {service.short_description}
+            </p>
+          )}
+        </div>
+
+        {/* Price + duration — always on one line */}
+        <div className="mb-5 pb-4 border-b border-gray-100">
+          <div className="flex items-baseline justify-between gap-3">
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
+              <span className="text-2xl sm:text-3xl font-serif font-light text-rose-700 tracking-tight">
+                ₹{finalPrice}
+              </span>
+              {service.original_price && service.original_price > finalPrice && (
+                <span className="text-sm sm:text-base text-gray-400 line-through font-light">
+                  ₹{service.original_price}
+                </span>
+              )}
+            </div>
+
+            {durationDisplay && (
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 whitespace-nowrap shrink-0">
+                <Clock className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
+                {durationDisplay}
+              </span>
+            )}
+          </div>
+
+          {/* Secondary stats — rating + bookings, muted small line */}
+          {hasSecondaryStats && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2.5 text-xs text-gray-500">
+              {service.rating && (
+                <span className="inline-flex items-center gap-1">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+                  {service.rating} ({service.review_count || 0} reviews)
+                </span>
+              )}
+              {showBookingCount && (service.booking_count ?? 0) > 0 && (
+                <span className="inline-flex items-center gap-1">
+                  <Bookmark className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
+                  {service.booking_count.toLocaleString()}+ sessions
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* CTAs */}
+        <div className="flex gap-2.5 sm:gap-3">
+          <a
+            href={TEL_URL}
+            className="flex-1 inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-medium text-sm transition-colors shadow-sm shadow-rose-600/25"
+          >
+            <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">Call to Book</span>
+          </a>
+          <a
+            href={whatsappLink(whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-medium text-sm transition-colors shadow-sm shadow-emerald-600/25"
+          >
+            <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Shared sticky mobile CTA ───────────────────────────────────────────────
+// The location view previously had `pb-40` on mobile but no sticky bar to
+// justify it — that was 10rem of dead space at the bottom of every location
+// page. Same colors as the in-card buttons (Call = rose, WhatsApp = emerald).
+function StickyMobileCTA({ whatsappMessage }: { whatsappMessage: string }) {
+  return (
+    <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-rose-100/60 p-3 flex gap-3 z-[80] lg:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+      <a
+        href={TEL_URL}
+        className="flex-1 inline-flex items-center justify-center gap-2 bg-rose-600 active:bg-rose-800 text-white py-3 rounded-xl font-medium text-sm shadow-sm"
+      >
+        <Phone className="w-4 h-4" aria-hidden="true" />
+        Call Now
+      </a>
+      <a
+        href={whatsappLink(whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 active:bg-emerald-800 text-white py-3 rounded-xl font-medium text-sm shadow-sm"
+      >
+        <MessageCircle className="w-4 h-4" aria-hidden="true" />
+        WhatsApp
+      </a>
+    </div>
+  );
+}
 
 // ─── Metadata ───────────────────────────────────────────────────────────────
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -264,65 +448,41 @@ export default async function DynamicServicePage({ params }: PageProps) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
 
         <div className="max-w-3xl mx-auto px-4 py-6 pb-40 md:pb-28">
-          <nav className="text-sm text-gray-400 mb-5 flex items-center gap-1 flex-wrap font-serif italic">
-            <Link href="/" className="hover:text-rose-500">Home</Link>
-            <span className="text-gray-300">/</span>
-            <Link href={`/${location.slug}`} className="hover:text-rose-500">{location.name}</Link>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-600 font-normal not-italic">{service.title}</span>
+          <nav className="text-sm text-gray-400 mb-5 flex items-center gap-1.5 flex-wrap">
+            <Link href="/" className="hover:text-rose-500 transition-colors">Home</Link>
+            <span className="text-gray-300" aria-hidden="true">/</span>
+            <Link href={`/${location.slug}`} className="hover:text-rose-500 transition-colors">{location.name}</Link>
+            <span className="text-gray-300" aria-hidden="true">/</span>
+            <span className="text-gray-600">{service.title}</span>
           </nav>
 
-          <div className="bg-white rounded-2xl border border-rose-100/40 overflow-hidden mb-8 shadow-[0_2px_12px_-3px_rgba(254,242,242,0.8)]">
-            {service.image && (
-              <div className="relative aspect-video">
-                <Image src={service.image} alt={service.title} fill className="object-cover" priority />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                <div className="absolute bottom-4 left-4">
-                  <span className="bg-white/95 text-rose-700 text-xs font-serif font-medium font-style:italic px-3 py-1 rounded-full border border-rose-100/30">📍 {location.name}</span>
-                </div>
-                {service.is_best_seller && (
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-rose-600/90 backdrop-blur-[2px] text-white text-xs font-serif italic px-3 py-1 rounded-full tracking-wide">✨ Best Seller</span>
-                  </div>
-                )}
-                {savings > 0 && (
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-emerald-600/90 backdrop-blur-[2px] text-white text-xs font-medium px-3 py-1 rounded-full">Save ₹{savings}</span>
-                  </div>
-                )}
-              </div>
-            )}
-            <div className="p-6">
-              <h1 className="text-2xl font-serif text-gray-900 leading-snug mb-2 font-medium">{service.title} in {location.name}, Patna</h1>
-              {service.short_description && <p className="text-gray-500 font-serif font-light italic text-sm mb-5">{service.short_description}</p>}
-              <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-5 border-b border-rose-50/50 pb-4">
-                {(() => {
-                  const durationDisplay = resolveDurationText(service.duration_text, service.duration);
-                  return durationDisplay && (
-                    <span className="flex items-center gap-1.5 font-serif italic"><Clock className="w-3.5 h-3.5 text-rose-300" /> {durationDisplay}</span>
-                  );
-                })()}
-                {service.rating && <span className="flex items-center gap-1.5 font-serif italic"><Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {service.rating} ({service.review_count} reviews)</span>}
-              </div>
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-3xl font-serif font-light text-rose-700">₹{finalPrice}</span>
-                {service.original_price && service.original_price > finalPrice && <span className="text-base text-gray-400 line-through font-light font-serif">₹{service.original_price}</span>}
-              </div>
-              <div className="flex gap-4">
-                <a href={TEL_URL} className="flex-1 bg-rose-600 hover:bg-rose-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">📞 Call to Book</a>
-                <a href={whatsappLink(`Hi, I want to book ${service.title} at ${location.name}`)} className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">💬 WhatsApp</a>
-              </div>
-              {landmarks[0] && <p className="text-xs text-emerald-700 font-serif italic mt-3 text-center">Just {landmarks[0].toLowerCase().includes('metro') ? '2–3 mins walk' : '5–7 mins'} from {landmarks[0]}</p>}
-            </div>
-          </div>
+          <ServiceCard
+            service={service}
+            finalPrice={finalPrice}
+            savings={savings}
+            locationName={location.name}
+            headlineSuffix={` in ${location.name}, Patna`}
+            whatsappMessage={`Hi, I want to book ${service.title} at ${location.name}`}
+          />
+
+          {landmarks[0] && (
+            <p className="-mt-3 mb-6 inline-flex items-center gap-1.5 text-xs text-emerald-700">
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              Just {landmarks[0].toLowerCase().includes('metro') ? '2–3 mins walk' : '5–7 mins'} from {landmarks[0]}
+            </p>
+          )}
 
           {highlights.length > 0 && (
-            <div className="bg-[#fffbfc] border border-rose-100/60 rounded-2xl p-6 mb-8">
-              <h2 className="font-serif text-rose-800 font-medium mb-4 flex items-center gap-2">✨ Why Choose Us in {location.name}</h2>
+            <div className="bg-rose-50/40 border border-rose-100/60 rounded-2xl p-6 mb-8">
+              <h2 className="font-serif text-rose-800 font-medium mb-4 flex items-center gap-2">
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+                Why Choose Us in {location.name}
+              </h2>
               <ul className="space-y-3">
                 {highlights.map((item: string, i: number) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm font-serif text-gray-600 italic">
-                    <span className="text-rose-400 text-xs mt-0.5">✦</span> {item}
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600 leading-relaxed">
+                    <span className="text-rose-400 mt-1 text-xs shrink-0" aria-hidden="true">✦</span>
+                    {item}
                   </li>
                 ))}
               </ul>
@@ -330,19 +490,23 @@ export default async function DynamicServicePage({ params }: PageProps) {
           )}
 
           {junction?.local_description && (
-            <article className="prose prose-rose max-w-none mb-10 selection:bg-rose-100" dangerouslySetInnerHTML={{ __html: junction.local_description }} />
+            <article
+              className="prose prose-rose max-w-none mb-10 selection:bg-rose-100"
+              dangerouslySetInnerHTML={{ __html: junction.local_description }}
+            />
           )}
 
-
-          {/* Cross-link to the blog: a service page linking out to relevant
-              how-to content is exactly the internal-linking pattern discussed
-              earlier for the blog — it should run in both directions. */}
           <div className="text-center">
-            <Link href="/blog" className="text-sm text-rose-600 hover:text-rose-700 font-serif italic underline">
+            <Link
+              href="/blog"
+              className="text-sm text-rose-600 hover:text-rose-700 underline underline-offset-4 decoration-rose-300 hover:decoration-rose-500 transition-colors"
+            >
               Read more hair &amp; beauty guides on our blog →
             </Link>
           </div>
         </div>
+
+        <StickyMobileCTA whatsappMessage={`Hi, I want to book ${service.title} at ${location.name}`} />
       </>
     );
   }
@@ -390,72 +554,38 @@ export default async function DynamicServicePage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
 
-      <nav className="text-sm text-gray-400 mb-5 flex items-center gap-1 flex-wrap font-serif italic">
-        <Link href="/" className="hover:text-rose-500">Home</Link>
-        <span className="text-gray-300">/</span>
+      <nav className="text-sm text-gray-400 mb-5 flex items-center gap-1.5 flex-wrap">
+        <Link href="/" className="hover:text-rose-500 transition-colors">Home</Link>
+        <span className="text-gray-300" aria-hidden="true">/</span>
         {hub && (
           <>
-            <Link href={hub.href} className="hover:text-rose-500">{hub.label}</Link>
-            <span className="text-gray-300">/</span>
+            <Link href={hub.href} className="hover:text-rose-500 transition-colors">{hub.label}</Link>
+            <span className="text-gray-300" aria-hidden="true">/</span>
           </>
         )}
-        <span className="text-gray-600 font-normal not-italic">{service.title}</span>
+        <span className="text-gray-600">{service.title}</span>
       </nav>
 
       {service.seo_keywords?.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-5">
           {service.seo_keywords.slice(0, 5).map((kw: string) => (
-            <span key={kw} className="bg-[#fffbfc] text-rose-600 text-xs px-3 py-1 rounded-full border border-rose-100/50 font-serif italic">{kw}</span>
+            <span
+              key={kw}
+              className="bg-rose-50/60 text-rose-600 text-xs px-3 py-1 rounded-full border border-rose-100/50"
+            >
+              {kw}
+            </span>
           ))}
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-rose-100/40 overflow-hidden mb-8 shadow-[0_2px_12px_-3px_rgba(254,242,242,0.8)]">
-        {service.image && (
-          <div className="relative aspect-video">
-            <Image src={service.image} alt={service.title} fill className="object-cover" priority />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-            {service.is_best_seller && (
-              <div className="absolute top-4 left-4">
-                <span className="bg-rose-600/90 backdrop-blur-[2px] text-white text-xs font-serif italic px-3 py-1 rounded-full tracking-wide">✨ Best Seller</span>
-              </div>
-            )}
-            {savings > 0 && (
-              <div className="absolute top-4 right-4">
-                <span className="bg-emerald-600/90 backdrop-blur-[2px] text-white text-xs font-medium px-3 py-1 rounded-full">Save ₹{savings}</span>
-              </div>
-            )}
-          </div>
-        )}
-        <div className="p-6">
-          <h1 className="text-2xl font-serif text-gray-900 font-medium leading-snug mb-2">{service.title}</h1>
-          {service.short_description && <p className="text-gray-500 font-serif font-light italic text-sm mb-5">{service.short_description}</p>}
-          <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-5 border-b border-rose-50/50 pb-4">
-            {(() => {
-              const durationDisplay = resolveDurationText(service.duration_text, service.duration);
-              return durationDisplay && (
-                <span className="flex items-center gap-1.5 font-serif italic"><Clock className="w-3.5 h-3.5 text-rose-300" /> {durationDisplay}</span>
-              );
-            })()}
-            {service.rating && <span className="flex items-center gap-1.5 font-serif italic"><Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {service.rating} ({service.review_count || 0} reviews)</span>}
-            {service.booking_count && <span className="font-serif italic text-rose-400/90">🔖 {service.booking_count.toLocaleString()}+ sessions</span>}
-          </div>
-          <div className="flex items-baseline gap-3 mb-6">
-            <span className="text-3xl font-serif font-light text-rose-700">₹{finalPrice}</span>
-            {service.original_price && service.original_price > finalPrice && (
-              <span className="text-base text-gray-400 line-through font-serif font-light">₹{service.original_price}</span>
-            )}
-          </div>
-          <div className="flex gap-4">
-            <a href={TEL_URL} className="flex-1 bg-rose-600 hover:bg-rose-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm flex items-center justify-center gap-2">
-              Call to Book
-            </a>
-            <a href={whatsappLink(`Hi, I want to book ${service.title}`)} target="_blank" rel="noopener noreferrer" className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-sm">
-              💬 WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
+      <ServiceCard
+        service={service}
+        finalPrice={finalPrice}
+        savings={savings}
+        whatsappMessage={`Hi, I want to book ${service.title}`}
+        showBookingCount
+      />
 
       <div
         className="prose prose-rose max-w-none mb-10"
@@ -467,42 +597,54 @@ export default async function DynamicServicePage({ params }: PageProps) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
               mainEntity: service.faqs.map((faq: any) => ({
-                "@type": "Question",
+                '@type': 'Question',
                 name: faq.question,
                 acceptedAnswer: {
-                  "@type": "Answer",
-                  text: faq.answer
-                }
-              }))
-            })
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            }),
           }}
         />
       )}
 
       <div className="text-center mb-4">
-        <Link href="/blog" className="text-sm text-rose-600 hover:text-rose-700 font-serif italic underline">
+        <Link
+          href="/blog"
+          className="text-sm text-rose-600 hover:text-rose-700 underline underline-offset-4 decoration-rose-300 hover:decoration-rose-500 transition-colors"
+        >
           Read more hair &amp; beauty guides on our blog →
         </Link>
       </div>
 
-      <div className="bg-rose-50/60 border border-rose-100/80 rounded-2xl p-6 text-center mt-12 shadow-[0_2px_10px_-4px_rgba(254,242,242,0.5)]">
-        <h2 className="text-xl font-serif font-medium text-rose-800 mb-2">Ready to glow? ✨</h2>
-        <p className="text-sm font-serif italic text-gray-600 mb-6">Book your personalized {service.title} experience today at our Bhootnath Road branch – just 2 minutes away from the metro exit.</p>
-        <div className="flex gap-4 justify-center">
-          <a href={TEL_URL} className="bg-rose-600 hover:bg-rose-700 transition-colors text-white px-6 py-2.5 rounded-xl font-serif font-medium text-sm shadow-sm">📞 Call Now</a>
-          {/* was /appointments — every other CTA on the site uses /booking */}
-          <Link href="/booking" className="bg-white border border-rose-200 text-rose-700 hover:bg-rose-50/50 transition-colors px-6 py-2.5 rounded-xl font-serif font-medium text-sm shadow-xs">Book Online →</Link>
+      <div className="bg-rose-50/60 border border-rose-100/80 rounded-2xl p-6 text-center mt-12 shadow-sm">
+        <h2 className="text-xl font-serif font-medium text-rose-800 mb-2">Ready to glow?</h2>
+        <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+          Book your personalized {service.title} experience today at our Bhootnath Road branch — just 2 minutes from the metro exit.
+        </p>
+        <div className="flex flex-wrap gap-3 justify-center">
+          <a
+            href={TEL_URL}
+            className="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white px-6 py-2.5 rounded-xl font-medium text-sm transition-colors shadow-sm shadow-rose-600/25"
+          >
+            <Phone className="w-4 h-4" aria-hidden="true" />
+            Call Now
+          </a>
+          <Link
+            href="/booking"
+            className="inline-flex items-center gap-2 bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 transition-colors px-6 py-2.5 rounded-xl font-medium text-sm shadow-sm"
+          >
+            Book Online
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
 
-      {/* Sticky mobile CTA bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-rose-50 p-3 flex gap-3 z-[80] lg:hidden shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
-        <a href={TEL_URL} className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-xs">📞 Call Now</a>
-        <a href={whatsappLink(`Hi, I want to book ${service.title}`)} target="_blank" rel="noopener noreferrer" className="flex-1 bg-rose-600 text-white py-3 rounded-xl font-serif font-medium text-center text-sm shadow-xs">💬 WhatsApp</a>
-      </div>
+      <StickyMobileCTA whatsappMessage={`Hi, I want to book ${service.title}`} />
     </div>
   );
 }

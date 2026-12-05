@@ -14,6 +14,7 @@ import seoData from "../../public/seo.json";
 import BeautyEngagement from "./BeautyEngagement";
 import { absoluteUrl } from "@/lib/site";
 import { trackBooking, trackContact, trackServiceView } from "@/lib/analytics";
+import { WEEKDAY_HOURS_TEXT, WEEKEND_HOURS_TEXT } from '@/lib/site';
 
 interface ServiceDetailModalProps {
   service: Service | null;
@@ -695,11 +696,11 @@ const ServiceDetailModal = ({
                             <div className="space-y-1 text-sm text-gray-700">
                               <p>
                                 <strong>Mon–Fri:</strong>{" "}
-                                {seoData.business.workingHours.weekdays}
+                                {WEEKDAY_HOURS_TEXT}
                               </p>
                               <p>
                                 <strong>Sat–Sun:</strong>{" "}
-                                {seoData.business.workingHours.weekends}
+                                {WEEKEND_HOURS_TEXT}
                               </p>
                             </div>
                           </div>

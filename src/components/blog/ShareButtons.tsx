@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import { trackEngagement } from '@/lib/analytics';
+import { SITE_URL } from '@/lib/site';
 
 interface ShareButtonsProps {
   title: string;
@@ -12,7 +13,7 @@ interface ShareButtonsProps {
 
 export default function ShareButtons({ title, slug, compact = false }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
-  const url = `https://www.kritikasalonpatna.com/blog/${slug}`;
+  const url = `${SITE_URL}/blog/${slug}`;
 
   const trackShare = async () => {
     try {

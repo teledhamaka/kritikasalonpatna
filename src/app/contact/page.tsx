@@ -10,6 +10,8 @@ import {
   WHATSAPP_URL,
   GOOGLE_MAPS_URL,
   absoluteUrl,
+  WEEKDAY_HOURS_TEXT,
+  WEEKEND_HOURS_TEXT,
 } from '@/lib/site';
 
 const PAGE_TITLE = `Contact ${BUSINESS_NAME} | Bhootnath Road, Patna`;
@@ -246,12 +248,12 @@ export default function ContactPage() {
               <dl className="mt-5 space-y-4 text-sm">
                 <div className="flex justify-between gap-4 border-b border-pink-100 pb-3">
                   <dt className="font-medium">Monday–Friday</dt>
-                  <dd className="text-gray-600">9:00 AM–8:00 PM</dd>
+                  <dd className="text-gray-600">{WEEKDAY_HOURS_TEXT}</dd>
                 </div>
 
                 <div className="flex justify-between gap-4">
                   <dt className="font-medium">Saturday–Sunday</dt>
-                  <dd className="text-gray-600">9:00 AM–9:00 PM</dd>
+                  <dd className="text-gray-600">{WEEKEND_HOURS_TEXT}</dd>
                 </div>
               </dl>
             </section>

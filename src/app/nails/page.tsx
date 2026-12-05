@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import ClientNailsPage from './ClientNailPage';
 import { Service } from '../../types/service';
 import nailServices from '../../../public/nail_services.json';
-import { SITE_URL, BUSINESS } from '@/lib/site';
+import { SITE_URL, BUSINESS, DISPLAY_HOURS } from '@/lib/site';
 import seoData from '../../../public/seo.json';
 
 
@@ -23,7 +23,7 @@ const NAIL_KEYWORDS = generateNailKeywords();
 const generateDescription = () => {
   const serviceCount = nailServices.length;
   const categories = [...new Set(nailServices.map((s: any) => s.category))];
-  const minPrice = Math.min(...nailServices.map((s: any) => s.price));
+  const minPrice = Math.min(...nailServices.map((s: any) => s.price).filter((price: number) => price > 0));
   const maxPrice = Math.max(...nailServices.map((s: any) => s.price));
   return `${serviceCount}+ Nail Art & Extension services in ${BUSINESS.address.city} including ${categories.slice(0, 3).join(', ')}. Prices from ₹${minPrice} to ₹${maxPrice}. Book: ${BUSINESS.contact.phone}`;
 };
@@ -31,7 +31,7 @@ const generateDescription = () => {
 const PAGE_TITLE = `Best Nail Art, Extension & Manicure Salon in ${BUSINESS.address.city} | ${BUSINESS.name}`;
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE }, // already contains the brand; skip the layout template
   description: generateDescription(),
   keywords: NAIL_KEYWORDS.join(', '),
 
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     'geo.position': `${BUSINESS.geo.latitude};${BUSINESS.geo.longitude}`,
     'ICBM': `${BUSINESS.geo.latitude}, ${BUSINESS.geo.longitude}`,
     'service-category': 'Nail Art & Salon Services',
-    'business-hours': seoData.business.workingHours.weekdays,
+    'business-hours': DISPLAY_HOURS,
     'price-range': '₹₹-₹₹₹'
   },
 
@@ -151,14 +151,14 @@ const nailStructuredData = {
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": seoData.business.workingHours.weekdays.split(' - ')[0],
-          "closes": seoData.business.workingHours.weekdays.split(' - ')[1]
+          "opens": BUSINESS.hours.weekdays.opens,
+          "closes": BUSINESS.hours.weekdays.closes
         },
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Saturday", "Sunday"],
-          "opens": seoData.business.workingHours.weekends.split(' - ')[0],
-          "closes": seoData.business.workingHours.weekends.split(' - ')[1]
+          "opens": BUSINESS.hours.weekends.opens,
+          "closes": BUSINESS.hours.weekends.closes
         }
       ],
       "makesOffer": generateServiceOffers(),
@@ -246,7 +246,7 @@ const generateFAQSchema = () => {
       "name": "What nail extension and art services do you offer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `We offer ${nailServices.length}+ specialized nail choices including Gel Extensions, Acrylic Overlays, Chrome Nail Art, Luxury Manicures & Pedicures. Prices range from ₹${Math.min(...nailServices.map((s: any) => s.price))} to ₹${Math.max(...nailServices.map((s: any) => s.price))}.`
+        "text": `We offer ${nailServices.length}+ specialized nail choices including Gel Extensions, Acrylic Overlays, Chrome Nail Art, Luxury Manicures & Pedicures. Prices range from ₹${Math.min(...nailServices.map((s: any) => s.price).filter((price: number) => price > 0))} to ₹${Math.max(...nailServices.map((s: any) => s.price))}.`
       }
     }
   ];

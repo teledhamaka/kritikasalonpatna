@@ -12,6 +12,7 @@ import {
 import { Service } from '../../types';
 import { useBooking } from '../../context/BookingContext';
 import ServiceCard from '../../components/ServiceCard';
+import { canonicalServicePath } from '@/lib/utils/serviceUrl';
 
 // Dynamic sub-components to protect hydration metrics
 const BeautyQuiz = dynamic(() => import('../../components/BeautyQuiz'), { ssr: false });
@@ -34,7 +35,7 @@ const formatCompact = (n: number): string => {
 };
 
 function getComboUrl(combo: Service): string {
-  return combo.url || `/combo/${combo.slug}`;
+  return canonicalServicePath(combo.category, combo.slug ?? combo.id);
 }
 
 const SCROLL_STYLE: React.CSSProperties = {
@@ -205,7 +206,7 @@ export default function ClientComboPage({
       
       {/* HERO BANNER DECK */}
       <div className="relative bg-gradient-to-r from-purple-900 to-pink-800 text-white overflow-hidden shadow-md">
-        <div className="absolute inset-0 bg-[url('/images/pattern-bg.png')] opacity-10 mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.9)_1px,transparent_0)] bg-[length:18px_18px] opacity-10 mix-blend-overlay"></div>
         <div className="max-w-7xl mx-auto px-4 py-10 md:py-16 text-center relative z-10">
           <span className="bg-pink-500/30 text-pink-200 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-pink-400/30 inline-flex items-center gap-1 mb-4">
             <Gift className="w-3.5 h-3.5" /> Complete Makeover Bundles
@@ -513,28 +514,33 @@ export default function ClientComboPage({
         {/* WHY CHOOSE DECK */}
         <section className="bg-gradient-to-r from-pink-100/80 via-purple-100/70 to-rose-100/80 rounded-2xl p-6 mb-8 border border-pink-200/40">
           <h2 className="text-base md:text-lg font-extrabold text-gray-800 mb-5 text-center">Why Smart Clients Choose Our Combo Bundles</h2>
-          <div className="grid grid-cols-3 gap-3 text-center">
+          <div className={`grid gap-3 text-center ${totalReviews > 0 && averageRating > 0 ? 'grid-cols-3' : 'grid-cols-1 max-w-[12rem] mx-auto'}`}>
             <div className="flex flex-col items-center bg-white/60 backdrop-blur-xs p-2.5 rounded-xl border border-white">
               <Sparkles className="w-6 h-6 text-purple-600 mb-1" />
               <div className="text-lg font-black text-gray-900">{combos.length}+</div>
               <div className="text-[10px] text-gray-500 font-medium uppercase tracking-tight">Curated Combos</div>
             </div>
+            {/* Rating / client tiles appear only when real, verified review data exists. */}
+            {totalReviews > 0 && averageRating > 0 && (
+              <>
             <div className="flex flex-col items-center bg-white/60 backdrop-blur-xs p-2.5 rounded-xl border border-white">
               <Award className="w-6 h-6 text-pink-600 mb-1" />
               <div className="text-lg font-black text-gray-900">
                 {averageRating > 0 ? averageRating.toFixed(1) : '—'}
               </div>
               <div className="text-[10px] text-gray-500 font-medium uppercase tracking-tight">
-                {totalReviews > 0 ? 'Avg Rating' : 'Top Rated'}
+                Avg Rating
               </div>
             </div>
             <div className="flex flex-col items-center bg-white/60 backdrop-blur-xs p-2.5 rounded-xl border border-white">
               <Users className="w-6 h-6 text-rose-600 mb-1" />
               <div className="text-lg font-black text-gray-900">
-                {totalReviews > 0 ? formatCompact(totalReviews) : '5.0K+'}
+                {formatCompact(totalReviews)}
               </div>
               <div className="text-[10px] text-gray-500 font-medium uppercase tracking-tight">Happy Clients</div>
             </div>
+              </>
+            )}
           </div>
           
           <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-gray-600">
@@ -547,15 +553,6 @@ export default function ClientComboPage({
           </div>
         </section>
 
-        {/* SOCIAL PROOF / REAL TESTIMONIALS DATA */}
-        <section className="mb-8">
-          <h2 className="text-base font-extrabold text-gray-800 mb-4 text-center">Reviews From Verified Combo Bookings</h2>
-          <div className="flex overflow-x-auto space-x-4 pb-3 scrollbar-hide" style={SCROLL_STYLE}>
-            <TestimonialCard name="Priya S." text="The pre-bridal combo saved me thousands! Skincare products used were entirely premium." image="/images/testimonials-1.jpg" />
-            <TestimonialCard name="Ananya R." text="Booked the Hair Smootening + Facial combo. Flawless execution and highly experienced staff." image="/images/testimonials-2.jpg" />
-            <TestimonialCard name="Maya T." text="The party glam bundle is a lifesaver. Had HD party makeup and advanced hairstyling ready within 90 minutes!" image="/images/testimonials-3.jpg" />
-          </div>
-        </section>
 
         {/* CODE VOUCHER STICKER BANNER */}
         <section className="bg-gradient-to-r from-amber-500 to-rose-500 text-white rounded-2xl p-5 text-center relative overflow-hidden shadow-sm">

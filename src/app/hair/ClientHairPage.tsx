@@ -349,28 +349,33 @@ export default function ClientHairPage({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 text-center">
+          <div className={`grid gap-4 text-center ${averageRating > 0 && totalReviews > 0 ? 'grid-cols-3' : 'grid-cols-1'}`}>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1">✂️</div>
               <div className="text-2xl font-bold text-gray-900">{allServices.length}+</div>
               <div className="text-xs text-gray-500">Hair Services</div>
             </div>
+            {/* Only shown once real, verified reviews exist - no placeholder numbers. */}
+            {averageRating > 0 && totalReviews > 0 && (
+              <>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1">⭐</div>
               <div className="text-2xl font-bold text-gray-900">
-                {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+                {averageRating.toFixed(1)}
               </div>
               <div className="text-xs text-gray-500">
-                {totalReviews > 0 ? `${formatCompact(totalReviews)} Reviews` : 'Customer reviews'}
+                {`${formatCompact(totalReviews)} Reviews`}
               </div>
             </div>
             <div className="flex flex-col items-center">
               <div className="text-3xl mb-1">👤</div>
               <div className="text-2xl font-bold text-gray-900">
-                {totalReviews > 0 ? formatCompact(totalReviews) : '—'}
+                {formatCompact(totalReviews)}
               </div>
               <div className="text-xs text-gray-500">Happy Clients</div>
             </div>
+              </>
+            )}
           </div>
 
           <div className="mt-6 text-center">
@@ -383,15 +388,6 @@ export default function ClientHairPage({
           </div>
         </section>
 
-        {/* ── TESTIMONIALS ─────────────────────────────────────────────────── */}
-        <section className="mb-6" aria-label="Customer testimonials">
-          <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">Hair Transformations</h2>
-          <div className="flex overflow-x-auto space-x-4 pb-4 scrollbar-hide" style={SCROLL_STYLE}>
-            <TestimonialCard name="Priya S." text="Best haircut I've ever had! The stylist understood exactly what I wanted." image="/images/hair/haircut.webp" />
-            <TestimonialCard name="Ananya R." text="My balayage turned out stunning. Great colour experts!" image="/images/hair/color.webp" />
-            <TestimonialCard name="Maya T." text="Keratin treatment made my frizzy hair silky smooth. Highly recommend." image="/images/hair/smoothing.webp" />
-          </div>
-        </section>
 
         {/* ── PROMO BANNER ─────────────────────────────────────────────────── */}
         <section className="bg-gradient-to-r from-blue-100 via-purple-100 to-cyan-100 rounded-2xl p-6 text-center border border-blue-200">

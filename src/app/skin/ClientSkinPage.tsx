@@ -388,27 +388,6 @@ export default function ClientSkinPage({ allServices, trendingServices }: Client
         </section>
 
         {/* ── TESTIMONIALS ────────────────────────────────────────────── */}
-        {/* FIXED: removed non-existent "laser treatment" and banned "skin treatment" */}
-        <section className="mb-6" aria-label="Customer testimonials">
-          <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">What Our Clients Say</h2>
-          <div className="flex overflow-x-auto space-x-4 pb-4 scrollbar-hide" style={SCROLL_STYLE}>
-            <TestimonialCard
-              name="Priya S."
-              text="The diamond facial left my skin feeling fresh and looking radiant for my cousin's wedding."
-              image="/images/skin/diamond_facial.webp"
-            />
-            <TestimonialCard
-              name="Ananya R."
-              text="Loved the hydrating facial — skin felt smooth and refreshed the next morning."
-              image="/images/skin/hydrafacial.webp"
-            />
-            <TestimonialCard
-              name="Maya T."
-              text="Booked the bridal glow facial before my sister's sangeet — very happy with the results and the team."
-              image="/images/skin/bridal_glow_prep_facial.webp"
-            />
-          </div>
-        </section>
 
         {/* ── PROMO BANNER ────────────────────────────────────────────── */}
         {/* FIXED: 35% → 20% to match actual diamond-radiance discount in JSON */}

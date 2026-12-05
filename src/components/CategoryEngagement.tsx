@@ -2,6 +2,8 @@
 
 import BeautyEngagement from './BeautyEngagement';
 import { useEffect, useState } from 'react';
+import { isPublicCount } from '@/lib/engagement-display';
+import { getEngagementSummary } from '@/lib/engagement-client';
 
 interface Props {
   categoryId: string;
@@ -23,13 +25,10 @@ export default function CategoryEngagement({ categoryId, title = 'Like or save t
   const [summary, setSummary] = useState<CategorySummary | null>(null);
 
   useEffect(() => {
-    fetch('/api/engagement/summary', { cache: 'no-store' })
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        const value = data?.categories?.[categoryId];
-        if (value) setSummary(value);
-      })
-      .catch(() => {});
+    getEngagementSummary().then((data) => {
+      const value = data?.categories?.[categoryId];
+      if (value) setSummary(value);
+    });
   }, [categoryId]);
 
   const totalLikes = (summary?.likes || 0) + (summary?.serviceLikes || 0);
@@ -44,11 +43,13 @@ export default function CategoryEngagement({ categoryId, title = 'Like or save t
           contentId={categoryId}
           title={`Kritika ${categoryId} beauty services`}
         />
-        <div className="flex items-center justify-center gap-3 text-[11px] text-gray-500" aria-label="Category totals including service engagement">
-          <span>❤️ {fmt(totalLikes)}</span>
-          <span>🔗 {fmt(totalShares)}</span>
-          <span>💾 {fmt(totalSaves)}</span>
-        </div>
+        {(isPublicCount(totalLikes) || isPublicCount(totalShares) || isPublicCount(totalSaves)) && (
+          <div className="flex items-center justify-center gap-3 text-[11px] text-gray-500" aria-label="Category totals including service engagement">
+            {isPublicCount(totalLikes) && <span>❤️ {fmt(totalLikes)}</span>}
+            {isPublicCount(totalShares) && <span>🔗 {fmt(totalShares)}</span>}
+            {isPublicCount(totalSaves) && <span>💾 {fmt(totalSaves)}</span>}
+          </div>
+        )}
       </div>
     </div>
   );

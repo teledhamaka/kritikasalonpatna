@@ -2,14 +2,8 @@ import type { MetadataRoute } from 'next';
 import { createStaticClient } from '@/lib/supabase/static-client';
 import { SITE_URL } from '@/lib/site';
 import { getAllRawPosts } from '@/lib/blog';
+import { slugifyCategory } from '@/lib/utils/serviceUrl';
 
-function slugifyCategory(category?: string | null): string {
-  return (category || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

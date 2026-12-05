@@ -7,6 +7,7 @@ import comboServices from '../../../public/combo_services.json';
 import { SITE_URL, BUSINESS } from '@/lib/site';
 import { calculateRatingStats } from '@/lib/business-stats';
 import seoData from '../../../public/seo.json';
+import { canonicalServicePath } from '@/lib/utils/serviceUrl';
 
 const WEBSITE_URL = SITE_URL;
 const ALL_COMBOS = comboServices as unknown as Service[];
@@ -18,7 +19,7 @@ const RATING_STATS = computeRatingStats(ALL_COMBOS);
 
 // ─── Price bounds (safe against empty arrays) ──────────────────────────────────
 const MIN_PRICE = ALL_COMBOS.length
-  ? Math.min(...ALL_COMBOS.map(c => Number(c.price) || 0))
+  ? Math.min(...ALL_COMBOS.map(c => Number(c.price) || 0).filter(price => price > 0))
   : 0;
 
 // ─── Metadata ──────────────────────────────────────────────────────────────────
@@ -82,7 +83,7 @@ const structuredData = {
       itemListElement: ALL_COMBOS.map((combo, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        url: combo.url || `${WEBSITE_URL}/combo/${combo.slug}`,
+        url: `${WEBSITE_URL}${canonicalServicePath(combo.category, combo.slug ?? combo.id)}`,
         name: combo.title.split('|')[0].trim(),
       })),
     },

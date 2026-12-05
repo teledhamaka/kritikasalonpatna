@@ -2,6 +2,8 @@
 
 import { Heart, Share2, Bookmark } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { isPublicCount } from '@/lib/engagement-display';
+import { getEngagementSummary } from '@/lib/engagement-client';
 
 interface Totals { likes: number; saves: number; shares: number }
 
@@ -11,29 +13,26 @@ export default function BusinessEngagementSummary() {
   const [totals, setTotals] = useState<Totals>({ likes: 0, saves: 0, shares: 0 });
 
   useEffect(() => {
-    fetch('/api/engagement/summary', { cache: 'no-store' })
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => { if (data?.totals) setTotals(data.totals); })
-      .catch(() => {});
+    getEngagementSummary().then((data) => { if (data?.totals) setTotals(data.totals); });
   }, []);
 
+  const tiles = [
+    { key: 'likes', value: totals.likes, label: 'Likes', Icon: Heart, box: 'border-rose-100', icon: 'text-rose-500' },
+    { key: 'shares', value: totals.shares, label: 'Shares', Icon: Share2, box: 'border-pink-100', icon: 'text-pink-600' },
+    { key: 'saves', value: totals.saves, label: 'Saves', Icon: Bookmark, box: 'border-purple-100', icon: 'text-purple-600' },
+  ].filter(tile => isPublicCount(tile.value));
+
+  if (tiles.length === 0) return null;
+
   return (
-    <div className="grid grid-cols-3 gap-2 max-w-xl mx-auto" aria-label="Kritika Salon community engagement">
-      <div className="rounded-2xl border border-rose-100 bg-white px-3 py-3 text-center shadow-sm">
-        <Heart className="w-4 h-4 mx-auto text-rose-500 mb-1" />
-        <div className="font-bold text-gray-900">{fmt(totals.likes)}</div>
-        <div className="text-[11px] text-gray-500">Likes</div>
-      </div>
-      <div className="rounded-2xl border border-pink-100 bg-white px-3 py-3 text-center shadow-sm">
-        <Share2 className="w-4 h-4 mx-auto text-pink-600 mb-1" />
-        <div className="font-bold text-gray-900">{fmt(totals.shares)}</div>
-        <div className="text-[11px] text-gray-500">Shares</div>
-      </div>
-      <div className="rounded-2xl border border-purple-100 bg-white px-3 py-3 text-center shadow-sm">
-        <Bookmark className="w-4 h-4 mx-auto text-purple-600 mb-1" />
-        <div className="font-bold text-gray-900">{fmt(totals.saves)}</div>
-        <div className="text-[11px] text-gray-500">Saves</div>
-      </div>
+    <div className="flex flex-wrap justify-center gap-2 max-w-xl mx-auto" aria-label="Kritika Salon community engagement">
+      {tiles.map(({ key, value, label, Icon, box, icon }) => (
+        <div key={key} className={`min-w-[6.5rem] rounded-2xl border ${box} bg-white px-3 py-3 text-center shadow-sm`}>
+          <Icon className={`w-4 h-4 mx-auto ${icon} mb-1`} />
+          <div className="font-bold text-gray-900">{fmt(value)}</div>
+          <div className="text-[11px] text-gray-500">{label}</div>
+        </div>
+      ))}
     </div>
   );
 }

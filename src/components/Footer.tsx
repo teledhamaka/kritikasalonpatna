@@ -166,7 +166,7 @@ export default function Footer() {
                 <Mail className="w-4 h-4 mr-2 text-rose-500" />
                 <div>
                   <p className="font-medium text-gray-900">Email</p>
-                  <a href="mailto:kritikasalonpatna@gmail.com" className="hover:text-rose-600">kritikasalonpatna@gmail.com</a>
+                  <a href={`mailto:${BUSINESS.contact.email}`} className="hover:text-rose-600">{BUSINESS.contact.email}</a>
                 </div>
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-center md:text-left">
               <p className="text-gray-600 text-xs mb-2">
-                © {new Date().getFullYear()} Kritika Beauty Salon Patna. All rights reserved.
+                © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
               </p>
               <div className="flex flex-wrap justify-center md:justify-start space-x-4 text-xs text-gray-500">
                 <Link href={ROUTES.PRIVACY} className="hover:text-rose-600 transition-colors">Privacy Policy</Link>

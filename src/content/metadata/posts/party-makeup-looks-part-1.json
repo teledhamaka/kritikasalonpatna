@@ -77,8 +77,8 @@
             },
             "geo": {
               "@type": "GeoCoordinates",
-              "latitude": 25.587406341942586,
-              "longitude": 85.17572682575796
+              "latitude": 25.5873981,
+              "longitude": 85.1757259
             },
             "logo": {
               "@type": "ImageObject",

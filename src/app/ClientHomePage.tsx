@@ -506,7 +506,7 @@ export default function ClientHomePage({
             className="flex overflow-x-auto scrollbar-hide space-x-3 pb-2 snap-x snap-mandatory"
             style={SCROLL_STYLE}
           >
-            {HORIZONTAL_CATEGORIES.map((cat) => (
+            {HORIZONTAL_CATEGORIES.map((cat, catIdx) => (
               <Link
                 key={cat.id}
                 href={cat.link}
@@ -520,6 +520,7 @@ export default function ClientHomePage({
                     width={56}
                     height={56}
                     className="object-cover w-full h-full"
+                    priority={catIdx === 0}
                   />
                 </div>
                 <h3 className="font-bold text-gray-800 text-sm text-center leading-tight line-clamp-2">

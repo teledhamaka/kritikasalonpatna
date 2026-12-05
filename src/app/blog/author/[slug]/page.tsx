@@ -23,41 +23,54 @@ interface PageProps {
 
 export const dynamicParams = true;
 
-function normalizeAuthorSlug(rawId: unknown): string | null {
-  if (typeof rawId === 'string') {
-    const trimmed = rawId.trim();
-    return trimmed.length > 0 ? trimmed : null;
-  }
-  if (rawId && typeof rawId === 'object') {
-    const candidate =
-      (rawId as { slug?: unknown; id?: unknown }).slug ??
-      (rawId as { slug?: unknown; id?: unknown }).id;
-    if (typeof candidate === 'string' && candidate.trim().length > 0) {
-      return candidate.trim();
-    }
+/**
+ * Returns the author's URL slug only if `author.id` is a non-empty string.
+ * Data like `{ id: { ... } }` (which is what broke the build) returns null
+ * and is skipped rather than being passed to Next.js, which requires every
+ * param value in generateStaticParams to be a string.
+ */
+function resolveAuthorSlug(author: any): string | null {
+  const rawId = author?.id;
+  if (typeof rawId === 'string' && rawId.trim().length > 0) {
+    return rawId.trim();
   }
   return null;
 }
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
+  const slugs = new Set<string>();
+  let skipped = 0;
 
-  const slugs = Array.from(
-    new Set(
-      posts
-        .map((post) => normalizeAuthorSlug(post?.author?.id))
-        .filter((s): s is string => Boolean(s))
-    )
-  );
+  for (const post of posts) {
+    const slug = resolveAuthorSlug(post?.author);
+    if (slug) {
+      slugs.add(slug);
+    } else {
+      skipped++;
+    }
+  }
 
-  return slugs.map((slug) => ({ slug }));
+  if (skipped > 0) {
+    console.warn(
+      `[blog/author] Skipped ${skipped} post(s) whose author.id is not a string. ` +
+        `Author pages will not be statically generated for those posts. ` +
+        `Check the shape returned by getAllPosts().`
+    );
+  }
+
+  return Array.from(slugs).map((slug) => ({ slug }));
 }
 
 async function getAuthorPageData(slug: string) {
   const posts = await getAllPosts();
 
+  // Use the same resolver as generateStaticParams so the filter matches the
+  // params we actually generated. A raw `post.author.id === slug` check
+  // silently fails for non-string ids, which would 404 every author page
+  // that has a mixed-shape post in its feed.
   const authorPosts = posts.filter(
-    (post) => normalizeAuthorSlug(post?.author?.id) === slug
+    (post) => resolveAuthorSlug(post?.author) === slug
   );
 
   if (authorPosts.length === 0) {
@@ -106,24 +119,30 @@ export async function generateMetadata(
 
   return {
     title: `${data.author.name} | Beauty Expert | Kritika Salon Patna`,
+
     description: data.author.bio,
+
     alternates: {
       canonical: `https://www.kritikasalonpatna.com/blog/author/${slug}`,
     },
+
     robots: {
       index: true,
       follow: true,
     },
+
     openGraph: {
       title: `${data.author.name} | Beauty Expert`,
       description: data.author.bio,
       type: 'profile',
-      images: [
-        {
-          url: data.author.avatar,
-          alt: data.author.name,
-        },
-      ],
+      images: data.author.avatar
+        ? [
+            {
+              url: data.author.avatar,
+              alt: data.author.name,
+            },
+          ]
+        : [],
     },
   };
 }
@@ -138,29 +157,18 @@ export default async function AuthorPage({ params }: PageProps) {
   }
 
   const { author, posts, stats } = data;
-  const firstName =
-    typeof author?.name === 'string' && author.name.trim()
-      ? author.name.trim().split(/\s+/)[0]
-      : 'Author';
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 py-12">
       <div className="container mx-auto max-w-7xl px-4">
 
         {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 text-sm text-gray-600"
-        >
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-600">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/" className="hover:text-pink-600">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-pink-600">
-              Blog
-            </Link>
-            <span>/</span>
+            <Link href="/" className="hover:text-pink-600">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blog" className="hover:text-pink-600">Blog</Link>
+            <span aria-hidden="true">/</span>
             <span className="text-gray-900">{author.name}</span>
           </div>
         </nav>
@@ -173,7 +181,7 @@ export default async function AuthorPage({ params }: PageProps) {
             <div className="-mt-16 flex flex-col gap-6 md:flex-row md:items-end">
               <Image
                 src={author.avatar || '/images/default-avatar.jpg'}
-                alt={author.name || 'Author avatar'}
+                alt={author.name}
                 width={128}
                 height={128}
                 className="h-32 w-32 rounded-full border-8 border-white object-cover shadow-xl"
@@ -190,7 +198,7 @@ export default async function AuthorPage({ params }: PageProps) {
 
                 {author.expertise && author.expertise.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {author.expertise.map((skill: string) => (
+                    {author.expertise.map((skill) => (
                       <span
                         key={skill}
                         className="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700"
@@ -206,13 +214,13 @@ export default async function AuthorPage({ params }: PageProps) {
             {/* Stats */}
             <div className="mt-8 flex flex-wrap gap-6 border-t border-gray-200 pt-6">
               <div className="flex items-center gap-2">
-                <Award size={20} className="text-pink-500" />
+                <Award size={20} className="text-pink-500" aria-hidden="true" />
                 <span className="font-bold text-gray-900">{stats.totalPosts}</span>
                 <span className="text-gray-600">Articles</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <Calendar size={20} className="text-purple-500" />
+                <Calendar size={20} className="text-purple-500" aria-hidden="true" />
                 <span className="font-bold text-gray-900">
                   {stats.totalViews.toLocaleString('en-IN')}
                 </span>
@@ -220,7 +228,7 @@ export default async function AuthorPage({ params }: PageProps) {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xl">❤️</span>
+                <span className="text-xl" aria-hidden="true">❤️</span>
                 <span className="font-bold text-gray-900">
                   {stats.totalLikes.toLocaleString('en-IN')}
                 </span>
@@ -272,7 +280,7 @@ export default async function AuthorPage({ params }: PageProps) {
         <section>
           <div className="mb-8 flex items-center justify-between gap-4">
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-              Latest Articles by {firstName}
+              Latest Articles by {author.name.split(' ')[0]}
             </h2>
           </div>
 
@@ -308,7 +316,7 @@ export default async function AuthorPage({ params }: PageProps) {
                             year: 'numeric',
                           })}
                         </span>
-                        <span>•</span>
+                        <span aria-hidden="true">•</span>
                         <span>{post.readTime} min read</span>
                       </div>
 
@@ -330,13 +338,9 @@ export default async function AuthorPage({ params }: PageProps) {
             </div>
           ) : (
             <div className="rounded-3xl bg-white py-20 text-center shadow-lg">
-              <div className="mb-4 text-6xl">✍️</div>
-              <h3 className="mb-2 text-2xl font-bold text-gray-700">
-                No posts yet
-              </h3>
-              <p className="text-gray-500">
-                Stay tuned for upcoming articles!
-              </p>
+              <div className="mb-4 text-6xl" aria-hidden="true">✍️</div>
+              <h3 className="mb-2 text-2xl font-bold text-gray-700">No posts yet</h3>
+              <p className="text-gray-500">Stay tuned for upcoming articles!</p>
             </div>
           )}
         </section>
@@ -347,11 +351,10 @@ export default async function AuthorPage({ params }: PageProps) {
             href="/blog"
             className="inline-flex items-center gap-2 font-semibold text-pink-600 hover:text-pink-700"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={18} aria-hidden="true" />
             Back to Blog
           </Link>
         </div>
-
       </div>
     </main>
   );

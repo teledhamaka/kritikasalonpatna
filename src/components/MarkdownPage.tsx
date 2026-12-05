@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FiArrowLeft, FiDownload, FiPrinter, FiShare2, FiLoader } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
+import { BUSINESS } from '@/lib/site';
 
 
 interface MarkdownPageProps {
@@ -208,7 +209,7 @@ export default function MarkdownPage({ title, markdownFile, lastUpdated }: Markd
               Call Us
             </a>
             <a
-              href="mailto:support@kritikasalonpatna.com"
+              href={`mailto:${BUSINESS.contact.email}`}
               className="flex items-center justify-center px-4 py-3 bg-white text-pink-600 rounded-lg hover:shadow-md transition-all font-medium"
             >
               <FiArrowLeft className="w-5 h-5 mr-2 rotate-180" />

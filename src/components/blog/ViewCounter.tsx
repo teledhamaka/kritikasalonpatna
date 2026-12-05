@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { Eye } from 'lucide-react';
+import { isPublicCount } from '@/lib/engagement-display';
 
 interface ViewCounterProps {
   slug: string;
@@ -58,6 +59,9 @@ export default function ViewCounter({
   }, [slug, increment]);
 
   const size = iconSize ?? (detailed ? 16 : 14);
+
+  // The view is still counted above; the number is shown once it is meaningful.
+  if (!isPublicCount(views)) return null;
 
   return (
     <span

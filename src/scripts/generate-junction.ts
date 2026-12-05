@@ -45,18 +45,18 @@ const LOCATION_PROFILES: Record<string, LocationProfile> = {
     name: 'Kankarbagh',
     landmarks: ['Kankarbagh Overbridge', 'Patna Junction', 'Exhibition Road', 'R Block'],
     clientProfile: 'families, office workers, brides',
-    proximity: '5 minutes from Kankarbagh Overbridge',
+    proximity: '10 minutes from Kankarbagh Overbridge',
     localTrait: 'Trusted residential salon for years',
-    priceMultiplier: 0.95,
+    priceMultiplier: 1.0,
   },
   'patna-city': {
     slug: 'patna-city',
     name: 'Patna City',
     landmarks: ['Gandhi Maidan', 'Patna Sahib', 'Ashok Rajpath'],
     clientProfile: 'traditional families, brides, govt employees',
-    proximity: '7 minutes from Gandhi Maidan',
+    proximity: '15 minutes from Gandhi Maidan',
     localTrait: 'Blend of traditional + modern beauty expertise',
-    priceMultiplier: 0.9,
+    priceMultiplier: 1.0,
   },
 }
 
@@ -102,7 +102,7 @@ function loadServiceFiles(): ServiceJSON[] {
 // Safe Service Upsert (CRITICAL FIX)
 // ─────────────────────────────────────────────────────────────
 async function upsertService(service: ServiceJSON): Promise<string | null> {
-  const allowedTypes = ['combo', 'makeup', 'skin', 'hair', 'nail', 'spa', 'other']
+  const allowedTypes = ['combo', 'makeup', 'skin', 'hair', 'nails', 'bridal', 'other']
 
   const cleanTitle =
     service.title?.split('|')[0]?.trim() ||
@@ -144,9 +144,9 @@ async function upsertService(service: ServiceJSON): Promise<string | null> {
       duration: service.duration ?? null,
       duration_text: service.durationText ?? null,
 
-      rating: service.rating ?? null,
-      review_count: service.reviewCount ?? 0,
-      booking_count: service.bookingCount ?? 0,
+      // rating: service.rating ?? null,
+      // review_count: service.reviewCount ?? 0,
+      // booking_count: service.bookingCount ?? 0,
 
       category: service.category ?? null,
       primary_category: service.category ?? null,

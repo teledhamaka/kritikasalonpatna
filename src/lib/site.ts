@@ -10,6 +10,8 @@
 // Canonical production host:
 // https://www.kritikasalonpatna.com
 
+import { Twitter } from "lucide-react";
+
 export const SITE_URL = 'https://www.kritikasalonpatna.com';
 
 export const BUSINESS_NAME = 'Kritika Ladies Beauty Parlour';
@@ -17,7 +19,7 @@ export const BUSINESS_NAME = 'Kritika Ladies Beauty Parlour';
 export const BUSINESS = {
   name: BUSINESS_NAME,
 
-  legalName: 'My Ladies Beauty Parlour (Kritika Salon)',
+  legalName: 'Kritika Ladies Beauty Parlour (Kritika Salon)',
 
   tagline:
     'Patna’s Ladies Beauty Parlour for Hair, Nails, Skin, Makeup & Bridal Looks',
@@ -61,7 +63,7 @@ export const BUSINESS = {
 
   social: {
     instagram: 'https://www.instagram.com/kritikasalonpatna/',
-    twitter: 'https://X.com/kritikasalonpat',
+    twitter: 'https://www.X.com/kritikasalonpat/',
     facebook: 'https://www.facebook.com/KritikaSalonPatna/',
     youtube: 'https://www.youtube.com/@kritikasalon',
   },
@@ -125,7 +127,7 @@ export const LOGO_URL = absoluteUrl('/logo.png');
 /**
  * Default favicon URL.
  */
-export const FAVICON_URL = absoluteUrl('/favicon.ico');
+export const FAVICON_URL = absoluteUrl('/icon.png');
 
 /**
  * Default Open Graph image.
@@ -166,7 +168,7 @@ export const LOCAL_AREA = {
  * Business postal address in a compact display format.
  */
 export const DISPLAY_ADDRESS =
-  'Bhootnath Road, BH Colony, Patna, Bihar 800026, India';
+  'Bhootnath Road, Maurya Path, Patna, Bihar 800026, India';
 
 /**
  * Business phone in display format.
@@ -187,6 +189,13 @@ export const EMAIL_URL =
 /**
  * Opening hours, one definition for every surface.
  */
+const to12h = (time: string) => {
+  const [h, m] = time.split(':').map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+};
+/** "9:00 AM - 9:00 PM" built from BUSINESS.hours, so text and schema can never disagree. */
+export const WEEKDAY_HOURS_TEXT = `${to12h(BUSINESS.hours.weekdays.opens)} - ${to12h(BUSINESS.hours.weekdays.closes)}`;
+export const WEEKEND_HOURS_TEXT = `${to12h(BUSINESS.hours.weekends.opens)} - ${to12h(BUSINESS.hours.weekends.closes)}`;
 export const DISPLAY_HOURS = '9:00 AM - 9:00 PM (Daily)';
 export const OPENING_HOURS_SCHEMA = 'Mo-Su 09:00-21:00';
 

@@ -615,7 +615,7 @@ export default function BlogPostClient({
               </Link>
 
               <Link
-                href="/services/hair-care"
+                href="/hair"
                 className="rounded-full border-2 border-white px-6 py-3 font-bold text-white transition hover:bg-white hover:text-pink-600"
               >
                 💇‍♀️ Hair Care Services

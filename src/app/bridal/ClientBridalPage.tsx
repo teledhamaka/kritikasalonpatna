@@ -228,10 +228,6 @@ export default function ClientBridalPage({
                     {/* Metadata Content Block */}
                     <div className="p-4 flex-1 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center gap-1 mb-1.5">
-                          <span className="text-amber-500 text-xs font-semibold">★ {service.rating || '4.9'}</span>
-                          <span className="text-stone-400 text-[11px] font-light">(Verified Bride)</span>
-                        </div>
                         <h3 className="font-serif text-base text-stone-900 group-hover:text-rose-900 transition-colors line-clamp-1 mb-1">
                           {cleanTitle}
                         </h3>
@@ -283,16 +279,16 @@ export default function ClientBridalPage({
           <div className="relative bg-gradient-to-br from-[#FAF6F2] to-[#F3EAE2] text-stone-800 rounded-2xl p-6 shadow-xs overflow-hidden group border border-rose-100">
             <div className="absolute right-4 bottom-4 text-9xl opacity-5 font-serif pointer-events-none select-none">S</div>
             <div className="max-w-[85%]">
-              <span className="text-rose-600 font-semibold text-[10px] tracking-widest uppercase block mb-1">Dermal Timeline Diagnostics</span>
-              <h3 className="font-serif text-xl text-stone-900 mb-2">Pre-Wedding Dermal Planner</h3>
+              <span className="text-rose-600 font-semibold text-[10px] tracking-widest uppercase block mb-1">Pre-wedding skin plan</span>
+              <h3 className="font-serif text-xl text-stone-900 mb-2">Pre-Wedding Skin Planner</h3>
               <p className="text-stone-600 text-xs font-light leading-relaxed mb-5">
-                Calculate if intensive clarifying facial procedures from our Skin logs coordinate cleanly with your wedding calendar deadlines.
+                Find out how many weeks before your wedding to start facials and skin preparation, based on your wedding date. Cosmetic guidance only, not medical advice.
               </p>
               <button 
                 onClick={() => setShowSkinAnalysis(true)}
                 className="bg-white border border-rose-200 text-stone-900 font-semibold text-xs px-4 py-2.5 rounded-xl shadow-xs hover:bg-rose-50/50 active:scale-98 transition-all"
               >
-                Execute Diagnostic Plan
+                Plan My Skin Prep
               </button>
             </div>
           </div>
@@ -340,7 +336,7 @@ export default function ClientBridalPage({
                     : 'bg-stone-50 text-stone-700 border-stone-200/80 hover:bg-stone-100/70'
                 }`}
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" /> Filtering Matrix
+                <SlidersHorizontal className="w-3.5 h-3.5" /> Filters
               </button>
             </div>
           </div>
@@ -396,7 +392,7 @@ export default function ClientBridalPage({
                     : 'bg-stone-50 text-stone-600 border-stone-200/60 hover:bg-stone-100/50'
                 }`}
               >
-                {source === 'all' ? 'All Merged Catalogs' : `${source} module`}
+                {source === 'all' ? 'All packages' : source}
               </button>
             ))}
           </div>
@@ -447,7 +443,7 @@ export default function ClientBridalPage({
           <h3 className="font-serif text-xl md:text-2xl text-center text-amber-200 tracking-wide mb-8">The Luxury Bridal Blueprint</h3>
 
           {/* ✅ Live Aggregated Stats — computed from real bridal service data */}
-          <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-10 relative z-10">
+          <div className={`grid gap-4 max-w-2xl mx-auto mb-10 relative z-10 ${averageRating > 0 && totalReviews > 0 ? 'grid-cols-3' : 'grid-cols-1 max-w-[10rem]'}`}>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-serif text-amber-200 mb-1">
                 {bridalServices.length}+
@@ -456,6 +452,9 @@ export default function ClientBridalPage({
                 Bridal Packages
               </div>
             </div>
+            {/* Rating / review tiles only render when real data exists. */}
+            {averageRating > 0 && totalReviews > 0 && (
+              <>
             <div className="text-center border-x border-white/10">
               <div className="text-3xl md:text-4xl font-serif text-amber-200 mb-1">
                 {averageRating > 0 ? averageRating.toFixed(1) : '—'}
@@ -466,12 +465,14 @@ export default function ClientBridalPage({
             </div>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-serif text-amber-200 mb-1">
-                {totalReviews > 0 ? formatCompact(totalReviews) : '500+'}
+                {formatCompact(totalReviews)}
               </div>
               <div className="text-[10px] uppercase tracking-wider text-stone-400 font-light">
                 Happy Brides
               </div>
             </div>
+              </>
+            )}
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
@@ -480,7 +481,7 @@ export default function ClientBridalPage({
                 <Check className="w-5 h-5 text-amber-400" />
               </div>
               <h4 className="font-serif text-base text-[#FFF8F2] mb-1">Trial Run Option</h4>
-              <p className="text-stone-300 text-xs font-light leading-relaxed">Secure preliminary cosmetic trials to align makeup density settings to your exact needs before the wedding.</p>
+              <p className="text-stone-300 text-xs font-light leading-relaxed">Book a makeup trial before the wedding so your look, finish and products are decided in advance.</p>
             </div>
 
             <div className="bg-white/5 border border-white/5 rounded-xl p-5 text-center backdrop-blur-xs">

@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 import ClientSkinPage from './ClientSkinPage';
 import { Service } from '../../types/service';
 import skinServices from '../../../public/skin_services.json';
-import { SITE_URL, BUSINESS } from '@/lib/site';
+import { SITE_URL, BUSINESS, DISPLAY_HOURS } from '@/lib/site';
 import seoData from '../../../public/seo.json';
 
 // ─── Keywords ────────────────────────────────────────────────────────────────
@@ -39,7 +39,7 @@ const generateDescription = (): string => {
 const PAGE_TITLE = `Skin Care & Facial Services in ${BUSINESS.address.city} | Hydrafacial, D-Tan & Body Care | ${BUSINESS.name}`;
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE }, // already contains the brand; skip the layout template
   description: generateDescription(),
   keywords: SKIN_KEYWORDS.join(', '),
   openGraph: {
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     'geo.position': `${BUSINESS.geo.latitude};${BUSINESS.geo.longitude}`,
     ICBM: `${BUSINESS.geo.latitude}, ${BUSINESS.geo.longitude}`,
     'service-category': 'Skin Care & Facial Services',
-    'business-hours': seoData.business.workingHours.weekdays,
+    'business-hours': DISPLAY_HOURS,
     'price-range': '₹₹-₹₹₹',
   },
   verification: {
@@ -158,14 +158,14 @@ const skinStructuredData = {
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: seoData.business.workingHours.weekdays.split(' - ')[0],
-          closes: seoData.business.workingHours.weekdays.split(' - ')[1],
+          opens: BUSINESS.hours.weekdays.opens,
+          closes: BUSINESS.hours.weekdays.closes,
         },
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Saturday', 'Sunday'],
-          opens: seoData.business.workingHours.weekends.split(' - ')[0],
-          closes: seoData.business.workingHours.weekends.split(' - ')[1],
+          opens: BUSINESS.hours.weekends.opens,
+          closes: BUSINESS.hours.weekends.closes,
         },
       ],
       makesOffer: generateServiceOffers(),
