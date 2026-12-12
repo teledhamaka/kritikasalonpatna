@@ -11,6 +11,7 @@ import {
   getCanonicalUrl,
   getAbsoluteImageUrl,
 } from '@/lib/blog';
+import { createAdminClient } from '@/lib/supabase/admin';
 
 const SITE_URL = 'https://www.kritikasalonpatna.com';
 
@@ -30,12 +31,9 @@ function safeString(v: unknown, fallback: string): string {
 
 function extractAuthorId(author: unknown): string {
   if (typeof author === 'string' && author.trim()) return author;
-
   if (author && typeof author === 'object') {
     const obj = author as Record<string, unknown>;
     if (typeof obj.id === 'string' && obj.id.trim()) return obj.id;
-
-    // Fall back to a slugified name so we never emit "[object Object]".
     if (typeof obj.name === 'string' && obj.name.trim()) {
       const slug = obj.name
         .toLowerCase()
@@ -44,7 +42,6 @@ function extractAuthorId(author: unknown): string {
       if (slug) return slug;
     }
   }
-
   return 'parvatikumari';
 }
 
@@ -64,12 +61,10 @@ function extractAuthorField(
 
 function extractCategoryId(category: unknown): string {
   if (typeof category === 'string' && category.trim()) return category;
-
   if (category && typeof category === 'object') {
     const obj = category as Record<string, unknown>;
     if (typeof obj.id === 'string' && obj.id.trim()) return obj.id;
   }
-
   return 'general';
 }
 
@@ -85,6 +80,34 @@ function extractCategoryField(
     }
   }
   return fallback;
+}
+
+/**
+ * Reads the live like count from the engagement store.
+ * `post.likes` comes from blogData.json (always 0) — this overrides it
+ * with the aggregate from content_engagement_counts so the like button
+ * renders with the correct initial state.
+ */
+async function getPostLikeCount(slug: string): Promise<number> {
+  try {
+    const supabase = createAdminClient();
+    const { data, error } = await supabase
+      .from('content_engagement_counts')
+      .select('count')
+      .eq('content_type', 'blog')
+      .eq('content_id', slug)
+      .eq('action', 'like')
+      .maybeSingle();
+
+    if (error) {
+      console.error('[blog-post] like count read failed:', error.message);
+      return 0;
+    }
+    return data?.count ? Number(data.count) : 0;
+  } catch (error) {
+    console.error('[blog-post] like count exception:', error);
+    return 0;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -272,7 +295,12 @@ function JsonLd({
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+
+  // Fetch the post and its live like count in parallel.
+  const [post, liveLikeCount] = await Promise.all([
+    getPostBySlug(slug),
+    getPostLikeCount(slug),
+  ]);
 
   if (!post) {
     permanentRedirect('/');
@@ -363,7 +391,8 @@ export default async function BlogPostPage({ params }: PageProps) {
               contentHtml: post.contentHtml,
               readTime: post.readTime,
               views: post.views,
-              likes: post.likes,
+              // Live aggregate from content_engagement_counts, not blogData.json.
+              likes: liveLikeCount,
               publishedAt: post.publishedAt,
               featured: post.featured,
               internalLinks: post.internalLinks,

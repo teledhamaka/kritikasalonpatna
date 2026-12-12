@@ -1,4 +1,4 @@
-// app/blog/page.tsx
+// src/app/blog/page.tsx
 
 import Link from 'next/link';
 import MobileBottomNav from '@/components/MobileBottomNav';
@@ -6,24 +6,18 @@ import BlogCard from '@/components/blog/BlogCard';
 import SearchBar from '@/components/blog/SearchBar';
 import { getAllPosts } from '@/lib/blog';
 import { getViewCounts } from '@/lib/blog/views-server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import blogData from './blogData.json';
 
 const SITE_URL = 'https://www.kritikasalonpatna.com';
 
-// ISR: Revalidate every hour
-export const revalidate = 3600;
+// Short revalidation so newly-liked posts refresh quickly on the list.
+// (Was 3600; 60s keeps engagement visible without hammering Supabase.)
+export const revalidate = 60;
 
 interface SearchParams {
   search?: string;
 }
-
-/* ------------------------------------------------------------------ */
-/* Author / category resolvers                                         */
-/*                                                                     */
-/* blogData.json stores each post's author and category as string IDs. */
-/* If getAllPosts() returns those raw strings, we resolve them here.   */
-/* If it already resolves them to objects, we pass those through.      */
-/* ------------------------------------------------------------------ */
 
 type AuthorRecord = {
   id?: string;
@@ -88,7 +82,6 @@ function resolveCategory(raw: unknown): CategoryRecord {
         icon: found.icon,
       };
     }
-    // Category ID present but not in categories list — still show something.
     return {
       id: raw,
       name: raw
@@ -99,6 +92,65 @@ function resolveCategory(raw: unknown): CategoryRecord {
     };
   }
   return { id: 'general', name: 'Beauty', color: 'pink' };
+}
+
+/**
+ * Real like + share counts from the engagement store.
+ * The blog card previously read `post.likes` from blogData.json (always 0),
+ * because likes actually live in content_engagement / content_share_events.
+ */
+async function getEngagementCounts(
+  slugs: string[]
+): Promise<Record<string, { likes: number; shares: number }>> {
+  const fallback: Record<string, { likes: number; shares: number }> = {};
+  for (const slug of slugs) fallback[slug] = { likes: 0, shares: 0 };
+  if (slugs.length === 0) return fallback;
+
+  try {
+    const supabase = createAdminClient();
+
+    const [likesRes, sharesRes] = await Promise.all([
+      supabase
+        .from('content_engagement_counts')
+        .select('content_id,action,count')
+        .eq('content_type', 'blog')
+        .in('content_id', slugs)
+        .in('action', ['like', 'save']),
+      supabase
+        .from('content_share_events')
+        .select('content_id')
+        .eq('content_type', 'blog')
+        .in('content_id', slugs),
+    ]);
+
+    if (likesRes.error) {
+      console.error(
+        '[blog-list] engagement counts read failed:',
+        likesRes.error.message
+      );
+    }
+    if (sharesRes.error) {
+      console.error(
+        '[blog-list] share events read failed:',
+        sharesRes.error.message
+      );
+    }
+
+    for (const row of likesRes.data ?? []) {
+      if (row.action === 'like' && fallback[row.content_id]) {
+        fallback[row.content_id].likes = Number(row.count) || 0;
+      }
+    }
+    for (const row of sharesRes.data ?? []) {
+      if (fallback[row.content_id]) {
+        fallback[row.content_id].shares += 1;
+      }
+    }
+  } catch (error) {
+    console.error('[blog-list] engagement counts exception:', error);
+  }
+
+  return fallback;
 }
 
 export async function generateMetadata({
@@ -112,7 +164,7 @@ export async function generateMetadata({
   return {
     title: 'Beauty Blog - Expert Tips & Trends | Patna Salon',
     description:
-      "Latest beauty tips, hair care, makeup tutorials and beauty advice from Kritika Ladies Beauty Parlour, Patna.",
+      'Latest beauty tips, hair care, makeup tutorials and beauty advice from Kritika Ladies Beauty Parlour, Patna.',
     keywords:
       'beauty blog patna, hair care tips, makeup tutorials, skin care, bridal beauty',
     alternates: {
@@ -132,14 +184,14 @@ export default async function BlogPage({
   const params = await searchParams;
 
   const posts = await getAllPosts();
+  const slugs = posts.map((p) => p.slug);
 
-  /*
-   * Persistent view counts. One Supabase read for the whole listing.
-   * Failures return {} so every card still renders with "0 views".
-   */
-  const viewCounts = await getViewCounts(posts.map((p) => p.slug));
+  // Views and engagement are two independent stores; fetch both in parallel.
+  const [viewCounts, engagementCounts] = await Promise.all([
+    getViewCounts(slugs),
+    getEngagementCounts(slugs),
+  ]);
 
-  /* Search */
   let filteredPosts = posts;
 
   if (params.search) {
@@ -148,27 +200,16 @@ export default async function BlogPage({
     if (query) {
       filteredPosts = posts.filter((post) => {
         const titleMatch = post.title.toLowerCase().includes(query);
-
-        const excerptMatch = post.excerpt
-          .toLowerCase()
-          .includes(query);
-
+        const excerptMatch = post.excerpt.toLowerCase().includes(query);
         const tagMatch = post.tags?.some((tag) =>
           tag.toLowerCase().includes(query)
         );
-
-        // Use resolved category name for search, not the raw value.
         const resolvedCategory = resolveCategory(post.category);
         const categoryMatch = resolvedCategory.name
           ?.toLowerCase()
           .includes(query);
 
-        return (
-          titleMatch ||
-          excerptMatch ||
-          tagMatch ||
-          categoryMatch
-        );
+        return titleMatch || excerptMatch || tagMatch || categoryMatch;
       });
     }
   }
@@ -176,10 +217,13 @@ export default async function BlogPage({
   const featuredPosts = filteredPosts.filter((post) => post.featured);
   const regularPosts = filteredPosts.filter((post) => !post.featured);
 
-  /* Transform local BlogPost structure into the structure BlogCard expects. */
   const transformPostForCard = (post: (typeof posts)[number]) => {
     const author = resolveAuthor(post.author);
     const category = resolveCategory(post.category);
+    const engagement = engagementCounts[post.slug] ?? {
+      likes: 0,
+      shares: 0,
+    };
 
     return {
       slug: post.slug,
@@ -199,16 +243,15 @@ export default async function BlogPage({
 
       readTime: post.readTime || 5,
 
-      /* Persistent Supabase counter, not JSON. Falls back to 0. */
       views: viewCounts[post.slug] ?? 0,
-      likes: post.likes || 0,
+      // Reads content_engagement_counts, not blogData.json.
+      likes: engagement.likes,
 
       publishedAt: post.publishedAt,
       featured: post.featured || false,
     };
   };
 
-  /* Category pills — same resolver, deduped by ID. */
   const categoryPills = Array.from(
     new Map(
       posts.map((p) => {
@@ -217,7 +260,10 @@ export default async function BlogPage({
       })
     ).values()
   )
-    .filter((c): c is CategoryRecord & { id: string; name: string } => !!c.id && !!c.name)
+    .filter(
+      (c): c is CategoryRecord & { id: string; name: string } =>
+        !!c.id && !!c.name
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (

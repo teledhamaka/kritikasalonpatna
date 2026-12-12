@@ -1,13 +1,16 @@
+
 // src/app/api/views/[slug]/route.ts
+
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { isValidSlug } from '@/lib/api-helpers';
 import { isPublishedPost } from '@/lib/blog-source';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-const DEDUP_WINDOW_MS = 24 * 60 * 60 * 1000; // 24 hours
+const DEDUP_WINDOW_MS = 24 * 60 * 60 * 1000;
 const COOKIE_NAME = 'kritika_viewed_posts';
 const MAX_COOKIE_ENTRIES = 20;
 
@@ -16,13 +19,14 @@ const BOT_PATTERN =
 
 function isBot(request: NextRequest): boolean {
   const ua = request.headers.get('user-agent') || '';
-  if (!ua) return true;
-  if (BOT_PATTERN.test(ua)) return true;
+
+  if (!ua || BOT_PATTERN.test(ua)) return true;
 
   const purpose =
     request.headers.get('purpose') ||
     request.headers.get('sec-purpose') ||
     '';
+
   if (purpose.toLowerCase().includes('prefetch')) return true;
 
   return false;
@@ -30,13 +34,24 @@ function isBot(request: NextRequest): boolean {
 
 function parseSeen(raw: string | undefined): Record<string, number> {
   if (!raw) return {};
+
   try {
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return {};
-    const out: Record<string, number> = {};
-    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
-      if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
+
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {};
     }
+
+    const out: Record<string, number> = {};
+
+    for (const [key, value] of Object.entries(
+      parsed as Record<string, unknown>
+    )) {
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        out[key] = value;
+      }
+    }
+
     return out;
   } catch {
     return {};
@@ -48,57 +63,77 @@ function pruneSeen(
   now: number
 ): Record<string, number> {
   const entries = Object.entries(seen)
-    .filter(([, ts]) => now - ts < DEDUP_WINDOW_MS)
+    .filter(([, timestamp]) => now - timestamp < DEDUP_WINDOW_MS)
     .sort((a, b) => b[1] - a[1])
     .slice(0, MAX_COOKIE_ENTRIES);
 
   const out: Record<string, number> = {};
-  for (const [k, v] of entries) out[k] = v;
+
+  for (const [key, value] of entries) {
+    out[key] = value;
+  }
+
   return out;
 }
 
 /**
- * Postgres bigint from PostgREST arrives as number or string.
- * Normalize to a non-negative integer, or null if unusable.
+ * Normalizes PostgreSQL numeric values.
  */
 function coerceCount(value: unknown): number | null {
-  if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
+  if (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    value >= 0
+  ) {
     return Math.floor(value);
   }
+
   if (typeof value === 'string' && /^\d+$/.test(value)) {
-    const n = Number(value);
-    if (Number.isFinite(n) && n >= 0 && n <= Number.MAX_SAFE_INTEGER) {
-      return n;
+    const number = Number(value);
+
+    if (
+      Number.isSafeInteger(number) &&
+      number >= 0
+    ) {
+      return number;
     }
   }
+
   return null;
 }
 
 /**
- * Reads the persistent count from public.post_analytics.
- * Returns null only when the query failed; returns 0 for absent rows.
- * RLS policy "Public can read blog counters" allows this with the anon key.
+ * Public read of persistent blog views.
+ * Requires the public SELECT RLS policy.
  */
 async function readViews(slug: string): Promise<number | null> {
   try {
     const supabase = await createServerClient();
+
     const { data, error } = await supabase
       .from('post_analytics')
       .select('views')
       .eq('slug', slug)
       .maybeSingle();
 
-    if (error) return null;
-    const v = coerceCount(data?.views);
-    return v ?? 0;
-  } catch {
+    if (error) {
+      console.error('[views] Read failed:', error.message);
+      return null;
+    }
+
+    if (!data) return 0;
+
+    return coerceCount(data.views) ?? 0;
+  } catch (error) {
+    console.error('[views] Read exception:', error);
     return null;
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* GET — read-only lookup. Never increments.                          */
-/* ------------------------------------------------------------------ */
+/* --------------------------------------------------------- */
+/* GET: Read-only view counter                               */
+/* --------------------------------------------------------- */
+
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
@@ -113,13 +148,21 @@ export async function GET(
   }
 
   const views = await readViews(slug);
-  return NextResponse.json({ views: views ?? 0 });
+
+  return NextResponse.json(
+    { views: views ?? 0 },
+    {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+      },
+    }
+  );
 }
 
-/* ------------------------------------------------------------------ */
-/* POST — atomically increment via increment_post_views RPC.          */
-/* Deduplicated per slug for 24h; bots and prefetches are ignored.    */
-/* ------------------------------------------------------------------ */
+/* --------------------------------------------------------- */
+/* POST: Increment views atomically                          */
+/* --------------------------------------------------------- */
+
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
@@ -134,66 +177,138 @@ export async function POST(
   }
 
   const now = Date.now();
+
   const seen = pruneSeen(
     parseSeen(request.cookies.get(COOKIE_NAME)?.value),
     now
   );
 
-  // Bots and same-visitor re-requests: read-only response, no increment.
-  if (isBot(request) || (seen[slug] && now - seen[slug] < DEDUP_WINDOW_MS)) {
+  // Ignore bots and prefetch requests.
+  if (isBot(request)) {
     const views = await readViews(slug);
-    return NextResponse.json({ views: views ?? 0, counted: false });
+
+    return NextResponse.json({
+      views: views ?? 0,
+      counted: false,
+      reason: 'Bot or prefetch request',
+    });
   }
 
-  // Only count views for posts that exist and are live — otherwise anyone could
-  // create junk rows in post_analytics by POSTing arbitrary slugs.
+  // Do not count the same visitor again within 24 hours.
+  if (
+    seen[slug] &&
+    now - seen[slug] < DEDUP_WINDOW_MS
+  ) {
+    const views = await readViews(slug);
+
+    return NextResponse.json({
+      views: views ?? 0,
+      counted: false,
+      reason: 'Already counted within 24 hours',
+    });
+  }
+
+  // Confirm that this is a genuine published blog post.
   try {
-    if (!(await isPublishedPost(slug))) {
-      return NextResponse.json({ views: 0, counted: false, error: 'Post not found' }, { status: 404 });
+    const published = await isPublishedPost(slug);
+
+    if (!published) {
+      return NextResponse.json(
+        {
+          views: 0,
+          counted: false,
+          error: 'Post not found',
+        },
+        { status: 404 }
+      );
     }
-  } catch {
-    // If the lookup itself fails, fall through to the read-only path below.
-    return NextResponse.json({ views: (await readViews(slug)) ?? 0, counted: false });
+  } catch (error) {
+    console.error('[views] Published-post validation failed:', error);
+
+    return NextResponse.json(
+      {
+        views: (await readViews(slug)) ?? 0,
+        counted: false,
+        error: 'Unable to validate published post',
+      },
+      { status: 503 }
+    );
   }
 
-  // Counted path. increment_post_views returns the new total directly,
-  // so no follow-up read is needed (and no race window between the two).
   let newViews: number | null = null;
   let rpcError: string | null = null;
 
+  // Increment through the trusted server-side service-role client.
   try {
-    const supabase = await createServerClient();
-    const { data, error } = await supabase.rpc('increment_post_views', {
-      post_slug: slug,
-    });
+    const supabase = createAdminClient();
+
+    const { data, error } = await supabase.rpc(
+      'increment_post_metric',
+      {
+        post_slug: slug,
+        metric_name: 'views',
+      }
+    );
+
     if (error) {
       rpcError = error.message;
     } else {
-      newViews = coerceCount(data);
+      // The SQL function returns a complete post_analytics row.
+      const result = Array.isArray(data) ? data[0] : data;
+
+      newViews = coerceCount(
+        result && typeof result === 'object'
+          ? (result as { views?: unknown }).views
+          : null
+      );
+
       if (newViews === null) {
         rpcError = 'Unexpected RPC return value';
       }
     }
-  } catch (err) {
-    rpcError = err instanceof Error ? err.message : 'Unknown error';
+  } catch (error) {
+    rpcError =
+      error instanceof Error ? error.message : 'Unknown RPC error';
   }
 
-  // Fallback: if the RPC failed we still want to return a sensible number.
-  if (rpcError) console.error('increment_post_views failed:', rpcError);
+  if (rpcError !== null || newViews === null) {
+    console.error('[views] increment_post_metric failed:', rpcError);
 
-  if (newViews === null) {
-    newViews = (await readViews(slug)) ?? 0;
+    // Do not set the deduplication cookie on failure.
+    // The visitor can retry on a subsequent request.
+    const currentViews = await readViews(slug);
+
+    return NextResponse.json(
+      {
+        views: currentViews ?? 0,
+        counted: false,
+        error: 'View increment failed',
+      },
+      {
+        status: 503,
+        headers: {
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
   }
 
-  // Record this visit in the cookie regardless of RPC outcome so a flaky
-  // network cannot let a single visitor inflate on retry.
+  // Record the visitor only after a successful database increment.
   seen[slug] = now;
+
   const freshSeen = pruneSeen(seen, now);
 
-  const response = NextResponse.json({
-    views: newViews,
-    counted: rpcError === null,
-  });
+  const response = NextResponse.json(
+    {
+      views: newViews,
+      counted: true,
+    },
+    {
+      headers: {
+        'Cache-Control': 'no-store',
+      },
+    }
+  );
 
   response.cookies.set({
     name: COOKIE_NAME,
